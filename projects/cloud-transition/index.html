@@ -49,7 +49,7 @@
         <h2>Access and support for remote employees</h2>
         <p>Employees accessed the Linux file server through shared folders displayed as drives in Windows. WireGuard provided a VPN, a secure connection to company systems, and Samba provided the file sharing.</p>
         <p>The remote access server also ran RustDesk, which let me connect to employees' computers and provide remote support.</p>
-        <p>I also set up tools for server performance dashboards, service availability checks, and alert notifications. Loki was installed for centralized logs, with log collection still pending in the setup notes.</p>
+        <p>I also set up tools for server performance dashboards, service availability checks, alert notifications, and centralized log collection.</p>
       </section>
       <section class="article-section" id="how-i-checked-the-setup">
         <h2>How I checked the setup</h2>
@@ -67,7 +67,7 @@
           <li><strong>Remote access and support:</strong> WireGuard VPN, RustDesk.</li>
           <li><strong>Configuration and automation:</strong> Ansible, PowerShell, Bash, SSH.</li>
           <li><strong>Monitoring and alerting:</strong> Grafana, Prometheus, Node Exporter, Uptime Kuma, Alertmanager.</li>
-          <li><strong>Centralized logging:</strong> Loki (installed; log collection pending in the setup notes).</li>
+          <li><strong>Centralized logging:</strong> Loki.</li>
           <li><strong>Methods:</strong> Requirements questionnaires, scripted setup, workstation configuration, functional checks.</li>
         </ul>
         <p>Ansible configured workstation WireGuard access. PowerShell automated Windows drive mappings, while Bash scripts ran over SSH for the VPN and RustDesk server setup.</p>
