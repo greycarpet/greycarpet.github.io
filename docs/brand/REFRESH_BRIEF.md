@@ -2,7 +2,7 @@
 
 **Updated:** December 28, 2026  
 **Direction:** Warm Editorial, selected as the starting point  
-**Status:** Local review draft. Public copy and the About values section remain under review before publication.
+**Status:** Review draft pending publication. The four About values statements are approved. Remaining copy and presentation are under review.
 
 ## Purpose and positioning
 
@@ -13,7 +13,7 @@ Use professional, simple first-person language that a nontechnical reader can fo
 ## Page structure
 
 - **Home:** name, IT Engineer title, brief introduction, professional portrait, three featured projects, a short About introduction, and contact action.
-- **About:** fuller background, approach to work, values and personal context under review, and the explanation of the greycarpet technical moniker.
+- **About:** fuller background, approach to work, approved values and personal background, and the explanation of the greycarpet technical moniker.
 - **Three featured case studies:** Reporting Hub, cloud transition, and secure calling, each with its own page.
 - **More work:** six draft supporting summaries, including a link to the existing workstation project.
 - **Resume:** public HTML career summary with a PDF generated from the same content.
@@ -53,8 +53,8 @@ Preserve the existing feature-branch and pull-request publishing workflow. Revie
 
 ## Decision status
 
-**Selected or confirmed:** Warm Editorial as the starting point; a multi-page site; a fuller About page; the moniker explanation on About; IT Engineer positioning; three featured projects; the professional headshot; burnt orange as the preferred accent; professional plain language; no authored em dashes.
+**Selected or confirmed:** Warm Editorial as the starting point; a multi-page site; a fuller About page; the moniker explanation on About; IT Engineer positioning; three featured projects; the professional headshot; burnt orange as the preferred accent; professional plain language; no authored em dashes; the exact About values statements for Curiosity, Service, Reliability, and Integrity.
 
-**Still under review:** exact public wording, the About page's values and personal material, the complete More work selection, and final page presentation before publication. All current public text is a review draft.
+**Still under review:** remaining public wording, the complete More work selection, and final page presentation before publication. The four About values statements have been approved; publication remains pending.
 
 The older [style guide](STYLE_GUIDE.md) is retained as historical context. This brief supersedes its Nocturnal Lab palette, typography, narrow professional headline, and earlier layout direction. Its requirements for factual scope, professional identity, accessibility, and careful publication remain applicable where they do not conflict with newer owner decisions.

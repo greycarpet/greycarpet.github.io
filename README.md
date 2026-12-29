@@ -6,14 +6,14 @@ Josh Escobar's portfolio for IT engineering, business systems, automation, and u
 
 The working redesign follows **Warm Editorial**, the selected light direction with burnt orange accents and a professional portrait. It is a multi-page site with a focused homepage and a fuller About page. The current direction is documented in [the refresh brief](docs/brand/REFRESH_BRIEF.md).
 
-**Content status:** all public text in this refresh is a review draft pending publication. Josh is reviewing the About page's values and personal context. The historical brand guide remains available as a record; its Nocturnal Lab visual direction has been superseded.
+**Content status:** this refresh is a review draft pending publication. Josh has approved the wording of the four About values: Curiosity, Service, Reliability, and Integrity. Remaining copy and presentation are still under review. The historical brand guide remains available as a record; its Nocturnal Lab visual direction has been superseded.
 
 ## Pages
 
 | Page | Purpose |
 | --- | --- |
 | [Home](index.html) | Introduce Josh as an IT Engineer and feature three projects |
-| [About](about/index.html) | Background, approach to work, values under review, and the greycarpet moniker |
+| [About](about/index.html) | Background, approach to work, approved values, and the greycarpet moniker |
 | [Reporting Hub](projects/reporting-hub/index.html) | Client reporting automation |
 | [Cloud transition](projects/cloud-transition/index.html) | Completing remote access, support, and service migration |
 | [Secure calling](projects/secure-voice-trunk/index.html) | Protecting the calling-server connection to the phone provider |

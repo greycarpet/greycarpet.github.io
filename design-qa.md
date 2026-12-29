@@ -43,7 +43,7 @@ No visual match, responsive pass, accessibility compliance or deployment success
 | Spacing and layout rhythm | Responsive CSS prepared; rendered proportions and overflow unverified. |
 | Colors and tokens | Warm white, charcoal and burnt orange configured; calculated accent-on-paper contrast 5.69:1, white-on-accent 5.99:1, body text 13.71:1 and muted text 5.46:1. These calculations do not replace visual or accessibility testing. |
 | Images | Supplied portrait used through generated cutout and circular treatment; actual rendered crop and edge quality still need inspection. |
-| Copy and content | Current project drafts applied, About expanded from owner statements, no em dashes in authored HTML. Professional values remain proposed wording for review. |
+| Copy and content | Current project drafts applied, About expanded from owner statements, no em dashes in authored HTML. The My values section now contains the owner-approved Curiosity, Service, Reliability, and Integrity statements. Remaining copy is still under review. |
 
 ## Functional checks completed outside Browser
 
@@ -52,6 +52,7 @@ No visual match, responsive pass, accessibility compliance or deployment success
 - Kept existing case-study and evidence URLs reachable.
 - Checked the résumé PDF against its canonical HTML content and visually inspected its two rendered pages.
 - Kept contact limited to the approved public destinations.
+- For the subsequent values-only update, checked exact approved text, heading order, unique IDs, affected internal links, and em-dash absence. No preview retry was performed.
 
 ## Comparison history
 
