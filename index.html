@@ -3,229 +3,73 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0C0E11">
-  <meta name="description" content="Josh Escobar's engineering portfolio: Linux systems administration, infrastructure engineering, security, automation, and technical case studies.">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="IT engineering, practical automation, and reliable business systems. Explore Josh Escobar&#x27;s work and background.">
+  
+  <link rel="canonical" href="https://greycarpet.github.io/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Josh Escobar | Linux Systems & Infrastructure Engineer — greycarpet">
-  <meta property="og:description" content="Infrastructure engineering, security, automation, and real technical work. A portfolio by Josh Escobar.">
+  <meta property="og:title" content="Josh Escobar | IT Engineer">
+  <meta property="og:description" content="IT engineering, practical automation, and reliable business systems. Explore Josh Escobar&#x27;s work and background.">
   <meta property="og:url" content="https://greycarpet.github.io/">
-  <title>Josh Escobar | Linux Systems & Infrastructure Engineer — greycarpet</title>
+  <meta property="og:image" content="https://greycarpet.github.io/assets/josh-escobar-portrait.png">
+  <title>Josh Escobar | IT Engineer</title>
+  <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="nav-shell">
-      <a class="brand" href="#home" aria-label="greycarpet, back to top">greycarpet</a>
-      <span class="brand-descriptor" aria-hidden="true">/ engineering portfolio</span>
-      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav">
-        <span></span><span></span>
-      </button>
-      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-        <a href="#work">Work</a>
-        <a href="#experience">Experience</a>
-        <a href="#about">About</a>
-        <a href="resume/">Resume</a>
-        <a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
-      </nav>
-    </div>
-  </header>
-
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Josh Escobar, home"><span class="brand-name">Josh Escobar</span><span class="brand-moniker">greycarpet</span></a>
+    <nav class="site-nav" aria-label="Primary"><a href="/#work">Work</a><a href="/about/">About</a><a href="/resume/">Resume</a><a href="/#contact">Contact</a></nav>
+  </div></header>
   <main id="main">
     <section class="hero wrap" id="home" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="status-indicator" aria-hidden="true"></span> INDEPENDENT ENGINEERING PORTFOLIO <span class="subtle">/ 01</span></p>
-        <h1 id="hero-title"><span class="name">Josh Escobar<span class="name-period">.</span></span><span class="hero-role">Linux systems &amp;<br>infrastructure engineer.</span></h1>
-        <p class="hero-description">I administer, troubleshoot, and improve production Linux environments. My work includes workstation migrations, encrypted file services, VoIP reliability, monitoring, and automation. I’m seeking hands-on individual contributor roles in Linux systems administration and infrastructure engineering.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#work">Explore selected work <span aria-hidden="true">↘</span></a>
-          <a class="button text-button" href="#experience">View my experience <span aria-hidden="true">↗</span></a>
-        </div>
-        <ul class="expertise" aria-label="Engineering focus areas">
-          <li>Linux systems</li><li>Network operations</li><li>Security</li><li>Automation</li>
-        </ul>
+        <h1 id="hero-title">Josh Escobar</h1>
+        <p class="hero-role">IT Engineer</p>
+        <p class="hero-description">I keep business systems running reliably and make everyday work easier through automation.</p>
+        <div class="hero-actions"><a class="button" href="#work">View my work</a><a class="text-link" href="/resume/">View my resume</a></div>
       </div>
-      <div class="hero-art" role="img" aria-label="Abstract engineering diagram, with connected system nodes, fiber-like concentric paths, and highlighted validated route">
-        <div class="diagram-header"><span>ENGINEERING / FIELD VIEW</span><span class="diagram-live"><i aria-hidden="true"></i> SYSTEMS ONLINE</span></div>
-        <svg viewBox="0 0 510 484" aria-hidden="true" focusable="false">
-          <defs>
-            <pattern id="dots" width="27" height="27" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r=".8" fill="#7C8895" opacity=".21"/></pattern>
-            <radialGradient id="halo"><stop stop-color="#A5DFFF" stop-opacity=".12"/><stop offset="1" stop-color="#A5DFFF" stop-opacity="0"/></radialGradient>
-          </defs>
-          <rect x="0" y="0" width="510" height="484" fill="url(#dots)"/>
-          <circle cx="268" cy="222" r="184" fill="url(#halo)"/>
-          <g fill="none" stroke="#3C4854" stroke-width="1">
-            <circle cx="261" cy="220" r="46"/><circle cx="261" cy="220" r="70"/><circle cx="261" cy="220" r="99"/><circle cx="261" cy="220" r="129"/><circle cx="261" cy="220" r="162"/>
-            <path d="M62 98h95l42 42M418 115h-75l-30 30M62 363h101l50-50M420 355h-87l-37-33"/>
-          </g>
-          <g fill="none" stroke="#A5DFFF" stroke-width="1.6">
-            <path d="M70 98h86l42 42 64 80 71-75h91" stroke-dasharray="6 7" opacity=".95"/>
-            <path d="M162 365l52-51 47-94 37 102 41 34h88" opacity=".6"/>
-          </g>
-          <g fill="#0C0E11" stroke="#A5DFFF" stroke-width="2">
-            <circle cx="70" cy="98" r="5"/><circle cx="424" cy="145" r="5"/><circle cx="162" cy="365" r="5"/><circle cx="427" cy="356" r="5"/>
-          </g>
-          <circle cx="261" cy="220" r="9" fill="#A5DFFF"/>
-          <circle cx="261" cy="220" r="18" fill="none" stroke="#A5DFFF" stroke-opacity=".5"/>
-          <g font-family="DM Mono, monospace" font-size="11" fill="#BFCAD4">
-            <text x="54" y="79">LINUX / 01</text><text x="373" y="102">NETWORK / 02</text>
-            <text x="112" y="390">AUTOMATION / 03</text><text x="370" y="385">SECURITY / 04</text>
-          </g>
-          <rect x="193" y="196" width="136" height="48" rx="3" fill="#151D24" stroke="#52616D"/>
-          <text x="211" y="215" font-family="DM Mono, monospace" font-size="10" fill="#8FA0AD">CORE PROCESS</text>
-          <text x="211" y="231" font-family="DM Mono, monospace" font-size="11" fill="#D9E2E8">VERIFY → SHIP</text>
-        </svg>
-        <div class="diagram-footer"><span>MAP 01 / 04</span><span>DESIGN • VALIDATE • DOCUMENT</span></div>
-        <div class="hero-corner-note" aria-hidden="true">A quiet little coil in the system <span>◉</span></div>
-      </div>
-      <span class="hero-index" aria-hidden="true">01 — INTRODUCTION</span>
+      <img class="hero-portrait" src="/assets/josh-escobar-portrait.png" width="1254" height="1254" alt="Professional portrait of Josh Escobar" fetchpriority="high">
     </section>
-
-    <div class="ticker" aria-hidden="true"><span>UNDERSTAND THE SYSTEM</span><i>+</i><span>ENGINEER THE SOLUTION</span><i>+</i><span>PROVE THE RESULT</span><i>+</i><span>UNDERSTAND THE SYSTEM</span></div>
-
-    <section class="section wrap" id="work" aria-labelledby="work-title">
-      <div class="section-heading">
-        <div><p class="eyebrow">02 / SELECTED ENGINEERING WORK</p><h2 id="work-title">Built. Tested.<br><span class="muted">Documented.</span></h2></div>
-        <p class="section-lead">A few examples of real infrastructure problems, the tools used to work through them, and the engineering decisions that mattered.</p>
-      </div>
-
-      <div class="project-grid">
-        <article class="project-card project-featured">
-          <div class="project-art trunk-art" aria-label="Diagram of a Linux Asterisk/PJSIP server connected to Twilio using secure TLS signaling and SRTP audio" role="img">
-            <div class="art-topline"><span>NETWORK SECURITY / 001</span><span>PRODUCTION DEPLOYED</span></div>
-            <div class="trunk-diagram">
-              <div class="endpoint"><span class="node-icon" aria-hidden="true">⌘</span><strong>Linux / Asterisk</strong><small>PJSIP endpoint</small></div>
-              <div class="encrypted-link"><span>TLS 1.2 / SIP</span><div class="link-line" aria-hidden="true"><i></i><i></i><i></i></div><span>SRTP / AUDIO</span></div>
-              <div class="endpoint"><span class="node-icon" aria-hidden="true">◈</span><strong>Twilio</strong><small>Secure trunk</small></div>
-            </div>
-            <div class="art-bottomline"><span>TRANSPORT VERIFIED</span><span>MEDIA NEGOTIATED</span></div>
-          </div>
-          <div class="project-copy">
-            <p class="project-kind">01 / LINUX NETWORKING + SECURITY</p>
-            <h3>Securing a voice trunk from plaintext SIP/RTP to TLS and SRTP</h3>
-            <p>Designed, tested, and deployed a dedicated encrypted connection between an Asterisk-based Linux dialer and Twilio. Solved certificate, PJSIP transport, and VICIdial integration problems before rolling the secure trunk into production.</p>
-            <div class="project-tags"><span>Linux</span><span>Asterisk</span><span>PJSIP</span><span>TLS / SRTP</span><span>Twilio</span></div>
-            <p class="project-status"><span class="status-indicator" aria-hidden="true"></span> Secure trunk successfully deployed for production outbound calls</p>
-            <a class="project-read" href="projects/secure-voice-trunk/" aria-label="Read case study: Securing a voice trunk from plaintext SIP/RTP to TLS and SRTP">Read full case study <span aria-hidden="true">↗</span></a>
-          </div>
+    <section class="home-section wrap" id="work" aria-labelledby="work-title">
+      <h2 id="work-title">Selected work</h2>
+      <div class="project-list">
+        <article class="project-entry">
+          <h3>Making client reporting faster and easier</h3>
+          <p>I automated client report preparation so Operations could generate the required files directly. Estimated weekly staff effort fell from about eight hours to 30 minutes, including review and upload.</p>
+          <a class="text-link" href="/projects/reporting-hub/">Read the reporting project</a>
         </article>
-
-        <article class="project-card">
-          <div class="project-art automation-art" role="img" aria-label="Stylized representation of a repeatable Python and SQL reporting pipeline">
-            <div class="art-topline"><span>AUTOMATION / 002</span><span>IMPLEMENTED</span></div>
-            <div class="automation-pipeline"><span>INPUTS</span><b>→</b><span>PYTHON + SQL</span><b>→</b><span>REPORTS</span></div>
-            <div class="automation-terminal" aria-hidden="true"><span>01</span> gather records<br><span>02</span> apply business rules<br><span>03</span> validate outputs<br><span>04</span> export deliverables</div>
-            <div class="art-bottomline"><span>REPEATABILITY</span><span>DATA QUALITY</span></div>
-          </div>
-          <div class="project-copy">
-            <p class="project-kind">02 / SOFTWARE + OPERATIONS</p>
-            <h3>ECA Reporting Hub: from scripts to a hosted platform</h3>
-            <p>Automated reporting across 32 campaigns using AI-assisted development, reducing estimated recurring effort from eight staff hours to about 30 minutes per week. Defined the business rules and owned testing, deployment, and operational validation.</p>
-            <div class="project-tags"><span>Python</span><span>SQL</span><span>Docker</span><span>Django</span></div>
-            <a class="project-read" href="projects/reporting-hub/" aria-label="Read case study: ECA Reporting Hub Python and SQL automation">Read full case study <span aria-hidden="true">↗</span></a>
-          </div>
+        <article class="project-entry">
+          <h3>Moving business systems to the cloud</h3>
+          <p>I led the final stage of ECA Direct's cloud transition. I moved the remaining local file and application services, set up remote access and support, and introduced monitoring tools within a 48-hour deadline.</p>
+          <a class="text-link" href="/projects/cloud-transition/">Read the cloud transition project</a>
         </article>
-
-        <article class="project-card">
-          <div class="project-art fleet-art" role="img" aria-label="Diagram showing an Ansible controller applying configuration consistently across Linux endpoints">
-            <div class="art-topline"><span>LINUX OPERATIONS / 003</span><span>IMPLEMENTED</span></div>
-            <div class="fleet-head">ANSIBLE CONTROLLER</div>
-            <div class="fleet-lines" aria-hidden="true"><span></span><span></span><span></span></div>
-            <div class="fleet-nodes" aria-hidden="true"><span>LINUX / 01</span><span>LINUX / 02</span><span>LINUX / 03</span></div>
-            <div class="art-bottomline"><span>STANDARDIZE</span><span>VERIFY</span></div>
-          </div>
-          <div class="project-copy">
-            <p class="project-kind">03 / LINUX INFRASTRUCTURE</p>
-            <h3>Standardizing 50 Linux workstations with Ansible</h3>
-            <p>Migrated approximately 50 workstations to Lubuntu in October 2025 and standardized their configuration with AI-assisted Ansible development. Returned the fleet to service by the next business day after a weekend rollout.</p>
-            <div class="project-tags"><span>Ansible</span><span>Lubuntu</span><span>Linux</span><span>Configuration management</span></div>
-            <a class="project-read" href="projects/ansible-linux-deployment/" aria-label="Read case study: Standardizing 50 Linux workstations with Ansible">Read full case study <span aria-hidden="true">↗</span></a>
-          </div>
+        <article class="project-entry">
+          <h3>Protecting the connection for business calls</h3>
+          <p>I replaced the unencrypted connection between our calling system and phone provider with a tested, encrypted connection. I moved all 12 active calling campaigns to it with no reported downtime during the cutover.</p>
+          <a class="text-link" href="/projects/secure-voice-trunk/">Read the secure calling project</a>
         </article>
       </div>
     </section>
-
-    <section class="section experience-section" id="experience" aria-labelledby="experience-title">
-      <div class="wrap">
-        <div class="section-heading">
-          <div><p class="eyebrow">03 / PROFESSIONAL EXPERIENCE</p><h2 id="experience-title">Built through experience.<br><span class="muted">Backed by the work.</span></h2></div>
-          <p class="section-lead">My career progressed from hands-on military and end-user support into Linux infrastructure engineering and ownership of an IT function. The engineering work never stopped.</p>
-        </div>
-        <div class="career-layout">
-          <div class="career-timeline">
-            <article class="career-item">
-              <div class="career-date">NOV 2025 — PRESENT</div>
-              <h3>Director of Information Technology</h3>
-              <p class="career-place">ECA Direct · Austin, TX</p>
-              <p>Hands-on ownership of Linux services, network and telephony operations, automation, security changes, and business-critical IT support.</p>
-            </article>
-            <article class="career-item">
-              <div class="career-date">OCT 2023 — NOV 2025</div>
-              <h3>Information Technology Support Specialist</h3>
-              <p class="career-place">ECA Direct · Austin, TX</p>
-              <p>Endpoint administration, service recovery, access management, Linux workstation standardization, and operational escalation.</p>
-            </article>
-            <article class="career-item">
-              <div class="career-date">DEC 2019 — DEC 2021</div>
-              <h3>Information Systems Technician</h3>
-              <p class="career-place">United States Coast Guard</p>
-              <p>Systems support, identity and access, secure IT operations, and readiness for more than 60 users. Earlier Coast Guard service began in 2017.</p>
-            </article>
-            <a class="career-resume-link" href="resume/">See full experience, skills &amp; education <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="career-aside">
-            <p class="overline">SELECTED ENGINEERING IMPACT</p>
-            <div class="career-measure"><strong>50</strong><span>Linux workstations standardized with a repeatable configuration</span></div>
-            <div class="career-measure"><strong>~7.5<span class="career-unit">hrs/wk</span></strong><span>Estimated staff time saved weekly: about 8 hours reduced to 30 minutes</span></div>
-            <div class="career-measure"><strong>74%</strong><span>Reduction in affected toll-free inbound charges after an IVR correction</span></div>
-            <p class="career-footnote">Figures describe specific completed work; they are not company-wide service guarantees.</p>
-            <a class="button career-button" href="resume/">View full resume <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </div>
+    <section class="home-section about-teaser wrap" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <p id="experience">My background spans IT support, business systems, and service in the U.S. Coast Guard. Learn more about my path, how I work, and the name greycarpet.</p>
+      <a class="text-link" href="/about/">More about me</a>
     </section>
-
-        <section class="section wrap about-section" id="about" aria-labelledby="about-title">
-      <div class="about-visual" aria-hidden="true">
-        <div class="about-orbits"><div class="orbit orbit-1"></div><div class="orbit orbit-2"></div><div class="orbit orbit-3"></div><div class="orbit-center">gc</div></div>
-        <span class="about-visual-label">GREYCARPET / OBSERVATION DECK</span>
-        <span class="about-visual-coordinate">FIG. 01 — SYSTEM THINKING</span>
-      </div>
-      <div class="about-copy">
-        <p class="eyebrow">04 / ABOUT THE ENGINEER</p>
-        <h2 id="about-title">Curious by nature.<br><span class="muted">Methodical by design.</span></h2>
-        <p>I'm Josh. I enjoy understanding how complex systems fit together—and figuring out what to do when one of those pieces doesn't behave as expected.</p>
-        <p>My background covers Linux administration, network and telephony operations, production troubleshooting, and automation. Although my current title is Director of Information Technology, I’m pursuing individual contributor roles where I can focus on building and improving systems.</p>
-        <div class="credentials"><div><span>CERTIFICATIONS</span><strong>CompTIA A+ · Network+ · Linux+</strong></div><div><span>EDUCATION</span><strong>B.S. User Experience · Network Engineering studies in progress</strong></div></div>
-        <p><a class="about-resume-link" href="resume/">Explore my complete resume and credentials <span aria-hidden="true">↗</span></a></p>
-        <p class="mascot-aside"><span class="coiled-mark" aria-hidden="true">◎</span> The name <strong>greycarpet</strong> is my personal tech moniker. It has a strange little carpet creature behind it, but the engineering work stays front and center.</p>
-      </div>
-    </section>
-
-    <section class="contact-section" id="contact" aria-labelledby="contact-title">
-      <div class="wrap contact-panel">
-        <div class="contact-copy">
-          <p class="eyebrow"><span class="status-indicator" aria-hidden="true"></span> 05 / OPEN CHANNEL</p>
-          <h2 id="contact-title">Have a difficult<br><span>system to untangle?</span></h2>
-          <p>I’m looking for hands-on Linux systems administration and infrastructure engineering opportunities. Connect with me on LinkedIn to discuss a role or a technical problem.</p>
-          <a class="button primary" href="https://www.linkedin.com/in/joshescobarx/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
-          <div class="gc-connect-actions"><a class="gc-download" data-resume-download href="assets/Josh_Escobar_Resume.pdf" download>Download resume (PDF)</a><a class="gc-download" href="https://github.com/greycarpet">Explore GitHub projects</a></div>
-        </div>
-        <div class="contact-decoration" aria-hidden="true"><div class="rings"><i></i><i></i><i></i><i></i></div><span>LISTENING / GREYCARPET</span></div>
-      </div>
+    <section class="home-section home-contact wrap" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Get in touch</h2>
+      <p>Interested in discussing an IT opportunity? Connect with me on LinkedIn.</p>
+      <a class="button" href="https://www.linkedin.com/in/joshescobarx/">Connect on LinkedIn</a>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <a class="brand" href="#home" aria-label="greycarpet, return to top">greycarpet</a>
-      <span class="footer-descriptor">Josh Escobar · Linux systems &amp; infrastructure engineering</span>
-      <div class="footer-end"><a href="resume/">Resume <span aria-hidden="true">↗</span></a><a href="https://github.com/greycarpet" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><span>© <span id="year">2026</span> Josh Escobar</span></div>
-    </div>
-  </footer>
+  <footer class="site-footer"><div class="wrap footer-inner">
+    <a class="brand" href="/"><span class="brand-name">Josh Escobar</span><span class="brand-moniker">greycarpet</span></a>
+    <div class="footer-links"><a href="https://www.linkedin.com/in/joshescobarx/">LinkedIn</a><a href="https://github.com/greycarpet">GitHub</a></div>
+  </div></footer>
 </body>
 </html>

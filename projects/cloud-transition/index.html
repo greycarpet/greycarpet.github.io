@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAF9F6">
+  <title>Completing the move to the cloud | Josh Escobar</title>
+  <meta name="description" content="How Josh Escobar completed the final cloud transition within a 48-hour deadline and introduced monitoring tools.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Completing the move to the cloud | Josh Escobar">
+  <meta property="og:description" content="How Josh Escobar completed the final cloud transition within a 48-hour deadline and introduced monitoring tools.">
+  <meta property="og:url" content="https://greycarpet.github.io/projects/cloud-transition/">
+  <link rel="canonical" href="https://greycarpet.github.io/projects/cloud-transition/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/"><span class="brand-name">Josh Escobar</span><span class="brand-moniker">greycarpet</span></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/#work">Work</a><a href="/about/">About</a><a href="/resume/">Resume</a><a href="/#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap reading-page">
+    <header class="page-header">
+      <p class="page-kicker"><a href="/#work">Selected work</a> / ECA Direct&#x27;s final transition to remote operations</p>
+      <h1>Completing the move to the cloud</h1>
+      <p class="lead">I completed the final stage of ECA Direct's cloud transition within a 48-hour deadline. The work moved the remaining local services and put remote access and employee support in place. I also introduced monitoring and alerting tools during the transition.</p>
+    </header>
+    <article class="prose">
+      <section class="article-section" id="the-challenge">
+        <h2>The challenge</h2>
+        <p>ECA Direct was already using a mix of office and cloud systems. The file server and an application server still ran locally. To complete the transition to remote operations, employees needed access to those services and a way to receive IT support away from the office.</p>
+        <p>The deadline required substantial after-hours work to get the services ready.</p>
+      </section>
+      <section class="article-section" id="my-contribution">
+        <h2>My contribution</h2>
+        <p>I defined how the systems needed to work and directed their setup. I asked AI to create detailed questionnaires for each intended system, then answered them to establish the context and configuration rules.</p>
+        <p>Those answers guided the setup. For the server providing secure remote access and employee support, AI generated and ran configuration scripts from my computer to the cloud server under my direction.</p>
+        <p>I also used automation to configure employees' secure connections and make shared folders available as drives in Windows.</p>
+      </section>
+      <section class="article-section" id="access-and-support-for-remote-employees">
+        <h2>Access and support for remote employees</h2>
+        <p>Employees accessed the Linux file server through shared folders displayed as drives in Windows. WireGuard provided a VPN, a secure connection to company systems, and Samba provided the file sharing.</p>
+        <p>The remote access server also ran RustDesk, which let me connect to employees' computers and provide remote support.</p>
+        <p>I also set up tools for server performance dashboards, service availability checks, alert notifications, and centralized log collection.</p>
+      </section>
+      <section class="article-section" id="how-i-checked-the-setup">
+        <h2>How I checked the setup</h2>
+        <p>I used RustDesk to connect remotely and work through normal calling tasks, including signing into VICIdial and placing calls.</p>
+        <p>A separate delivery diagnostic recorded a successful test of Alertmanager's email integration.</p>
+      </section>
+      <section class="article-section" id="what-changed">
+        <h2>What changed</h2>
+        <p>By the deadline, the remaining file and application services had moved to the cloud, and remote access, support, and workstation setup were working. Employees could reach shared files and receive IT support away from the office.</p>
+      </section>
+      <section class="article-section" id="technologies-and-methods">
+        <h2>Technologies and methods</h2>
+        <ul>
+          <li><strong>File access:</strong> Linux, Samba, Windows mapped drives.</li>
+          <li><strong>Remote access and support:</strong> WireGuard VPN, RustDesk.</li>
+          <li><strong>Configuration and automation:</strong> Ansible, PowerShell, Bash, SSH.</li>
+          <li><strong>Monitoring and alerting:</strong> Grafana, Prometheus, Node Exporter, Uptime Kuma, Alertmanager.</li>
+          <li><strong>Centralized logging:</strong> Loki.</li>
+          <li><strong>Methods:</strong> Requirements questionnaires, scripted setup, workstation configuration, functional checks.</li>
+        </ul>
+        <p>Ansible configured workstation WireGuard access. PowerShell automated Windows drive mappings, while Bash scripts ran over SSH for the VPN and RustDesk server setup.</p>
+      </section>
+    </article>
+    <section class="article-section related-links" aria-labelledby="related-title">
+      <h2 id="related-title">Explore more work</h2>
+      <ul><li><a href="/projects/reporting-hub/">Automating client reporting</a></li><li><a href="/projects/secure-voice-trunk/">Securing the connection for business calls</a></li><li><a href="/#work">Featured work</a></li></ul>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="/"><span class="brand-name">Josh Escobar</span><span class="brand-moniker">greycarpet</span></a>
+      <div class="footer-links"><a href="https://www.linkedin.com/in/joshescobarx/">LinkedIn</a><a href="https://github.com/greycarpet">GitHub</a></div>
+    </div>
+  </footer>
+</body>
+</html>

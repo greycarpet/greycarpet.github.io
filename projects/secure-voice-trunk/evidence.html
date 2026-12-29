@@ -3,144 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0C0E11">
-  <meta name="description" content="Evidence and limitations for Josh Escobar's Linux-to-Twilio TLS/SRTP case study.">
-  <title>Evidence &amp; Source Notes — Secure Voice Trunk | greycarpet</title>
+  <meta name="theme-color" content="#FAF9F6">
+  <title>Secure calling evidence | Josh Escobar</title>
+  <meta name="description" content="Historical test evidence and rollout confirmation for the encrypted calling-server connection to Twilio.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Secure calling evidence | Josh Escobar">
+  <meta property="og:description" content="Historical test evidence and rollout confirmation for the encrypted calling-server connection to Twilio.">
+  <meta property="og:url" content="https://greycarpet.github.io/projects/secure-voice-trunk/evidence.html">
+  <link rel="canonical" href="https://greycarpet.github.io/projects/secure-voice-trunk/evidence.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css">
-  <link rel="stylesheet" href="case-study.css">
-  <script src="../../script.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/script.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#evidence">Skip to evidence</a>
-  <header class="site-header"><div class="nav-shell">
-    <a class="brand" href="../../" aria-label="greycarpet, home">greycarpet</a>
-    <span class="brand-descriptor" aria-hidden="true">/ engineering portfolio</span>
-    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
-    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-      <a href="../../#work">Work</a><a href="../../#experience">Experience</a><a href="../../#about">About</a><a href="../../resume/">Resume</a><a class="nav-contact" href="../../#contact">Contact ↗</a>
-    </nav>
-  </div></header>
-  <main id="main">
-    <header class="study-hero">
-      <div class="wrap study-hero-inner">
-        <a class="back-link" href="./">← Return to the case study</a>
-        <p class="eyebrow">SECURE VOICE TRUNK / EVIDENCE REGISTER</p>
-        <h1>Evidence, not<br><span>just assertions.</span></h1>
-        <p class="study-deck">Sanitized diagnostic excerpts, their provenance, and the precise boundaries of what each result establishes.</p>
-        <div class="study-scope">The panels are typeset excerpts, not untouched terminal screenshots. No raw recordings, unique call-party records, private keys, or credentials are included.</div>
-      </div>
-    </header>
-    <div class="wrap study-layout">
-      <aside class="study-aside" aria-label="Evidence navigation">
-        <p class="aside-label">EVIDENCE FILES</p>
-        <nav aria-label="Evidence sections">
-          <a href="#e01">E01 — Plaintext baseline</a>
-          <a href="#e02">E02 — Certificate trust</a>
-          <a href="#e03">E03 — Runtime policy</a>
-          <a href="#e04">E04 — Negotiated SRTP</a>
-          <a href="#e05">E05 — Carrier record</a>
-          <a href="#e06">E06 — Traffic follow-up</a>
-          <a href="#e07">E07 — Production deployment</a>
-          <a href="#e08">E08 — Updated campaign coverage</a>
-          <a href="#limits">Scope and references</a>
-        </nav>
-        <div class="aside-links"><a href="./">Case study ↗</a><a href="EVIDENCE.md">Markdown source ↗</a></div>
-      </aside>
-      <article id="evidence" class="study-body">
-        <section id="e01">
-          <p class="section-kicker">E01 / OCTOBER 12 DISCOVERY</p>
-          <h2>Unencrypted baseline</h2>
-          <p>From the read-only Asterisk discovery report. Legacy peer name omitted. A successful peer state and UDP/5061 listener did not constitute an encrypted trunk.</p>
-          <figure class="evidence-screen"><div class="screen-top"><span>SANITIZED DIAGNOSTIC EXCERPT</span><span class="screen-flag warning">PLAINTEXT</span></div><pre><code>UDP Bindaddress:        0.0.0.0:5060
-TCP SIP Bindaddress:    Disabled
-TLS SIP Bindaddress:    Disabled
-Allowed transports:     UDP
-
-[Selected legacy peer fields]
-Status       : OK (23 ms)
-Encryption   : No
-
-[Existing PJSIP transport]
-Transport: transport-udp   udp   0.0.0.0:5061</code></pre><figcaption>Original discovery report: <code>ECA_Dialer4_TLS_SRTP_Discovery_v1_results_20261012_144501_49860.txt</code>. Identifiers omitted; lines selected for relevance.</figcaption></figure>
-        </section>
-        <section id="e02">
-          <p class="section-kicker">E02 / OCTOBER 12 TLS PREFLIGHT</p><h2>Four successful gateway handshakes</h2>
-          <p>Original v4 preflight used CA-chain validation, hostname validation, and SNI without insecure retry. It was a network-level certificate trust test, not a media or application call test.</p>
-          <figure class="evidence-screen"><div class="screen-top"><span>REDACTED TLS PROBE</span><span class="screen-flag">4 / 4 PASS</span></div><pre><code>CA-chain verification, hostname validation and SNI are mandatory.
-DNS IPv4 count=4 | probes capped at4
-
-[Gateway addressing removed]
-VERIFIED: trusted certificate chain
-          and requested hostname matched
-TLS=TLSv1.2
-cipher=ECDHE-RSA-AES128-GCM-SHA256
-
-TLS result: verified=4 failed=0</code></pre><figcaption>Original focused preflight: <code>ECA_Dialer4_Secure_Trunk_Preflight_v4_results_20261012_202649_21916.txt</code>. The cipher is from Python probes; it was not captured from the Asterisk call.</figcaption></figure>
-        </section>
-        <section id="e03">
-          <p class="section-kicker">E03 / LOADED ASTERISK CONFIGURATION</p><h2>Transport and endpoint policy</h2>
-          <p>Post-test runtime output confirmed an explicit TLS transport and mandatory SDES media policy. It was compared with VICIdial-generated configuration. This proved loaded intent, not a call's negotiated media on its own.</p>
-          <figure class="evidence-screen"><div class="screen-top"><span>GROUPED RUNTIME FIELDS</span><span class="screen-flag">ENCRYPTION REQUIRED</span></div><pre><code>[Selected TLS transport fields]
-method                      : tlsv1_2
-protocol                    : tls
-verify_server               : Yes
-allow_wildcard_certs        : Yes
-bind                        : 0.0.0.0:5061
-
-[Selected endpoint fields]
-media_encryption            : sdes
-media_encryption_optimistic : false
-srtp_tag_32                 : false
-direct_media                : false
-dtmf_mode                   : rfc4733</code></pre><figcaption>Original Asterisk runtime output supplied as <code>Pasted text(1).txt</code>. Fields grouped; spacing normalized; paths and identifiers omitted.</figcaption></figure>
-        </section>
-        <section id="e04">
-          <p class="section-kicker">E04 / ANSWERED TEST CHANNEL</p><h2>Negotiated secure audio</h2>
-          <p>The one-call echo test observed an answered PJSIP channel reporting SRTP = 1, read via <code>CHANNEL(rtp,secure,audio)</code>. The operator independently confirmed audible echo and DTMF termination.</p>
-          <figure class="evidence-screen highlight-screen"><div class="screen-top"><span>ANSWERED CALL / IDENTIFIERS REDACTED</span><span class="screen-flag">SRTP = 1</span></div><pre><code>ONE attempt; no automatic retries
-No configuration edits, recording, restarts, or SIP/SDP trace collection.
-
-Owned pilot channel: [redacted]
-  {"srtp": "1", "state": "Up"}
-
-Answered Up observed: True
-Negotiated SRTP audio flags while Up: ["1"]
-SRTP negotiation flag 1 observed: True
-
-Callfile finished; no owned channel remains.</code></pre><figcaption>Original controlled test report: <code>ECA_Dialer4_Encrypted_Echo_Test_v1_results_20261012_215411_10808.txt</code>. The quoted values support this one call, not full-system encryption.</figcaption></figure>
-        </section>
-        <section id="e05">
-          <p class="section-kicker">E05 / TWILIO CALL RECORD</p><h2>Independent carrier corroboration</h2>
-          <p>A matching Twilio call export, reviewed October 12, marked the 45-second test call completed with <code>Secure Trunking=true</code>. Its Trunk SID field was null; no explanation for that null field is invented. The local endpoint configuration and matching time/call details supported attribution.</p>
-          <div class="table-scroll"><table><thead><tr><th>Export field</th><th>Observed value</th></tr></thead><tbody><tr><td>Direction</td><td>Trunking Terminating</td></tr><tr><td>Status</td><td>Completed</td></tr><tr><td>Duration</td><td>45 seconds (exported)</td></tr><tr><td>Secure Trunking</td><td>true</td></tr><tr><td>Start date</td><td>October 12, 2026 (America/Chicago)</td></tr></tbody></table></div>
-        </section>
-        <section id="e06">
-          <p class="section-kicker">E06 / OCTOBER 13 FOLLOW-UP REVIEW</p><h2>Secure-marked traffic outcomes</h2>
-          <p>The previously completed review of submitted Asterisk output and a Twilio CSV recorded 19 secure-marked entries (nine completed, six no-answer, four failed). Seven were correlated with Asterisk output. The raw October 13 attachments were not available for re-parsing when this public write-up was first assembled; these values remain historical review findings.</p>
-          <div class="mini-stats"><div><strong>9</strong><span>Completed</span></div><div><strong>6</strong><span>No answer</span></div><div><strong>4</strong><span>Failed</span></div><div><strong>19</strong><span>Total secure-marked</span></div></div>
-          <p>Failed/unanswered attempts are not successful audio-session evidence. Local FastAGI connection refusals were also noted; they are an unresolved application/logging issue rather than proof of a TLS failure.</p>
-        </section>
-        <section id="e07">
-          <p class="section-kicker">E07 / OCTOBER 13 PRODUCTION STATUS</p>
-          <h2>Secure trunk deployed for live outbound calling</h2>
-          <p>The environment owner has confirmed that the dedicated secure trunk was successfully deployed and rolled out, and that it is now used for production outbound calls. This is an <strong>operator-confirmed deployment milestone</strong>, distinct from the earlier captured pilot diagnostics and Twilio call export.</p>
-          <p>No sanitized cutover ticket, complete routing inventory, post-deployment call population, or certificate renewal proof is included. This October 13 milestone is retained as historical context; the later owner-confirmed campaign coverage is recorded in E08. Neither milestone establishes broader compliance certification or protection of every voice leg.</p>
-        </section>
-        <section id="e08"><p class="section-kicker">E08 / NOVEMBER 2026 OWNER CLARIFICATION</p><h2>All 12 active campaigns migrated</h2><p>The owner confirmed an October 2026 after-hours cutover of all 12 active campaigns to the Twilio TLS/SRTP trunk with no reported downtime. This updates campaign coverage beyond the earlier E07 milestone. It is an operator-confirmed outcome; the original pilot diagnostics are not a per-campaign audit. Encryption of inbound, agent, inter-server, PSTN, and recording paths remains outside the demonstrated scope.</p></section>
-        <section id="limits">
-          <p class="section-kicker">PUBLICATION BOUNDARY</p><h2>What this register does not establish</h2>
-          <p>The original test data confirms <strong>a secure outbound Asterisk-to-Twilio trunk path and an answered encrypted call</strong>; the operator separately confirms that all 12 active campaigns migrated to the secure trunk in October 2026. Neither assertion establishes organization-wide encryption, full legacy-route retirement, protection of all inbound/agent/inter-server/PSTN legs, complete recording security, certificate-refresh reliability, sustained load capacity, comprehensive failover/transfer testing, plaintext-offer rejection, or organizational compliance certification.</p>
-          <h3>Platform references</h3>
-          <ul><li><a href="https://www.twilio.com/docs/sip-trunking">Twilio Elastic SIP Trunking</a></li><li><a href="https://www.twilio.com/docs/sip-trunking/troubleshooting">Twilio troubleshooting and call logs</a></li><li><a href="https://docs.asterisk.org/Latest_API/API_Documentation/Module_Configuration/res_pjsip/">Asterisk PJSIP configuration</a></li><li><a href="https://raw.githubusercontent.com/asterisk/asterisk/18.26.4/res/res_pjsip/pjsip_resolver.c">Asterisk 18.26.4 resolver source</a></li><li><a href="https://raw.githubusercontent.com/asterisk/asterisk/18.26.4/channels/pjsip/dialplan_functions.c">Asterisk 18.26.4 PJSIP channel functions</a></li></ul>
-          <div class="publication-notice"><h3>Publication scope</h3><p>The public excerpts omit credentials, private keys, call-party identifiers, recordings, and production addressing. Original diagnostic evidence and later operator-confirmed deployment outcomes are identified separately.</p></div>
-        </section>
-      </article>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/"><span class="brand-name">Josh Escobar</span><span class="brand-moniker">greycarpet</span></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/#work">Work</a><a href="/about/">About</a><a href="/resume/">Resume</a><a href="/#contact">Contact</a>
+      </nav>
     </div>
-    <section class="study-next"><div class="wrap study-next-inner"><div><p class="eyebrow">BACK / PROJECT NARRATIVE</p><h2>The engineering<br>story behind the data.</h2></div><a class="button primary" href="./">Read the case study ↗</a></div></section>
+  </header>
+  <main id="main" class="wrap reading-page">
+    <header class="page-header" id="evidence">
+      <p class="page-kicker"><a href="/projects/secure-voice-trunk/">Secure calling project</a> / Supporting evidence</p>
+      <h1>How the secure connection was checked</h1>
+      <p class="lead">These notes summarize the retained diagnostic records and the later rollout confirmation. The test evidence covers the calling-server connection to Twilio.</p>
+    </header>
+    <article class="prose">
+      <section class="article-section" aria-labelledby="pilot-title">
+        <h2 id="pilot-title">Initial testing</h2>
+        <p>The initial work took place on October 12 and 13, 2026. The summaries below describe historical records, not tests performed for this website.</p>
+        <details id="e01"><summary>E01. The connection before the change</summary><p>The October 12 discovery report showed the working legacy connection using unencrypted transport. Its TLS listener was disabled. This establishes the baseline for the connection that the project addressed.</p></details>
+        <details id="e02"><summary>E02. Certificate and hostname checks</summary><p>The October 12 preflight checked four resolved provider gateway paths. Certificate-chain and hostname verification passed on all four. Those checks established trusted TLS paths; they did not independently establish audio encryption or production routing.</p></details>
+        <details id="e03"><summary>E03. Loaded server settings</summary><p>The retained server output showed TLS for call setup and required encrypted audio. Configuration evidence establishes what was loaded. A completed test call was still needed to check the behavior of an actual session.</p></details>
+        <details id="e04"><summary>E04. An answered call with encrypted audio</summary><p>The October 12 echo test reached an answered state, and the server reported negotiated SRTP audio while the call was active. I separately confirmed hearing the echo and ending the call. The record supports that tested server-to-provider connection.</p></details>
+        <details id="e05"><summary>E05. Matching provider record</summary><p>The corresponding Twilio export recorded a completed call lasting 45 seconds with Secure Trunking marked true. This corroborates the local test. The export did not establish what the receiving person's telephone displayed, and its trunk identifier field was empty.</p></details>
+        <details id="e06"><summary>E06. Follow-up traffic review</summary><p>The retained October 13 review recorded 19 entries marked Secure Trunking: nine completed, six unanswered, and four failed. These are findings from an earlier review of supplied records. Unanswered and failed attempts do not prove successful audio sessions, and the figures are not a long-term success rate.</p></details>
+      </section>
+      <section class="article-section" aria-labelledby="deployment-title">
+        <h2 id="deployment-title">Production rollout</h2>
+        <details id="e07"><summary>E07. Initial deployment confirmation</summary><p>On October 13, I confirmed that the secure trunk was being used for production calling. That confirmation established deployment beyond the pilot. It did not specify the final campaign coverage.</p></details>
+        <details id="e08" open><summary>E08. Later clarification of the rollout</summary><p>In November 2026, I confirmed that all 12 campaigns active at the time moved to the secure trunk during an October after-hours cutover, with no reported downtime during the cutover. This is my confirmation as the environment owner. It is separate from the diagnostic evidence for the initial pilot.</p></details>
+      </section>
+      <section class="article-section" id="limits">
+        <h2>What this evidence covers</h2>
+        <p>The records support a configured encrypted server-to-provider connection, an answered test call with encrypted audio, and a matching secure provider record. The later owner confirmation establishes the reported rollout to 12 active campaigns.</p>
+        <p>The case study does not establish encryption of every call leg, endpoint, or recording. It also does not claim an independent campaign audit, sustained availability measurement, or organization-wide compliance certification.</p>
+        <p><a class="text-link" href="https://github.com/greycarpet/greycarpet.github.io/blob/main/projects/secure-voice-trunk/EVIDENCE.md">Read the detailed evidence register on GitHub</a></p>
+      </section>
+    </article>
+    <section class="article-section related-links">
+      <p><a class="text-link" href="/projects/secure-voice-trunk/">Return to the secure calling project</a></p>
+    </section>
   </main>
-  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="../../" aria-label="greycarpet, home">greycarpet</a><span class="footer-descriptor">Josh Escobar · Linux systems &amp; infrastructure engineering</span><div class="footer-end"><a href="https://github.com/greycarpet" target="_blank" rel="noopener noreferrer">GitHub ↗</a><span>© <span id="year">2026</span> Josh Escobar</span></div></div></footer>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="/"><span class="brand-name">Josh Escobar</span><span class="brand-moniker">greycarpet</span></a>
+      <div class="footer-links"><a href="https://www.linkedin.com/in/joshescobarx/">LinkedIn</a><a href="https://github.com/greycarpet">GitHub</a></div>
+    </div>
+  </footer>
 </body>
 </html>

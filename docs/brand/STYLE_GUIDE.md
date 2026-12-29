@@ -1,3 +1,5 @@
+> **Current direction, December 28, 2026:** This guide is retained as a historical record. The selected **Warm Editorial** refresh supersedes its Nocturnal Lab dark palette, typography, narrow headline, and earlier layout direction. Read [REFRESH_BRIEF.md](REFRESH_BRIEF.md) for the current light multi-page design, burnt orange accents, IT Engineer positioning, and release status. Josh explicitly authorized publication of the current redesign before continuing to More work. More work is deferred from this release. Deployment and rendered browser QA have not yet been confirmed.
+
 # greycarpet — Brand & Website Style Guide
 
 > **Version:** 1.0  
