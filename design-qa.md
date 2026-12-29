@@ -43,7 +43,7 @@ No visual match, responsive pass, accessibility compliance or deployment success
 | Spacing and layout rhythm | Responsive CSS prepared; rendered proportions and overflow unverified. |
 | Colors and tokens | Warm white, charcoal and burnt orange configured; calculated accent-on-paper contrast 5.69:1, white-on-accent 5.99:1, body text 13.71:1 and muted text 5.46:1. These calculations do not replace visual or accessibility testing. |
 | Images | Supplied portrait used through generated cutout and circular treatment; actual rendered crop and edge quality still need inspection. |
-| Copy and content | Current project drafts applied, About expanded from owner statements, no em dashes in authored HTML. Josh approved the full public About copy, including its four values, on December 28, 2026. Other project copy remains draft. Final presentation and publication remain pending. |
+| Copy and content | Current project drafts applied, About expanded from owner statements, no em dashes in authored HTML. Josh approved the full public About copy, including its four values, and the main Reporting Hub narrative on December 28, 2026. The requested Reporting Hub technologies and methods section is prepared for review. Other project narratives remain drafts. Final presentation and publication remain pending. |
 
 ## Functional checks completed outside Browser
 
