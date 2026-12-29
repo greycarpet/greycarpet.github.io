@@ -6,7 +6,7 @@ Josh Escobar's portfolio for IT engineering, business systems, automation, and u
 
 The working redesign follows **Warm Editorial**, the selected light direction with burnt orange accents and a professional portrait. It is a multi-page site with a focused homepage and a fuller About page. The current direction is documented in [the refresh brief](docs/brand/REFRESH_BRIEF.md).
 
-**Content status:** this refresh is a review draft pending publication. Josh accepted the full public About copy, including its four values, and the Reporting Hub narrative with its corrected technical section on December 28, 2026. The revised Cloud Transition narrative and technical section are prepared for review. Secure calling and other project narratives remain drafts; remaining site copy and final presentation are still under review. Content approval does not approve publication. The historical brand guide remains available as a record; its Nocturnal Lab visual direction has been superseded.
+**Release status:** Josh explicitly authorized publication of the current redesign on December 28, 2026, before continuing to More work. This release includes the homepage, About, Resume/PDF, three featured projects, the existing workstation case, and supporting evidence. More work is deferred; its draft remains saved separately and in repository history. The local browser preview remains blocked by HTTP 503. Deployment and rendered browser QA have not yet been confirmed. The historical brand guide remains available as a record; its Nocturnal Lab visual direction has been superseded.
 
 ## Pages
 
@@ -18,8 +18,7 @@ The working redesign follows **Warm Editorial**, the selected light direction wi
 | [Cloud transition](projects/cloud-transition/index.html) | Completing remote access, support, and service migration |
 | [Secure calling](projects/secure-voice-trunk/index.html) | Protecting the calling-server connection to the phone provider |
 | [Secure calling evidence](projects/secure-voice-trunk/evidence.html) | Supporting records and the limits of what they establish |
-| [More work](more-work/index.html) | Additional short project summaries |
-| [Workstation project](projects/ansible-linux-deployment/index.html) | Supporting case study linked from More work |
+| [Workstation project](projects/ansible-linux-deployment/index.html) | Existing case study retained at its published URL |
 | [Resume](resume/index.html) | Public career summary and [PDF download](assets/Josh_Escobar_Resume.pdf) |
 | [404](404.html) | Recovery links for a missing page |
 
@@ -41,7 +40,7 @@ npm run dev
 
 The command runs `tools/preview.mjs` at `http://127.0.0.1:4173/` by default. It accepts `--host` and `--port` arguments and serves the local custom 404 page for missing files. There is no dependency installation or build step for the static site.
 
-Check the homepage, About, Resume, More work, all case studies, the evidence page, and a missing route. Check navigation, keyboard focus, narrow layouts, links, and the PDF download before publishing.
+Check the homepage, About, Resume, all case studies, the evidence page, and a missing route. For this authorized release, rendered layout, keyboard, navigation, link, and PDF-download checks will be completed on GitHub Pages because the local browser preview is blocked.
 
 ## Updating the public resume
 
@@ -55,6 +54,6 @@ The generator writes `assets/Josh_Escobar_Resume.pdf`. Review the rendered PDF a
 
 ## Publishing
 
-Keep the established GitHub Pages workflow: prepare changes on a dedicated feature branch, review the content and rendered site, then publish through an intentional pull request merge into `main`. The local preview server does not change the production host.
+Keep the established GitHub Pages workflow: prepare changes on a dedicated feature branch and publish through an intentional pull request merge into `main`. Josh has authorized this release. Verify the Pages deployment and rendered site afterward, correct any observed issues, and update `design-qa.md`. Publication authorization does not mean deployment or visual verification has already succeeded.
 
 Use public presentation assets and appropriately scoped project evidence. Do not commit private company records, credentials, raw operational logs, employee data, or font files. A feature branch in this public repository is also public.

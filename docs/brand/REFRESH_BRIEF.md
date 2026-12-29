@@ -2,7 +2,7 @@
 
 **Updated:** December 28, 2026  
 **Direction:** Warm Editorial, selected as the starting point  
-**Status:** Review draft pending publication. Josh accepted the full public About copy, including its four values, and the Reporting Hub narrative with its corrected technical section on December 28, 2026. The revised Cloud Transition narrative and technical section are prepared for review. Secure calling and other project narratives remain drafts; remaining site copy and final presentation are under review. Content approval does not approve publication.
+**Status:** Josh explicitly authorized publication of the current redesign on December 28, 2026, before continuing to More work. This release includes the homepage, About, Resume/PDF, three featured projects, the existing workstation case, and supporting evidence. More work is deferred; its draft remains saved separately and in repository history. The local browser preview remains blocked by HTTP 503. Deployment and rendered browser QA have not yet been confirmed.
 
 ## Purpose and positioning
 
@@ -15,11 +15,11 @@ Use professional, simple first-person language that a nontechnical reader can fo
 - **Home:** name, IT Engineer title, brief introduction, professional portrait, three featured projects, a short About introduction, and contact action.
 - **About:** fuller background, approach to work, approved values and personal background, and the explanation of the greycarpet technical moniker.
 - **Three featured case studies:** Reporting Hub, cloud transition, and secure calling, each with its own page.
-- **More work:** six draft supporting summaries, including a link to the existing workstation project.
+- **Deferred next phase: More work.** The six supporting summaries remain saved separately and in repository history; this page is excluded from the current release.
 - **Resume:** public HTML career summary with a PDF generated from the same content.
-- **Supporting pages:** secure calling evidence and the custom 404 page.
+- **Supporting pages:** the existing workstation case, secure calling evidence, and the custom 404 page. Existing published URLs remain available.
 
-The primary navigation is Work, About, Resume, and Contact. Work and Contact lead to their homepage sections; About and Resume lead to dedicated pages. The three homepage project links and More work link open their own pages.
+The primary navigation is Work, About, Resume, and Contact. Work and Contact lead to their homepage sections; About and Resume lead to dedicated pages. The three homepage project links open their own pages. Supporting case links return to featured work while More work is deferred.
 
 The canonical brand spelling is **greycarpet**, lowercase. Its explanation belongs on About. The existing source establishes that it is Josh's personal technical moniker with an associated carpet creature; no origin story is implied beyond confirmed source material.
 
@@ -49,12 +49,12 @@ The site remains plain HTML, CSS, and JavaScript with directory-based pages. No 
 
 `resume/index.html`, specifically `#resume-content`, is the canonical public resume source. `tools/build_public_resume.py` generates `assets/Josh_Escobar_Resume.pdf` from it. Review the PDF after content changes.
 
-Preserve the existing feature-branch and pull-request publishing workflow. Review the content, desktop and narrow layouts, keyboard operation, links, and affected downloads before an intentional merge into `main`. A local preview does not mean the live site has changed.
+Preserve the existing feature-branch and pull-request publishing workflow. Josh explicitly authorized this release on December 28, 2026. The local browser preview remains blocked by HTTP 503, so rendered desktop and narrow layouts, keyboard operation, links, and downloads will be verified on the authorized GitHub Pages deployment. Deployment and visual QA have not yet been confirmed.
 
 ## Decision status
 
 **Selected or confirmed:** Warm Editorial as the starting point; a multi-page site; a fuller About page; the moniker explanation on About; IT Engineer positioning; three featured projects; the professional headshot; burnt orange as the preferred accent; professional plain language; no authored em dashes; the full public About copy, including the exact Curiosity, Service, Reliability, and Integrity statements, and the Reporting Hub narrative with its corrected technical section, accepted December 28, 2026.
 
-**Still under review:** the revised Cloud Transition narrative and technical section, the secure calling narrative and other project drafts, remaining site wording, the complete More work selection, and final page presentation before publication. Content approval does not approve publication.
+**Next phase:** review and refine More work after this release. Its draft summaries are excluded from the public site for now. **Verification still pending:** the Pages deployment and rendered browser checks; publication is authorized.
 
 The older [style guide](STYLE_GUIDE.md) is retained as historical context. This brief supersedes its Nocturnal Lab palette, typography, narrow professional headline, and earlier layout direction. Its requirements for factual scope, professional identity, accessibility, and careful publication remain applicable where they do not conflict with newer owner decisions.
