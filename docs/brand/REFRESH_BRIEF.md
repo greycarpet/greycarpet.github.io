@@ -2,7 +2,7 @@
 
 **Updated:** December 28, 2026  
 **Direction:** Warm Editorial, selected as the starting point  
-**Status:** Review draft pending publication. The four About values statements are approved. Remaining copy and presentation are under review.
+**Status:** Review draft pending publication. Josh approved the full public About copy, including its four values, on December 28, 2026. Other project copy remains draft; remaining site copy and final presentation are under review. About content approval does not approve publication.
 
 ## Purpose and positioning
 
@@ -53,8 +53,8 @@ Preserve the existing feature-branch and pull-request publishing workflow. Revie
 
 ## Decision status
 
-**Selected or confirmed:** Warm Editorial as the starting point; a multi-page site; a fuller About page; the moniker explanation on About; IT Engineer positioning; three featured projects; the professional headshot; burnt orange as the preferred accent; professional plain language; no authored em dashes; the exact About values statements for Curiosity, Service, Reliability, and Integrity.
+**Selected or confirmed:** Warm Editorial as the starting point; a multi-page site; a fuller About page; the moniker explanation on About; IT Engineer positioning; three featured projects; the professional headshot; burnt orange as the preferred accent; professional plain language; no authored em dashes; the full public About copy, including the exact Curiosity, Service, Reliability, and Integrity statements, approved December 28, 2026.
 
-**Still under review:** remaining public wording, the complete More work selection, and final page presentation before publication. The four About values statements have been approved; publication remains pending.
+**Still under review:** other site wording, including draft project copy, the complete More work selection, and final page presentation before publication. About content approval does not approve publication.
 
 The older [style guide](STYLE_GUIDE.md) is retained as historical context. This brief supersedes its Nocturnal Lab palette, typography, narrow professional headline, and earlier layout direction. Its requirements for factual scope, professional identity, accessibility, and careful publication remain applicable where they do not conflict with newer owner decisions.

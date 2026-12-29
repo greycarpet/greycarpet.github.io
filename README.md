@@ -6,7 +6,7 @@ Josh Escobar's portfolio for IT engineering, business systems, automation, and u
 
 The working redesign follows **Warm Editorial**, the selected light direction with burnt orange accents and a professional portrait. It is a multi-page site with a focused homepage and a fuller About page. The current direction is documented in [the refresh brief](docs/brand/REFRESH_BRIEF.md).
 
-**Content status:** this refresh is a review draft pending publication. Josh has approved the wording of the four About values: Curiosity, Service, Reliability, and Integrity. Remaining copy and presentation are still under review. The historical brand guide remains available as a record; its Nocturnal Lab visual direction has been superseded.
+**Content status:** this refresh is a review draft pending publication. Josh approved the full public About copy, including its four values, on December 28, 2026. Other project copy remains draft; remaining site copy and final presentation are still under review. About content approval does not approve publication. The historical brand guide remains available as a record; its Nocturnal Lab visual direction has been superseded.
 
 ## Pages
 
