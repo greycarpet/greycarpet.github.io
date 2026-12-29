@@ -70,6 +70,10 @@ section,article,h2,h3,[id]{scroll-margin-top:1.5rem}
 .article-section>:last-child{margin-bottom:0}
 .article-section ul,.article-section ol{padding-left:1.4rem}
 .related-links{display:flex;flex-wrap:wrap;gap:1rem 2rem;padding-top:1.8rem;font-weight:600}
+@media screen{
+ .reading-page>article+.article-section{margin-top:2.25rem}
+ section.related-links{display:block}
+}
 .note{color:var(--muted);font-size:1.05rem}
 .lead{font-size:1.45rem}
 .about-page{max-width:1040px}
