@@ -29,33 +29,38 @@
   </header>
   <main id="main" class="wrap reading-page">
     <header class="page-header">
-      <p class="page-kicker"><a href="/#work">Selected work</a> / ECA Direct&#x27;s calling-server connection to Twilio</p>
+      <p class="page-kicker"><a href="/#work">Selected work</a> / ECA Direct's connection to its phone provider</p>
       <h1>Securing the connection for business calls</h1>
-      <p class="lead">I secured the connection between ECA Direct's calling server and its phone provider as part of a broader effort to align our systems with IT governance policies.</p>
+      <p class="lead">I replaced the unencrypted connection between ECA Direct's calling server and its phone provider, Twilio, with a tested, encrypted connection.</p>
     </header>
     <article class="prose">
       <section class="article-section" id="baseline">
         <h2>The challenge</h2>
-        <p>ECA Direct handles sensitive health information. While applying security improvements, I addressed the unencrypted connection between our calling server and Twilio.</p>
-<p>The work focused on protecting that connection while keeping the calling service usable for the business.</p>
+        <p>ECA Direct handles sensitive health information. This project was part of a broader effort to align our systems with the company's technology and security policies.</p>
+        <p>The change needed to protect the connection to our phone provider while keeping the calling service available.</p>
       </section>
       <section class="article-section" id="design">
         <h2>My contribution</h2>
-        <p>I supplied documentation for configuring VICIdial telephony servers and asked AI to review Twilio's requirements. I configured the secure trunk in the Twilio console, which established the provider side of the connection.</p>
-<p>I then worked through several rounds of server discovery and configuration review with AI. We used those findings to identify the settings that needed to change. AI developed the configuration script for the server changes.</p>
+        <p>I configured the provider side of the secure connection in Twilio's control panel. I also supplied VICIdial configuration documentation and asked AI to review Twilio's requirements.</p>
+        <p>I worked with AI to review the server's existing settings and identify what needed to change. AI developed the script for those server changes.</p>
       </section>
       <section class="article-section" id="proof">
         <h2>How I checked the change</h2>
-        <p>After the configuration work was complete, I placed test calls through the new trunk. I checked the results in the Twilio console and confirmed that those calls were recorded as secure.</p>
-<p>The project evidence also records a successful test call with encrypted audio between the calling server and Twilio.</p>
+        <p>After the configuration work, I placed test calls through the new connection. I checked Twilio's control panel and confirmed that those calls were marked secure.</p>
+        <p>The project evidence also records a successful test call with encrypted audio between the calling server and Twilio.</p>
       </section>
       <section class="article-section" id="outcome">
-        <h2>The result</h2>
-        <p>The secure connection was rolled out to all 12 campaigns active at the time during an after-hours cutover in October 2026, with no reported downtime during the cutover.</p>
-<p>This added a specific safeguard to the calling workflow as part of the wider governance remediation work.</p>
+        <h2>What changed</h2>
+        <p>In October 2026, all 12 campaigns active at the time moved to the new connection during an after-hours change. No downtime was reported during the change.</p>
       </section>
       <section class="article-section" id="constraints">
-        <h2>Technical scope</h2>
+        <h2 id="technologies-and-methods">Technologies and methods</h2>
+        <ul>
+          <li><strong>Calling platform:</strong> Linux, VICIdial, Asterisk, PJSIP.</li>
+          <li><strong>Phone provider:</strong> Twilio Elastic SIP Trunking.</li>
+          <li><strong>Connection protection:</strong> TLS, SRTP.</li>
+          <li><strong>Methods:</strong> Documentation review, configuration review, AI-generated scripts, certificate validation, test calls, Twilio call-log review.</li>
+        </ul>
         <p>The connection used TLS to protect call setup and SRTP to protect audio between the calling server and Twilio. This case study covers that server-to-provider connection.</p>
       </section>
     </article>
