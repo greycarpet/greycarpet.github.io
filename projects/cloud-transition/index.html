@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#FAF9F6">
   <title>Completing the move to the cloud | Josh Escobar</title>
-  <meta name="description" content="How Josh Escobar completed the final cloud transition with file access, remote support, and monitoring within a 48-hour deadline.">
+  <meta name="description" content="How Josh Escobar completed the final cloud transition within a 48-hour deadline and introduced monitoring tools.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Completing the move to the cloud | Josh Escobar">
-  <meta property="og:description" content="How Josh Escobar completed the final cloud transition with file access, remote support, and monitoring within a 48-hour deadline.">
+  <meta property="og:description" content="How Josh Escobar completed the final cloud transition within a 48-hour deadline and introduced monitoring tools.">
   <meta property="og:url" content="https://greycarpet.github.io/projects/cloud-transition/">
   <link rel="canonical" href="https://greycarpet.github.io/projects/cloud-transition/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,7 +31,7 @@
     <header class="page-header">
       <p class="page-kicker"><a href="/#work">Selected work</a> / ECA Direct&#x27;s final transition to remote operations</p>
       <h1>Completing the move to the cloud</h1>
-      <p class="lead">I completed the final stage of ECA Direct's cloud transition within a 48-hour deadline. The work moved the remaining local services and put remote access, employee support, and monitoring in place.</p>
+      <p class="lead">I completed the final stage of ECA Direct's cloud transition within a 48-hour deadline. The work moved the remaining local services and put remote access and employee support in place. I also introduced monitoring and alerting tools during the transition.</p>
     </header>
     <article class="prose">
       <section class="article-section" id="the-challenge">
@@ -48,15 +48,17 @@
       <section class="article-section" id="access-and-support-for-remote-employees">
         <h2>Access and support for remote employees</h2>
         <p>Employees accessed the Linux file server through shared folders displayed as drives in Windows. WireGuard provided a VPN, a secure connection to company systems, and Samba provided the file sharing.</p>
-        <p>The remote access server also ran RustDesk, which let me connect to employees' computers and provide remote support. I put monitoring systems, including Grafana, in place during the same transition.</p>
+        <p>The remote access server also ran RustDesk, which let me connect to employees' computers and provide remote support.</p>
+        <p>I also set up tools for server performance dashboards, service availability checks, and alert notifications. Loki was installed for centralized logs, with log collection still pending in the setup notes.</p>
       </section>
       <section class="article-section" id="how-i-checked-the-setup">
         <h2>How I checked the setup</h2>
         <p>I used RustDesk to connect remotely and work through normal calling tasks, including signing into VICIdial and placing calls.</p>
+        <p>A separate delivery diagnostic recorded a successful test of Alertmanager's email integration.</p>
       </section>
       <section class="article-section" id="what-changed">
         <h2>What changed</h2>
-        <p>By the deadline, the remaining file and application services had moved to the cloud, and remote access, support, workstation setup, and monitoring were working. Employees could reach shared files and receive IT support away from the office.</p>
+        <p>By the deadline, the remaining file and application services had moved to the cloud, and remote access, support, and workstation setup were working. Employees could reach shared files and receive IT support away from the office.</p>
       </section>
       <section class="article-section" id="technologies-and-methods">
         <h2>Technologies and methods</h2>
@@ -64,7 +66,8 @@
           <li><strong>File access:</strong> Linux, Samba, Windows mapped drives.</li>
           <li><strong>Remote access and support:</strong> WireGuard VPN, RustDesk.</li>
           <li><strong>Configuration and automation:</strong> Ansible, PowerShell, Bash, SSH.</li>
-          <li><strong>Monitoring:</strong> Grafana.</li>
+          <li><strong>Monitoring and alerting:</strong> Grafana, Prometheus, Node Exporter, Uptime Kuma, Alertmanager.</li>
+          <li><strong>Centralized logging:</strong> Loki (installed; log collection pending in the setup notes).</li>
           <li><strong>Methods:</strong> Requirements questionnaires, scripted setup, workstation configuration, functional checks.</li>
         </ul>
         <p>Ansible configured workstation WireGuard access. PowerShell automated Windows drive mappings, while Bash scripts ran over SSH for the VPN and RustDesk server setup.</p>
