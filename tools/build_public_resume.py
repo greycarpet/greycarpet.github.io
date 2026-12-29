@@ -1,166 +1,192 @@
-"""Build the public, one-page resume. Requires ReportLab and Python 3.10+.
-Career content matches the November 2026 resume and career evidence profile.
-Public contact uses LinkedIn; phone and email remain in the application copy.
-Run from any directory; inspect the generated PDF before publishing.
+"""Build the public resume PDF from the public resume HTML.
+
+Requires Python 3.10+ and ReportLab. The article with id="resume-content" in
+resume/index.html is the single content source. Navigation, download/print
+controls, and the website's closing call to action are not part of the PDF.
+Public contact is LinkedIn and the portfolio URL only.
+
+Run from any directory, then render and inspect the PDF before publishing.
 """
+
+from html import escape
+from html.parser import HTMLParser
 from pathlib import Path
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Table, TableStyle
-from reportlab.lib.styles import ParagraphStyle
+from urllib.parse import urljoin
+
 from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import letter
-ROOT = Path(__file__).resolve().parents[1]
-out = ROOT / 'assets' / 'Josh_Escobar_Resume.pdf'
-styles = {
- 'Title': ParagraphStyle('name', fontName='Helvetica-Bold', fontSize=26, leading=29, spaceAfter=1),
- 'Subtitle': ParagraphStyle('target', fontName='Helvetica-Bold', fontSize=15, leading=18, spaceAfter=9),
- 'Contact': ParagraphStyle('contact', fontName='Helvetica', fontSize=9, leading=11, spaceAfter=8),
- 'Heading 1': ParagraphStyle('section', fontName='Helvetica-Bold', fontSize=10, leading=12, spaceBefore=7, spaceAfter=3, keepWithNext=True),
- 'Normal': ParagraphStyle('body', fontName='Helvetica', fontSize=9.5, leading=11.1, spaceAfter=2),
- 'List Bullet': ParagraphStyle('bullet', fontName='Helvetica', fontSize=9.5, leading=11.1, leftIndent=16, firstLineIndent=-10, spaceAfter=3),
- 'Date': ParagraphStyle('date', fontName='Helvetica', fontSize=9, leading=11.1, alignment=2),
-}
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.platypus import KeepTogether, Paragraph, SimpleDocTemplate, Spacer
 
-CONTENT = [('Title', 'JOSH ESCOBAR', 'JOSH ESCOBAR'),
- ('Subtitle',
-  'LINUX SYSTEMS AND INFRASTRUCTURE ENGINEER',
-  'LINUX SYSTEMS AND INFRASTRUCTURE ENGINEER'),
- ('Contact',
-  'Austin, TX | <link '
-  'href="https://www.linkedin.com/in/joshescobarx/">linkedin.com/in/joshescobarx</link> | <link '
-  'href="https://greycarpet.github.io/">greycarpet.github.io</link>',
-  ''),
- ('Heading 1', 'PROFESSIONAL SUMMARY', 'PROFESSIONAL SUMMARY'),
- ('Normal',
-  'Hands-on infrastructure professional and U.S. Coast Guard veteran focused on Linux '
-  'administration, networking, automation, and production support. Delivered Linux migrations, '
-  'improved VoIP reliability, and automated business reporting. Seeking individual contributor '
-  'opportunities in Linux systems administration and infrastructure engineering.',
-  'Hands-on infrastructure professional and U.S. Coast Guard veteran focused on Linux '
-  'administration, networking, automation, and production support. Delivered Linux migrations, '
-  'improved VoIP reliability, and automated business reporting. Seeking individual contributor '
-  'opportunities in Linux systems administration and infrastructure engineering.'),
- ('Heading 1', 'TECHNICAL SKILLS', 'TECHNICAL SKILLS'),
- ('Normal',
-  '<b>Systems: </b>Ubuntu, Lubuntu, openSUSE/ViciBox, systemd, SSH, Samba, LUKS, ext4, Linux '
-  'permissions',
-  'Systems: Ubuntu, Lubuntu, openSUSE/ViciBox, systemd, SSH, Samba, LUKS, ext4, Linux permissions'),
- ('Normal',
-  '<b>Networking and security: </b>TCP/IP, DNS, WireGuard, firewalls, Fail2ban, packet capture, '
-  'TLS/SRTP',
-  'Networking and security: TCP/IP, DNS, WireGuard, firewalls, Fail2ban, packet capture, TLS/SRTP'),
- ('Normal',
-  '<b>Operations: </b>Grafana, Prometheus, Uptime Kuma, Asterisk, VICIdial, Windows endpoints, '
-  'Active Directory fundamentals',
-  'Operations: Grafana, Prometheus, Uptime Kuma, Asterisk, VICIdial, Windows endpoints, Active '
-  'Directory fundamentals'),
- ('Normal',
-  '<b>Automation: </b>Basic Bash and SQL; AI-assisted Ansible, Python automation, PowerShell, and '
-  'Docker Compose configuration',
-  'Automation: Basic Bash and SQL; AI-assisted Ansible, Python automation, PowerShell, and Docker '
-  'Compose configuration'),
- ('Normal',
-  '<b>Certifications: </b>CompTIA A+, Network+, Linux+',
-  'Certifications: CompTIA A+, Network+, Linux+'),
- ('Heading 1', 'PROFESSIONAL EXPERIENCE', 'PROFESSIONAL EXPERIENCE'),
- ('Normal',
-  '<b>ECA Direct, Inc. | Austin, TX</b>\tOctober 2023–Present',
-  'ECA Direct, Inc. | Austin, TX\tOctober 2023–Present'),
- ('Normal',
-  '<b>Director of Information Technology</b>\tNovember 2025–Present',
-  'Director of Information Technology\tNovember 2025–Present'),
- ('Normal',
-  'Technical owner for approximately 50 employees, 200,000–250,000 monthly call minutes, and '
-  'approximately 25 agents at peak production concurrency.',
-  'Technical owner for approximately 50 employees, 200,000–250,000 monthly call minutes, and '
-  'approximately 25 agents at peak production concurrency.'),
- ('List Bullet',
-  'Migrated approximately 300 GB of sensitive client data to Ubuntu/Samba with LUKS encryption and '
-  'rebuilt access controls, with no operating-hours disruption for six users.',
-  'Migrated approximately 300 GB of sensitive client data to Ubuntu/Samba with LUKS encryption and '
-  'rebuilt access controls, with no operating-hours disruption for six users.'),
- ('List Bullet',
-  'Automated reporting across 32 campaigns and delivered a self-service platform using AI-assisted '
-  'development, reducing estimated weekly effort from eight staff hours to 30 minutes.',
-  'Automated reporting across 32 campaigns and delivered a self-service platform using AI-assisted '
-  'development, reducing estimated weekly effort from eight staff hours to 30 minutes.'),
- ('List Bullet',
-  'Migrated telephony from VPS to VDS without agent disruption; reported voice-quality complaints '
-  'fell from 3–5 per week to zero following the March 2026 cutover.',
-  'Migrated telephony from VPS to VDS without agent disruption; reported voice-quality complaints '
-  'fell from 3–5 per week to zero following the March 2026 cutover.'),
- ('List Bullet',
-  'Used Grafana/Prometheus alerts to identify and contain unauthorized cryptomining; preserved '
-  'evidence, revoked compromised access, and hardened SSH with no production downtime.',
-  'Used Grafana/Prometheus alerts to identify and contain unauthorized cryptomining; preserved '
-  'evidence, revoked compromised access, and hardened SSH with no production downtime.'),
- ('List Bullet',
-  'Corrected IVR routing and queue timeouts, reducing affected toll-free inbound charges by 74% '
-  'and saving $923.56 in the following billing cycle.',
-  'Corrected IVR routing and queue timeouts, reducing affected toll-free inbound charges by 74% '
-  'and saving $923.56 in the following billing cycle.'),
- ('Normal',
-  '<b>Information Technology Support Specialist</b>\tOctober 2023–November 2025',
-  'Information Technology Support Specialist\tOctober 2023–November 2025'),
- ('List Bullet',
-  'Migrated approximately 50 aging Windows workstations to Lubuntu over a weekend, returning the '
-  'fleet to service by the next business day with limited hardware upgrades.',
-  'Migrated approximately 50 aging Windows workstations to Lubuntu over a weekend, returning the '
-  'fleet to service by the next business day with limited hardware upgrades.'),
- ('List Bullet',
-  'Standardized applications and endpoint security through AI-assisted Ansible development; '
-  'estimated provisioning time fell from 1–2 hours to about 10 minutes per workstation.',
-  'Standardized applications and endpoint security through AI-assisted Ansible development; '
-  'estimated provisioning time fell from 1–2 hours to about 10 minutes per workstation.'),
- ('List Bullet',
-  'Contained an unauthorized-calling incident using Firewalld, Fail2ban, SSH restrictions, and '
-  'credential rotation; authored the root-cause analysis.',
-  'Contained an unauthorized-calling incident using Firewalld, Fail2ban, SSH restrictions, and '
-  'credential rotation; authored the root-cause analysis.'),
- ('Normal',
-  '<b>Information Systems Technician | United States Coast Guard</b>\tDecember 2019–December 2021',
-  'Information Systems Technician | United States Coast Guard\tDecember 2019–December 2021'),
- ('List Bullet',
-  'Supported approximately 60+ users across Windows, Active Directory, classified and unclassified '
-  'accounts, endpoint support, and authentication devices.',
-  'Supported approximately 60+ users across Windows, Active Directory, classified and unclassified '
-  'accounts, endpoint support, and authentication devices.'),
- ('List Bullet',
-  'Assisted a senior administrator with a Windows Server 2012-to-2016 domain controller upgrade, '
-  'completing installation and validation within a one-hour maintenance window.',
-  'Assisted a senior administrator with a Windows Server 2012-to-2016 domain controller upgrade, '
-  'completing installation and validation within a one-hour maintenance window.'),
- ('List Bullet',
-  'Installed and configured a Red Hat-based Minotaur HUB, including operating system, networking, '
-  'and application configuration.',
-  'Installed and configured a Red Hat-based Minotaur HUB, including operating system, networking, '
-  'and application configuration.'),
- ('Heading 1', 'EDUCATION', 'EDUCATION'),
- ('Normal',
-  'Network Engineer Program | CyberTex Institute of Technology\tExpected February 2027',
-  'Network Engineer Program | CyberTex Institute of Technology\tExpected February 2027'),
- ('Normal',
-  'B.S., User Experience | Full Sail University\t2024',
-  'B.S., User Experience | Full Sail University\t2024')]
-story=[]
-for kind,html,plain in CONTENT:
-    if '\t' in plain:
-        # Right-aligned dates retain a predictable, selectable reading order.
-        left,right=html.split('\t',1)
-        row=Table([[Paragraph(left,styles['Normal']),Paragraph(right,styles['Date'])]],colWidths=[342,146.4], hAlign='LEFT')
-        row.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'TOP'),('LEFTPADDING',(0,0),(-1,-1),0),('RIGHTPADDING',(0,0),(-1,-1),0),('TOPPADDING',(0,0),(-1,-1),0),('BOTTOMPADDING',(0,0),(-1,-1),2)]))
-        row.keepWithNext=True
-        story.append(row)
-    else:
-        if kind=='List Bullet':html='&#8226; '+html
-        story.append(Paragraph(html,styles[kind]))
-def frame(canvas,doc):
-    canvas.saveState()
-    canvas.setFillColor(HexColor('#94B6CF'))
-    canvas.rect(0,0,42,792,fill=1,stroke=0)
-    canvas.restoreState()
-    canvas.setTitle('Josh Escobar - Linux Systems and Infrastructure Engineer')
-    canvas.setAuthor('Josh Escobar')
-    canvas.setSubject('Hands-on individual contributor resume')
-doc=SimpleDocTemplate(str(out),pagesize=letter,leftMargin=72,rightMargin=39.6,topMargin=50,bottomMargin=39.6,pageCompression=1)
-doc.build(story,onFirstPage=frame,onLaterPages=frame)
-print(out)
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT / "resume" / "index.html"
+OUTPUT = ROOT / "assets" / "Josh_Escobar_Resume.pdf"
+SITE = "https://greycarpet.github.io/"
+ACCENT = HexColor("#A44724")
+INK = HexColor("#272A2D")
+MUTED = HexColor("#50565A")
+
+
+class ResumeParser(HTMLParser):
+    """Extract semantic content blocks, retaining safe inline links and bold."""
+
+    BLOCKS = {"h1", "h2", "h3", "p", "li"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.depth = 0
+        self.excluded_depth = 0
+        self.current = None
+        self.fragments = []
+        self.blocks = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if not self.depth:
+            if tag == "article" and attrs.get("id") == "resume-content":
+                self.depth = 1
+            return
+        if tag not in {"br", "img", "hr", "meta", "link", "input"}:
+            self.depth += 1
+        if self.excluded_depth:
+            return
+        if "data-pdf-exclude" in attrs:
+            self.excluded_depth = self.depth
+            return
+        if tag in self.BLOCKS:
+            if self.current:
+                raise ValueError("Nested resume text blocks are not supported")
+            self.current = (tag, attrs.get("class", ""))
+            self.fragments = []
+        elif self.current and tag in {"strong", "b"}:
+            self.fragments.append("<b>")
+        elif self.current and tag in {"em", "i"}:
+            self.fragments.append("<i>")
+        elif self.current and tag == "a":
+            href = urljoin(SITE, attrs.get("href", ""))
+            if not href.startswith("https://"):
+                raise ValueError(f"Unsupported public resume link: {href}")
+            self.fragments.append(f'<link href="{escape(href, quote=True)}" color="#A44724">')
+        elif self.current and tag == "br":
+            self.fragments.append("<br/>")
+
+    def handle_endtag(self, tag):
+        if not self.depth:
+            return
+        if self.excluded_depth:
+            if self.depth == self.excluded_depth:
+                self.excluded_depth = 0
+            self.depth -= 1
+            return
+        if self.current and tag == self.current[0]:
+            text = " ".join("".join(self.fragments).split())
+            if text:
+                self.blocks.append((*self.current, text))
+            self.current = None
+            self.fragments = []
+        elif self.current and tag in {"strong", "b"}:
+            self.fragments.append("</b>")
+        elif self.current and tag in {"em", "i"}:
+            self.fragments.append("</i>")
+        elif self.current and tag == "a":
+            self.fragments.append("</link>")
+        self.depth -= 1
+
+    def handle_data(self, data):
+        if self.current and not self.excluded_depth:
+            self.fragments.append(escape(data))
+
+
+def register_print_fonts():
+    """Use available print fonts, with standard PDF fonts as portable fallbacks."""
+    candidates = {
+        "ResumeSerif": Path("/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf"),
+        "ResumeSans": Path("/usr/share/fonts/truetype/artifacts/lato/Lato_400Regular.ttf"),
+        "ResumeSansBold": Path("/usr/share/fonts/truetype/artifacts/lato/Lato_700Bold.ttf"),
+    }
+    if all(path.is_file() for path in candidates.values()):
+        for name, path in candidates.items():
+            pdfmetrics.registerFont(TTFont(name, str(path)))
+        pdfmetrics.registerFontFamily("ResumeSans", normal="ResumeSans", bold="ResumeSansBold")
+        return "ResumeSerif", "ResumeSans", "ResumeSansBold"
+    return "Times-Bold", "Helvetica", "Helvetica-Bold"
+
+
+def build():
+    source = SOURCE.read_text(encoding="utf-8")
+    if any(mark in source for mark in ("\u2014", "&mdash;", "&#8212;", "&#x2014;")):
+        raise ValueError("Public resume contains an em dash")
+    parser = ResumeParser()
+    parser.feed(source)
+    if not parser.blocks or parser.blocks[0][0] != "h1":
+        raise ValueError("Could not find the public resume content")
+
+    serif, sans, bold = register_print_fonts()
+    styles = {
+        "h1": ParagraphStyle("Name", fontName=serif, fontSize=27, leading=31, textColor=INK, spaceAfter=3),
+        "subtitle": ParagraphStyle("Role", fontName=bold, fontSize=15, leading=19, textColor=INK, spaceAfter=6),
+        "h2": ParagraphStyle("Section", fontName=serif, fontSize=16, leading=20, textColor=INK, spaceBefore=13, spaceAfter=7, keepWithNext=True),
+        "h3": ParagraphStyle("EmployerRole", fontName=bold, fontSize=11.3, leading=15, textColor=INK, spaceBefore=9, spaceAfter=1, keepWithNext=True),
+        "meta": ParagraphStyle("Metadata", fontName=sans, fontSize=9.5, leading=12.8, textColor=MUTED, spaceAfter=6, keepWithNext=True),
+        "p": ParagraphStyle("Body", fontName=sans, fontSize=10.25, leading=14.2, textColor=INK, spaceAfter=5.5),
+        "li": ParagraphStyle("Bullet", fontName=sans, fontSize=10.25, leading=14.2, textColor=INK, leftIndent=12, firstLineIndent=-9, spaceAfter=5),
+        "contact": ParagraphStyle("Contact", fontName=sans, fontSize=9.5, leading=13, textColor=MUTED, spaceAfter=5),
+    }
+    story = []
+    role_blocks = []
+
+    def finish_role():
+        if role_blocks:
+            story.append(KeepTogether(role_blocks.copy()))
+            role_blocks.clear()
+
+    for tag, classes, content in parser.blocks:
+        if tag in {"h2", "h3"}:
+            finish_role()
+        if "resume-headline" in classes:
+            style = styles["subtitle"]
+        elif "role-meta" in classes:
+            style = styles["meta"]
+        elif "resume-contact" in classes:
+            style = styles["contact"]
+        else:
+            style = styles[tag]
+        if tag == "li":
+            content = "&#8226; " + content
+        paragraph = Paragraph(content, style)
+        if tag == "h3" or role_blocks:
+            role_blocks.append(paragraph)
+        else:
+            story.append(paragraph)
+    finish_role()
+    story.append(Spacer(1, 2))
+
+    def frame(canvas, doc):
+        canvas.saveState()
+        canvas.setStrokeColor(ACCENT)
+        canvas.setLineWidth(0.7)
+        canvas.line(54, 754, 558, 754)
+        canvas.setFont(sans, 8.5)
+        canvas.setFillColor(MUTED)
+        canvas.drawString(54, 28, "Josh Escobar | IT Engineer")
+        canvas.drawRightString(558, 28, str(doc.page))
+        canvas.restoreState()
+
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    doc = SimpleDocTemplate(
+        str(OUTPUT), pagesize=letter,
+        leftMargin=54, rightMargin=54, topMargin=52, bottomMargin=45,
+        title="Josh Escobar | IT Engineer", author="Josh Escobar",
+        subject="Professional experience, skills, education, and certifications",
+        pageCompression=1,
+    )
+    doc.build(story, onFirstPage=frame, onLaterPages=frame)
+    print(OUTPUT)
+    print(f"Built from {len(parser.blocks)} public HTML content blocks.")
+
+
+if __name__ == "__main__":
+    build()

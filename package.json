@@ -1,0 +1,7 @@
+{
+  "name": "greycarpet-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Static portfolio with a local preview server",
+  "scripts": { "dev": "node tools/preview.mjs" }
+}
