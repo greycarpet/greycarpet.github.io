@@ -2,7 +2,7 @@
 
 **Updated:** December 28, 2026  
 **Direction:** Warm Editorial, selected as the starting point  
-**Status:** Review draft pending publication. Josh approved the full public About copy, including its four values, and the main Reporting Hub narrative on December 28, 2026. The requested Reporting Hub technologies and methods section is prepared for review. Other project narratives remain drafts; remaining site copy and final presentation are under review. Content approval does not approve publication.
+**Status:** Review draft pending publication. Josh accepted the full public About copy, including its four values, and the Reporting Hub narrative with its corrected technical section on December 28, 2026. The revised Cloud Transition narrative and technical section are prepared for review. Secure calling and other project narratives remain drafts; remaining site copy and final presentation are under review. Content approval does not approve publication.
 
 ## Purpose and positioning
 
@@ -53,8 +53,8 @@ Preserve the existing feature-branch and pull-request publishing workflow. Revie
 
 ## Decision status
 
-**Selected or confirmed:** Warm Editorial as the starting point; a multi-page site; a fuller About page; the moniker explanation on About; IT Engineer positioning; three featured projects; the professional headshot; burnt orange as the preferred accent; professional plain language; no authored em dashes; the full public About copy, including the exact Curiosity, Service, Reliability, and Integrity statements, and the main Reporting Hub narrative, approved December 28, 2026.
+**Selected or confirmed:** Warm Editorial as the starting point; a multi-page site; a fuller About page; the moniker explanation on About; IT Engineer positioning; three featured projects; the professional headshot; burnt orange as the preferred accent; professional plain language; no authored em dashes; the full public About copy, including the exact Curiosity, Service, Reliability, and Integrity statements, and the Reporting Hub narrative with its corrected technical section, accepted December 28, 2026.
 
-**Still under review:** the requested Reporting Hub technologies and methods section, other site wording and draft project narratives, the complete More work selection, and final page presentation before publication. Content approval does not approve publication.
+**Still under review:** the revised Cloud Transition narrative and technical section, the secure calling narrative and other project drafts, remaining site wording, the complete More work selection, and final page presentation before publication. Content approval does not approve publication.
 
 The older [style guide](STYLE_GUIDE.md) is retained as historical context. This brief supersedes its Nocturnal Lab palette, typography, narrow professional headline, and earlier layout direction. Its requirements for factual scope, professional identity, accessibility, and careful publication remain applicable where they do not conflict with newer owner decisions.
