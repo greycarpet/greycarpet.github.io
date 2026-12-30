@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#FAF9F6">
   <title>Making remote work possible | Josh Escobar</title>
-  <meta name="description" content="How Josh Escobar completed the final cloud transition within a 48-hour deadline and introduced monitoring tools.">
+  <meta name="description" content="Josh Escobar built a WireGuard VPN gateway, moved about 300 GB of shared files and tested remote access during a 48-hour cloud transition.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Making remote work possible | Josh Escobar">
-  <meta property="og:description" content="How Josh Escobar completed the final cloud transition within a 48-hour deadline and introduced monitoring tools.">
+  <meta property="og:description" content="Josh Escobar built a WireGuard VPN gateway, moved about 300 GB of shared files and tested remote access during a 48-hour cloud transition.">
   <meta property="og:url" content="https://greycarpet.github.io/projects/cloud-transition/">
   <meta property="og:image" content="https://greycarpet.github.io/assets/work/cloud-transition-cover-1448.jpg">
   <link rel="canonical" href="https://greycarpet.github.io/projects/cloud-transition/">
@@ -17,81 +17,156 @@
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/assets/work.css">
+  <link rel="stylesheet" href="../reporting-hub/reporting.css?v=4">
+  <link rel="stylesheet" href="./cloud.css">
+  <script src="../reporting-hub/sections.js?v=2" defer></script>
   <script src="/script.js" defer></script>
 </head>
-<body class="case-study-page">
+<body class="case-study-page paper-margins reporting cloud-transition">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="/"><span class="brand-name">Josh Escobar</span><span class="brand-moniker">greycarpet</span></a>
+      <a class="brand" href="/" aria-label="Josh Escobar, home"><span class="brand-name">Josh Escobar</span><span class="brand-moniker">greycarpet</span></a>
       <nav class="site-nav" aria-label="Primary">
         <a href="/more-work/">Work</a><a href="/about/">About</a><a href="/resume/">Resume</a><a href="https://www.linkedin.com/in/joshescobarx/">Contact</a>
       </nav>
     </div>
   </header>
-  <main id="main" tabindex="-1" class="wrap case-page">
-    <header class="case-header">
-      <p class="page-kicker"><a href="/more-work/">Work</a> / Infrastructure</p>
-      <h1>Making remote work possible</h1>
-      <p class="lead">I completed the final stage of ECA Direct's cloud transition within a 48-hour deadline. The work moved the remaining local services and put remote access and employee support in place. I also introduced monitoring and alerting tools during the transition.</p>
+  <main class="wrap" id="main" tabindex="-1">
+    <a class="hub-back" href="/more-work/"><img src="../reporting-hub/arrow-right.svg" width="22" height="22" alt="">All work</a>
+
+    <header class="hub-hero">
+      <div>
+        <p class="hub-kicker">Networking &amp; cloud infrastructure</p>
+        <h1>Making remote work possible</h1>
+        <p class="hub-lead">I built a WireGuard VPN gateway so employees could reach our private cloud network from home.</p>
+      </div>
+      <div class="hub-result" id="what-changed">
+        <p class="hub-time-label">Final cloud transition</p>
+        <p class="cloud-time">Within 48 hours</p>
+        <p class="hub-time-detail">Remote access and IT support were ready.</p>
+      </div>
     </header>
-    <div class="case-overview">
-      <div class="case-cover"><img src="/assets/work/cloud-transition-cover-848.jpg"
-                 srcset="/assets/work/cloud-transition-cover-480.jpg 480w, /assets/work/cloud-transition-cover-848.jpg 848w, /assets/work/cloud-transition-cover-1448.jpg 1448w"
-                 sizes="(max-width: 700px) calc(100vw - 42px), (max-width: 960px) calc((88vw - 1.8rem) * 11 / 21 - 2px), calc((min(88vw, 1120px) - 2.75rem) * 11 / 21 - 2px)" width="1448" height="1086" alt="" fetchpriority="high" decoding="async"></div>
-      <aside class="case-summary" aria-label="Project overview">
-        <div class="case-result"><p class="outcome-label">Final stage of the cloud transition</p><p class="outcome-value">Completed within a 48-hour deadline</p><p class="outcome-note">Remaining services, remote access, and support ready.</p></div>
-        <dl class="case-facts"><div><dt>Who it helps</dt><dd>Employees working away from the office</dd></div>
-              <div><dt>My contribution</dt><dd>Requirements, setup direction, automation, and practical checks</dd></div>
-              <div><dt>Scope</dt><dd>The final move of local file and application services, with remote access and support.</dd></div></dl>
-      </aside>
-    </div>
-    <div class="case-content">
-    <article class="prose">
-      <section class="article-section" id="the-challenge">
-        <h2>The challenge</h2>
-        <p>ECA Direct was already using a mix of office and cloud systems. The file server and an application server still ran locally. To complete the transition to remote operations, employees needed access to those services and a way to receive IT support away from the office.</p>
-        <p>The deadline required substantial after-hours work to get the services ready.</p>
-      </section>
-      <section class="article-section" id="my-contribution">
-        <h2>My contribution</h2>
-        <p>I defined how the systems needed to work and directed their setup. I asked AI to create detailed questionnaires for each intended system, then answered them to establish the context and configuration rules.</p>
-        <p>Those answers guided the setup. For the server providing secure remote access and employee support, AI generated and ran configuration scripts from my computer to the cloud server under my direction.</p>
-        <p>I also used automation to configure employees' secure connections and make shared folders available as drives in Windows.</p>
-      </section>
-      <section class="article-section" id="access-and-support-for-remote-employees">
-        <h2>Access and support for remote employees</h2>
-        <p>Employees accessed the Linux file server through shared folders displayed as drives in Windows. WireGuard provided a VPN, a secure connection to company systems, and Samba provided the file sharing.</p>
-        <p>The remote access server also ran RustDesk, which let me connect to employees' computers and provide remote support.</p>
-        <p>I also set up tools for server performance dashboards, service availability checks, alert notifications, and centralized log collection.</p>
-      </section>
-      <section class="article-section" id="how-i-checked-the-setup">
-        <h2>How I checked the setup</h2>
-        <p>I used RustDesk to connect remotely and work through normal calling tasks, including signing into VICIdial and placing calls.</p>
-        <p>A separate delivery diagnostic recorded a successful test of Alertmanager's email integration.</p>
-      </section>
-      <section class="article-section result-section" id="what-changed">
-        <h2>What changed</h2>
-        <p>By the deadline, the remaining file and application services had moved to the cloud, and remote access, support, and workstation setup were working. Employees could reach shared files and receive IT support away from the office.</p>
-      </section>
-      <section class="article-section keyword-panel" id="technologies-and-methods">
-        <h2>Technologies and methods</h2>
-        <ul>
-          <li><strong>File access:</strong> Linux, Samba, Windows mapped drives.</li>
-          <li><strong>Remote access and support:</strong> WireGuard VPN, RustDesk.</li>
-          <li><strong>Configuration and automation:</strong> Ansible, PowerShell, Bash, SSH.</li>
-          <li><strong>Monitoring and alerting:</strong> Grafana, Prometheus, Node Exporter, Uptime Kuma, Alertmanager.</li>
-          <li><strong>Centralized logging:</strong> Loki.</li>
-          <li><strong>Methods:</strong> Requirements questionnaires, scripted setup, workstation configuration, functional checks.</li>
+
+    <nav class="hub-evolution" aria-labelledby="overview">
+      <h2 id="overview">How I connected the team</h2>
+      <ol class="stages">
+        <li>
+          <a href="#network-access" aria-labelledby="access-label">
+            <img src="./overview.webp" alt="" width="2172" height="724" fetchpriority="high">
+            <span class="stage-number" aria-hidden="true">01</span>
+            <span class="stage-label" id="access-label">Network access</span>
+            <span class="stage-caption">I tested which systems an agent could reach.</span>
+          </a>
+        </li>
+        <li>
+          <a href="#cloud-migration" aria-labelledby="migration-label">
+            <img src="./overview.webp" alt="" width="2172" height="724" fetchpriority="high">
+            <span class="stage-number" aria-hidden="true">02</span>
+            <span class="stage-label" id="migration-label">Cloud migration</span>
+            <span class="stage-caption">I moved about 300 GB of files and our remaining applications.</span>
+          </a>
+        </li>
+        <li>
+          <a href="#troubleshooting" aria-labelledby="troubleshooting-label">
+            <img src="./overview.webp" alt="" width="2172" height="724" fetchpriority="high">
+            <span class="stage-number" aria-hidden="true">03</span>
+            <span class="stage-label" id="troubleshooting-label"><span class="stage-long">Troubleshooting</span><span class="stage-short">VPN fix</span></span>
+            <span class="stage-caption">I restored access when the VPN connected but the portal wouldn’t load.</span>
+          </a>
+        </li>
+      </ol>
+    </nav>
+
+    <div class="hub-layout">
+      <nav class="hub-index" aria-label="In this case study">
+        <p class="hub-kicker">In this case study</p>
+        <button type="button" aria-expanded="false" aria-controls="chapters" hidden>In this case study</button>
+        <ul id="chapters">
+          <li><a href="#the-challenge">The deadline</a></li>
+          <li><a href="#network-access">Network access</a></li>
+          <li><a href="#cloud-migration">Cloud migration</a></li>
+          <li><a href="#troubleshooting">Troubleshooting</a></li>
+          <li><a href="#monitoring">Monitoring</a></li>
+          <li><a href="#technologies-and-methods">Technologies</a></li>
         </ul>
-        <p>Ansible configured workstation WireGuard access. PowerShell automated Windows drive mappings, while Bash scripts ran over SSH for the VPN and RustDesk server setup.</p>
-      </section>
-    </article>
-    <section class="article-section related-links" aria-labelledby="related-title">
-      <h2 id="related-title">Explore more work</h2>
-      <ul><li><a href="/projects/reporting-hub/">Automating client reporting</a></li><li><a href="/projects/secure-voice-trunk/">Securing the connection for business calls</a></li><li><a href="/more-work/">All work</a></li></ul>
-    </section>
+      </nav>
+
+      <article class="hub-article" aria-label="Remote work case study">
+        <section>
+          <header id="the-challenge" tabindex="-1">
+            <h2>The deadline</h2>
+          </header>
+          <p>ECA Direct had to leave its office on short notice. On Monday morning, I was asked to get the team working remotely by the end of Tuesday.</p>
+          <p>We already used cloud services, but our files and several applications still ran on servers in the office.</p>
+        </section>
+
+        <section>
+          <header id="network-access" tabindex="-1">
+            <p class="hub-kicker">01 <span>/</span> Network access</p>
+            <h2 id="access-and-support-for-remote-employees">Connecting the team from home</h2>
+          </header>
+          <p>Call center agents only needed the calling system. Managers also needed shared files and internal applications.</p>
+          <p>I assigned each group a separate range of IP addresses on our virtual private network (VPN). I set up routing rules for each group and used Ansible to install WireGuard keys on the workstations.</p>
+          <p>When a manager opened a shared file from home, the request went through the VPN gateway. I updated the file and application servers so they could send replies back through that gateway to the manager’s computer.</p>
+
+          <h3 id="how-i-checked-the-setup">Testing the access limits</h3>
+          <p>I set up RustDesk on the gateway for remote support. I used it to connect to an agent’s workstation, sign in to VICIdial and place test calls.</p>
+          <p>From that same workstation, I tried to reach the file and application servers. <strong>Both connections were blocked as intended.</strong></p>
+        </section>
+
+        <section>
+          <header id="cloud-migration" tabindex="-1">
+            <p class="hub-kicker">02 <span>/</span> Cloud migration</p>
+            <h2>Moving the files and applications</h2>
+          </header>
+          <p>Six employees relied on our shared drives. I copied about 300 GB of files in stages from TrueNAS to encrypted storage on an Ubuntu Linux server.</p>
+          <p>I compared file counts and total size, then used checksums to verify that the contents matched. I rebuilt folder permissions and tested which folders users could and couldn’t open.</p>
+          <p>I switched file servers after hours and used PowerShell to reconnect the shared drives in Windows. No one reported an interruption to file access during business hours.</p>
+          <p>I moved the <a href="/projects/reporting-hub/">Reporting Hub</a> and other applications to a new Ubuntu server. I transferred the Docker Compose files, backed up the databases and restored them on the new server. To check the move, I generated reports in the Hub and compared the results.</p>
+        </section>
+
+        <section>
+          <header id="troubleshooting" tabindex="-1">
+            <p class="hub-kicker">03 <span>/</span> Troubleshooting</p>
+            <h2>The VPN connected, but the site wouldn’t load</h2>
+          </header>
+          <p>WireGuard showed a connection, yet some agents couldn’t open their work portal. On the affected computers, I reduced the maximum packet size (MTU) to <strong>1,280 bytes</strong>. The portal loaded again.</p>
+          <p>I used a NetworkManager dispatcher script to reapply the setting automatically so the fix survived restarts.</p>
+        </section>
+
+        <section>
+          <header id="monitoring" tabindex="-1">
+            <h2>Monitoring and support</h2>
+          </header>
+          <p>I set up dashboards to track server performance, automated checks to see whether services were reachable and collected logs in one place. A separate test confirmed that Alertmanager could send email notifications.</p>
+
+          <h3 id="my-contribution">How I used AI</h3>
+          <p>I defined the routing rules and used AI-generated questionnaires to plan the setup. Under my direction, AI generated and ran Bash scripts over SSH to configure WireGuard and RustDesk. AI also helped me migrate the applications.</p>
+        </section>
+
+        <section>
+          <header id="technologies-and-methods" tabindex="-1">
+            <h2>Technologies and methods</h2>
+          </header>
+          <dl class="hub-tools">
+            <div><dt>Networking</dt><dd>WireGuard VPN, virtual private cloud (VPC), IP address ranges, return routes, maximum transmission unit (MTU), NetworkManager</dd></div>
+            <div><dt>Remote support</dt><dd>RustDesk, Ansible, PowerShell, Windows mapped drives</dd></div>
+            <div><dt>Servers and applications</dt><dd>Ubuntu Linux, Bash, SSH, Docker Compose, database backup and recovery</dd></div>
+            <div><dt>File migration</dt><dd>TrueNAS, Samba, rsync, checksums, folder permissions</dd></div>
+            <div><dt>Monitoring</dt><dd>Grafana, Prometheus, Node Exporter, Uptime Kuma, Loki, Alertmanager</dd></div>
+          </dl>
+        </section>
+      </article>
     </div>
+
+    <nav class="hub-related" aria-label="Explore more work">
+      <a href="/projects/secure-voice-trunk/" class="hub-next">
+        <span class="hub-kicker" id="related-title">Next case study</span>
+        <span>Protecting business calls <img src="../reporting-hub/arrow-right.svg" width="30" height="30" alt=""></span>
+      </a>
+      <div><a href="/projects/reporting-hub/">Automating client reporting</a><a href="/more-work/">All work</a></div>
+    </nav>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
