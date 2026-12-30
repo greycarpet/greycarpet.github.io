@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#FAF9F6">
   <title>Modernizing employee computers | Josh Escobar</title>
-  <meta name="description" content="How Josh Escobar standardized 50 Linux workstations with repeatable application and security configuration.">
+  <meta name="description" content="How Josh Escobar used Lubuntu and Ansible to improve older employee computers with a repeatable setup and better reliability.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Modernizing employee computers | Josh Escobar">
-  <meta property="og:description" content="How Josh Escobar standardized 50 Linux workstations with repeatable application and security configuration.">
+  <meta property="og:description" content="How Josh Escobar used Lubuntu and Ansible to improve older employee computers with a repeatable setup and better reliability.">
   <meta property="og:url" content="https://greycarpet.github.io/projects/ansible-linux-deployment/">
   <link rel="canonical" href="https://greycarpet.github.io/projects/ansible-linux-deployment/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,14 +29,14 @@
   </header>
   <main id="main" class="wrap reading-page">
     <header class="page-header">
-      <p class="page-kicker"><a href="/#work">Featured work</a> / Employee technology</p>
-      <h1>Modernizing 50 employee computers</h1>
-      <p class="lead">I standardized 50 Linux workstations and used Ansible to apply a repeatable setup for applications and security settings. The work gave calling staff a consistent workstation configuration.</p>
+      <p class="page-kicker"><a href="/more-work/">More work</a> / Employee technology</p>
+      <h1>Modernizing older employee computers</h1>
+      <p class="lead">I moved older employee computers to Lubuntu and developed a repeatable setup with Ansible. Agents reported a better experience, with faster, more reliable computers and an end to the freezing and crashing.</p>
     </header>
     <article class="prose">
       <section class="article-section" id="challenge">
         <h2>The challenge</h2>
-        <p>Aging Windows computers were struggling with everyday calling tasks. Employees needed a usable browser, a calling application, and dependable access to their accounts. I investigated whether a lighter operating system could keep the existing computers useful.</p>
+        <p>The computers originally shipped with Windows 7 or Windows Vista. They were running Windows 10 Pro, and agents experienced frequent freezes and crashes during basic browser tasks. I researched lightweight Linux options and chose Lubuntu.</p>
       </section>
       <section class="article-section" id="baseline">
         <h2>Defining a consistent setup</h2>
@@ -45,7 +45,8 @@
       </section>
       <section class="article-section" id="automation">
         <h2>My contribution</h2>
-        <p>I owned the research, configuration requirements, testing, documentation, and rollout. I used AI to help develop the Ansible playbooks and supporting scripts.</p>
+        <p>I designed the workflow and defined the desired workstation configuration. AI translated those requirements into Ansible playbooks written in YAML.</p>
+        <p>We refined the setup in stages. Bash discovery scripts collected settings and generated results files. I shared those results with AI to provide context and account for details specific to Lubuntu.</p>
         <p>The playbooks applied the required packages and settings, including the Zoiper calling application, browser configuration, and employee login components.</p>
       </section>
       <section class="article-section" id="validation">
@@ -55,24 +56,30 @@
       </section>
       <section class="article-section" id="outcome">
         <h2>What changed</h2>
-        <p>The project standardized 50 workstations and kept existing hardware in use. I had a documented baseline and an automated way to apply it, giving future setup and troubleshooting a consistent starting point.</p>
+        <p>The project standardized approximately 50 workstations and kept existing hardware in use. After the switch, agents reported a much better experience. The computers ran faster and more reliably, and the freezing and crashing stopped.</p>
+        <p>The documented baseline and automated configuration gave future setup and troubleshooting a consistent starting point.</p>
+      </section>
+      <section class="article-section" id="technologies">
+        <h2>Technologies and methods</h2>
+        <p>Lubuntu, Linux, Ansible playbooks, YAML, Bash, workflow design, workstation configuration.</p>
       </section>
       <section class="article-section" id="sources">
         <details><summary>Technical detail and evidence scope</summary>
           <div id="identity"><h3>Employee and administrator access</h3><p>The setup included domain-login components and a designated local administrator account. I checked selected employee logins and the administrative account. These were practical access checks, not a complete authentication audit.</p></div>
           <div id="rollout"><h3>Handling deployment exceptions</h3><p>Some computers failed the domain-join step. I targeted the affected computers individually and repeated that task successfully. The cause of the original failures was not conclusively established.</p></div>
-          <p id="s1">The project description is based on my recorded deployment account and career evidence. The record supports fresh Lubuntu installations, Ansible configuration, clean-install testing, and the 50-workstation rollout.</p>
+          <p id="s1">The project description is based on my recorded deployment account and career evidence. The record supports fresh Lubuntu installations, Ansible configuration, clean-install testing, and a rollout of approximately 50 workstations.</p>
           <p id="s2">The identity and troubleshooting account records the selected employee and local-account checks and the successful targeted retries.</p>
           <p id="s3">A later infrastructure handover documents the Windows/WSL administration workflow and Ansible inventory. It provides supporting context, rather than a transcript of the original rollout.</p>
           <p id="s4">The page makes no provisioning-time or cost-saving claim. A successful clean-install test also does not establish how every task behaves when run again on an already-configured computer.</p>
+          <p>The workflow attribution and improved everyday performance reflect my December 2026 project review and the feedback agents gave me. The performance result is qualitative, without a benchmark percentage.</p>
           <p>Original internal inventories, employee details, and raw production records are not published here.</p>
-          <ul><li id="r1"><a href="https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_intro.html">Ansible documentation: playbooks</a></li><li id="r2"><a href="https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/apt_module.html">Ansible documentation: package management</a></li></ul>
+          <ul><li id="r1"><a href="https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_intro.html">Ansible documentation: playbooks</a></li><li id="r2"><a href="https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/apt_module.html">Ansible documentation: package management</a></li><li><a href="https://youtube.com/playlist?list=PLT98CRl2KxKEUHie1m24-wkyHpEsa4Y70">The YouTube playlist I used to learn Ansible</a></li></ul>
         </details>
       </section>
     </article>
     <section class="article-section related-links" aria-labelledby="related-title">
       <h2 id="related-title">Explore more work</h2>
-      <ul><li><a href="/#work">Featured work</a></li><li><a href="/projects/cloud-transition/">Completing the move to the cloud</a></li><li><a href="/projects/reporting-hub/">Automating client reporting</a></li></ul>
+      <ul><li><a href="/more-work/">More work</a></li><li><a href="/#work">Featured work</a></li><li><a href="/projects/cloud-transition/">Completing the move to the cloud</a></li><li><a href="/projects/reporting-hub/">Automating client reporting</a></li></ul>
     </section>
   </main>
   <footer class="site-footer">
