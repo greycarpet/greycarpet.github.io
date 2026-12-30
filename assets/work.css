@@ -11,8 +11,15 @@
   pointer-events: none;
   width: clamp(0px, calc((100vw - 1120px) / 2 - 24px), 180px);
   height: 34rem;
-  background: url("/assets/work/sketch-grid.png") left top / 540px auto no-repeat;
+  background-position: left top;
+  background-size: 540px auto;
+  background-repeat: no-repeat;
   opacity: .18;
+}
+@media screen and (min-width: 1169px) {
+  .paper-margins::before, .paper-margins::after {
+    background-image: url("/assets/work/sketch-grid-1254.jpg");
+  }
 }
 .paper-margins::before { left: 0; top: 40rem; }
 .paper-margins::after { right: 0; top: 78rem; background-position: right top; }

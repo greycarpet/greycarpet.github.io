@@ -1,6 +1,6 @@
 # Design QA: Visual Story Panels
 
-**Final result: blocked. Draft source is prepared; rendered design verification and image optimization are pending.**
+**Final result: blocked. Responsive images are in place. The rendered design still needs review.**
 
 ## Scope and approval
 
@@ -24,20 +24,25 @@ The previously published layout was subsequently rejected by Josh. Its historica
 | Resume | No PDF or resume article-content changes. Shared navigation and main skip-link target were updated. |
 | Independent source review | No factual blockers found. A forced artwork crop at tablet widths was corrected by stacking feature panels at 960px and preserving their full aspect ratio. The actual rendered result remains unverified. |
 
-## Blocking conditions
+## Responsive images
 
-No computer or browser is attached to this turn. The selected computer is unavailable, and no callable environment attach or browser tools are present. Product Design's rendered comparison cannot be completed through source inspection.
+Each project cover has three JPEG sizes. The homepage, Work collection, and project pages specify the image width for each layout. The margin grid loads only on screens at least 1,169 CSS pixels wide, where the margins can display it. The original PNGs remain available as source files.
 
-The four new original PNG assets total 9,252,378 bytes. Responsive web-size derivatives and rendered page-loading checks are pending. Lazy loading, decoding hints, and intrinsic dimensions are present, but do not replace optimization or performance measurement.
+The three 480px covers total 116,599 bytes. At 848px they total 381,882 bytes, and at 1,448px they total 1,323,746 bytes. The grid adds 134,957 bytes on wide screens. Together the largest covers and grid are 84.2% smaller than the original 9,252,378 bytes. This comparison excludes the portrait, fonts and other resources. The browser's actual selections and page speed still need measurement.
+
+All nine cover variants and the grid were inspected as standalone images. The artwork and paper texture remain visible at the smaller sizes. The five pages contain nine responsive cover placements and the three case pages link to full-size JPEGs for social previews.
+
+## Browser review
+
+The cloud computer failed to start. The Product Design comparison with the approved design still requires browser access.
 
 ## Required next checks
 
-1. Prepare appropriately sized image derivatives and verify their appearance.
-2. Render the homepage at desktop and narrow widths and compare it with the approved concept.
-3. Inspect all three card illustrations, the alternating layout, margin grid intensity, text wrapping, and footer spacing.
-4. Inspect the Work index hierarchy and every new article destination.
-5. Check keyboard focus, skip links, full-card links, native disclosures, and all affected navigation in the browser.
-6. Check for horizontal overflow, clipped content, image distortion, console errors, and loading problems.
-7. Record the actual reviewed commit and viewport sizes before considering publication.
+1. Render the homepage at desktop and narrow widths and compare it with the approved concept.
+2. Inspect all three card illustrations, the alternating layout, margin grid intensity, text wrapping, and footer spacing.
+3. Inspect the Work index hierarchy and every new article destination.
+4. Check keyboard focus, skip links, full-card links, native disclosures, and all affected navigation in the browser.
+5. Check for horizontal overflow, clipped content, image distortion, console errors, and loading problems.
+6. Record the actual reviewed commit and viewport sizes before considering publication.
 
 No local server, build, screenshot comparison, browser interaction, accessibility audit, performance test, deployment, or live check was performed for this draft. No completed or responsive pass is claimed.

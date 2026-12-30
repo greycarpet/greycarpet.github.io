@@ -51,10 +51,18 @@ The six supporting cards cover phone charges, employee computers, client file ac
 
 These are original generated conceptual illustrations, not actual application screenshots or exact architecture diagrams. The existing portrait is reused.
 
-The original generated PNG files are retained without conversion because the computer is unavailable. Total new image payload is 9,252,378 bytes. Prepare appropriately sized WebP or AVIF variants, verify image quality, and measure the rendered page before publication. The grid is a non-repeating low-opacity margin patch; seamless tiling is not assumed.
+The PNGs are the source artwork. The pages use JPEGs at 480 x 360, 848 x 636 and 1448 x 1086 pixels. Each image keeps the original aspect ratio and composition. The grid uses a 1254 x 1254 JPEG with the existing 18% opacity in the outer margins. Its background image applies only on screens at least 1169 CSS pixels wide.
+
+| Artwork | 480px bytes | 848px bytes | 1448px bytes |
+| --- | ---: | ---: | ---: |
+| Reporting | 49,795 | 165,157 | 551,617 |
+| Cloud | 29,391 | 96,434 | 360,969 |
+| Calling | 37,413 | 120,291 | 411,160 |
+
+The largest covers and the 134,957-byte grid total 1,458,703 bytes. The original four PNGs total 9,252,378 bytes. These are file sizes. Actual network usage depends on the viewport, screen density, cache and browser selection.
 
 ## Review state
 
 This is a draft implementation. The original header and hero source is retained, and source checks cover routes, anchors, headings, card counts, and narrative preservation. Desktop and mobile rendering, keyboard behavior, image cropping, texture intensity, and page-loading performance have not been verified.
 
-See [design QA](../../design-qa.md). The draft must remain unpublished until the rendered comparison and image preparation are complete.
+See [design QA](../../design-qa.md). The draft must remain unpublished until the rendered comparison is complete.

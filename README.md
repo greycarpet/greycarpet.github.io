@@ -6,7 +6,7 @@ Josh Escobar's portfolio for IT engineering, business systems, automation, and u
 
 This branch implements the approved **Visual Story Panels** direction: a light editorial layout with burnt orange accents, three illustrated featured cards, subtle graph-paper margins, and separate project stories.
 
-**Status: draft. Rendered design verification and image optimization are blocked by the unavailable computer/browser. This draft has not been published.** See [design QA](design-qa.md) and the [approved direction](docs/design/VISUAL_STORY_PANELS.md).
+**Status: draft. Responsive artwork is in place. Browser review is pending. This draft has not been published.** See [design QA](design-qa.md) and the [approved direction](docs/design/VISUAL_STORY_PANELS.md).
 
 The homepage keeps the existing header and hero and removes the lower About and Get in touch sections. Header Work opens the complete portfolio index at `/more-work/`. Its three featured projects appear first, followed by six smaller story cards.
 
@@ -36,7 +36,7 @@ Contact uses Josh's supplied [LinkedIn profile](https://www.linkedin.com/in/josh
 
 `styles.css` imports `assets/portfolio.css`, which retains the existing palette, header, hero, fonts, and general article presentation. `assets/work.css` adds the illustrated cards, Work collection, case-study overviews, and story presentation on the affected pages.
 
-The actual professional portrait remains at `assets/josh-escobar-portrait.png`. Original generated artwork is under `assets/work/`. The original PNGs require optimization before publishing; their exact dimensions, sizes, and Git blob references are in the design record.
+The actual professional portrait remains at `assets/josh-escobar-portrait.png`. Original generated artwork is under `assets/work/`. The pages use responsive JPEGs for project covers and a separate JPEG for the grid. The design record lists file sizes and the original PNG sources.
 
 Earlier brand guides remain as historical material. The old Nocturnal Lab and text-only project list directions are superseded.
 
@@ -50,7 +50,7 @@ npm run dev
 
 The preview command runs `tools/preview.mjs` at `http://127.0.0.1:4173/` by default and accepts `--host` and `--port`. This is a static site with no dependency installation or build step.
 
-This turn did not run the preview server or open a browser. Check desktop and narrow layouts, navigation, image loading, all article routes, native disclosures, keyboard focus, and the missing-route page. Record actual results and limits in [design QA](design-qa.md).
+Check desktop and narrow layouts, navigation, image loading, all article routes, native disclosures, keyboard focus, and the missing-route page. Record actual results and limits in [design QA](design-qa.md).
 
 ## Public resume
 
