@@ -1,41 +1,46 @@
 # greycarpet | Josh Escobar
 
-Josh Escobar's portfolio for IT engineering, business systems, automation, and user support. The site uses plain HTML, CSS, and a small JavaScript file and is published through GitHub Pages.
+Josh Escobar's portfolio for IT engineering, business systems, automation, and user support. The site uses plain HTML, CSS, and a small JavaScript file, published through GitHub Pages.
 
-## Current refresh
+## Current design draft
 
-The site follows **Warm Editorial**, the selected light direction with burnt orange accents and a professional portrait. It is a multi-page site with a focused homepage and a fuller About page. The current direction is documented in [the refresh brief](docs/brand/REFRESH_BRIEF.md).
+This branch implements the approved **Visual Story Panels** direction: a light editorial layout with burnt orange accents, three illustrated featured cards, subtle graph-paper margins, and separate project stories.
 
-**Release status:** The redesign was published through [PR #9](https://github.com/greycarpet/greycarpet.github.io/pull/9), followed by the desktop layout fixes in [PR #10](https://github.com/greycarpet/greycarpet.github.io/pull/10).
+**Status: draft. Responsive artwork is in place. Browser review is pending. This draft has not been published.** See [design QA](design-qa.md) and the [approved direction](docs/design/VISUAL_STORY_PANELS.md).
 
-The six-story More work page, its homepage entry point, the reconciled workstation case, and the sitemap update were merged through [PR #11](https://github.com/greycarpet/greycarpet.github.io/pull/11) at [`a289b70962bb9d5c78b7405eb2bc29127562c9a6`](https://github.com/greycarpet/greycarpet.github.io/commit/a289b70962bb9d5c78b7405eb2bc29127562c9a6). [Pages run 52680848072](https://github.com/greycarpet/greycarpet.github.io/actions/runs/52680848072) completed successfully for that exact commit. A live HTTPS desktop review at 1363 by 936 pixels verified the More work page, the updated workstation case and disclosure, the secure-calling cross-reference, the homepage entry point, and the observed keyboard journey. Narrow-width rendering remains unverified. See [design QA](design-qa.md) for the scoped results and limits.
-
-The historical brand guide remains available as a record; its Nocturnal Lab visual direction has been superseded.
+The homepage keeps the existing header and hero and removes the lower About and Get in touch sections. Header Work opens the complete portfolio index at `/more-work/`. Its three featured projects appear first, followed by six smaller story cards.
 
 ## Pages
 
 | Page | Purpose |
 | --- | --- |
-| [Home](index.html) | Introduce Josh as an IT Engineer and feature three projects |
-| [More work](more-work/index.html) | Six additional stories covering business costs, employee technology, file access, recovery, security, and policies |
-| [About](about/index.html) | Background, approach to work, approved values, and the greycarpet moniker |
-| [Reporting Hub](projects/reporting-hub/index.html) | Client reporting automation |
-| [Cloud transition](projects/cloud-transition/index.html) | Completing remote access, support, and service migration |
-| [Secure calling](projects/secure-voice-trunk/index.html) | Protecting the calling-server connection to the phone provider |
-| [Secure calling evidence](projects/secure-voice-trunk/evidence.html) | Supporting records and the limits of what they establish |
-| [Workstation project](projects/ansible-linux-deployment/index.html) | Existing case study retained at its published URL |
-| [Resume](resume/index.html) | Public career summary and [PDF download](assets/Josh_Escobar_Resume.pdf) |
+| [Home](index.html) | IT Engineer introduction and three featured projects |
+| [More work](more-work/index.html) | Full portfolio index with three featured cards and six smaller story cards |
+| [About](about/index.html) | Background, approach, values, and the greycarpet moniker |
+| [Reporting Hub](projects/reporting-hub/index.html) | Reporting automation with practical validation and scope |
+| [Cloud transition](projects/cloud-transition/index.html) | Final service migration, remote access, and support |
+| [Secure calling](projects/secure-voice-trunk/index.html) | Protecting the connection from the calling server to the provider |
+| [Secure calling evidence](projects/secure-voice-trunk/evidence.html) | Supporting records and evidence boundaries |
+| [Phone charges](projects/phone-cost-reduction/index.html) | Investigating and resolving avoidable costs |
+| [Employee computers](projects/ansible-linux-deployment/index.html) | Lubuntu and repeatable workstation configuration |
+| [Client file access](projects/client-file-access/index.html) | Client-specific file and folder access |
+| [Server recovery](projects/server-recovery/index.html) | Restoring employee logins and shared files |
+| [Calling incident](projects/calling-incident-response/index.html) | Server hardening and the separate provider recovery |
+| [IT policies](projects/it-policy-review/index.html) | Preparing documentation for a client review |
+| [Resume](resume/index.html) | Public career summary and [PDF](assets/Josh_Escobar_Resume.pdf) |
 | [404](404.html) | Recovery links for a missing page |
 
-Contact links lead to Josh's supplied [LinkedIn profile](https://www.linkedin.com/in/joshescobarx/) and [GitHub profile](https://github.com/greycarpet). The public resume excludes personal email and phone.
+Contact uses Josh's supplied [LinkedIn profile](https://www.linkedin.com/in/joshescobarx/). The footer also links to [GitHub](https://github.com/greycarpet). The public resume excludes personal email and phone.
 
-## Shared presentation
+## Presentation
 
-`styles.css` loads `assets/portfolio.css`, the active shared stylesheet. It defines the warm white and charcoal palette, burnt orange accents, Libre Baskerville headings, and Source Sans 3 body text. Pages contain their own semantic content and use shared navigation and footer patterns.
+`styles.css` imports `assets/portfolio.css`, which retains the existing palette, header, hero, fonts, and general article presentation. `assets/work.css` adds the illustrated cards, Work collection, case-study overviews, and story presentation on the affected pages.
 
-The professional portrait is stored at `assets/josh-escobar-portrait.png`. The greycarpet name remains lowercase. Its explanation lives on About. Earlier styling files and the original mascot asset remain in the repository as existing materials.
+The actual professional portrait remains at `assets/josh-escobar-portrait.png`. Original generated artwork is under `assets/work/`. The pages use responsive JPEGs for project covers and a separate JPEG for the grid. The design record lists file sizes and the original PNG sources.
 
-## Preview locally
+Earlier brand guides remain as historical material. The old Nocturnal Lab and text-only project list directions are superseded.
+
+## Preview
 
 With Node.js available, run this from the repository root:
 
@@ -43,22 +48,24 @@ With Node.js available, run this from the repository root:
 npm run dev
 ```
 
-The command runs `tools/preview.mjs` at `http://127.0.0.1:4173/` by default. It accepts `--host` and `--port` arguments and serves the local custom 404 page for missing files. There is no dependency installation or build step for the static site.
+The preview command runs `tools/preview.mjs` at `http://127.0.0.1:4173/` by default and accepts `--host` and `--port`. This is a static site with no dependency installation or build step.
 
-Check the homepage, More work, About, Resume, all case studies, the evidence page, and a missing route. The local browser preview could not be opened during the release workflow, so live rendered checks use the deployed HTTPS site. Record completed checks and their limits in [design QA](design-qa.md).
+Check desktop and narrow layouts, navigation, image loading, all article routes, native disclosures, keyboard focus, and the missing-route page. Record actual results and limits in [design QA](design-qa.md).
 
-## Updating the public resume
+## Public resume
 
-The article with `id="resume-content"` in `resume/index.html` is the canonical public resume content. Generate the PDF from that HTML with Python and ReportLab:
+The article with `id="resume-content"` in `resume/index.html` remains the canonical public resume content. Generate the PDF only after a content change:
 
 ```sh
 python tools/build_public_resume.py
 ```
 
-The generator writes `assets/Josh_Escobar_Resume.pdf`. Review the rendered PDF after changing the HTML. Navigation and website controls are excluded from the PDF; the HTML remains the primary accessible resume view. PDF/UA certification is not claimed.
+The generator writes `assets/Josh_Escobar_Resume.pdf`. Review the rendered PDF after regeneration. Website controls are excluded, and the HTML is the primary accessible resume view. This design draft does not change the resume article or PDF.
 
-## Publishing
+## Publication and history
 
-Keep the established GitHub Pages workflow: prepare changes on a dedicated feature branch and publish through an intentional pull request merge into `main`. Verify the Pages run against the merged commit, check the affected live pages, and record the actual results in `design-qa.md`. Keep pending deployment and rendering checks distinct from completed source checks.
+Use a dedicated branch and an intentional pull request merge into `main`. Verify the Pages deployment against the merged commit and check the affected live pages. A source review does not substitute for the rendered comparison.
 
-Use public presentation assets and appropriately scoped project evidence. Do not commit private company records, credentials, raw operational logs, employee data, or font files. A feature branch in this public repository is also public.
+The previous release was published through PRs [9](https://github.com/greycarpet/greycarpet.github.io/pull/9), [10](https://github.com/greycarpet/greycarpet.github.io/pull/10), [11](https://github.com/greycarpet/greycarpet.github.io/pull/11), and the documentation follow-up [12](https://github.com/greycarpet/greycarpet.github.io/pull/12). Its historical QA is retained separately; it does not validate this redesign.
+
+Only public presentation assets and scoped project accounts belong in this repository. Do not add private company records, credentials, raw operational logs, employee data, or font files. Branches in this public repository are public.

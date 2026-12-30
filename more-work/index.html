@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f6">
-  <meta name="description" content="More IT engineering work by Josh Escobar, including cost reduction, employee technology, service recovery, controlled file access, and security.">
+  <meta name="description" content="Featured projects and more IT engineering stories by Josh Escobar, covering automation, infrastructure, employee technology, and security.">
   
   <link rel="canonical" href="https://greycarpet.github.io/more-work/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="More work | Josh Escobar">
-  <meta property="og:description" content="More IT engineering work by Josh Escobar, including cost reduction, employee technology, service recovery, controlled file access, and security.">
+  <meta property="og:description" content="Featured projects and more IT engineering stories by Josh Escobar, covering automation, infrastructure, employee technology, and security.">
   <meta property="og:url" content="https://greycarpet.github.io/more-work/">
   <meta property="og:image" content="https://greycarpet.github.io/assets/josh-escobar-portrait.png">
   <title>More work | Josh Escobar</title>
@@ -18,73 +18,123 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/work.css">
   <script src="/script.js" defer></script>
 </head>
-<body>
+<body class="work-index">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"><div class="wrap header-inner">
     <a class="brand" href="/" aria-label="Josh Escobar, home"><span class="brand-name">Josh Escobar</span><span class="brand-moniker">greycarpet</span></a>
-    <nav class="site-nav" aria-label="Primary"><a href="/#work">Work</a><a href="/about/">About</a><a href="/resume/">Resume</a><a href="/#contact">Contact</a></nav>
+    <nav class="site-nav" aria-label="Primary"><a href="/more-work/" aria-current="page">Work</a><a href="/about/">About</a><a href="/resume/">Resume</a><a href="https://www.linkedin.com/in/joshescobarx/">Contact</a></nav>
   </div></header>
-  <main id="main" class="wrap reading-page">
-    <header class="page-header">
-      <p class="back-link"><a href="/#work">Back to featured work</a></p>
-      <h1>More work</h1>
-      <p class="lead">A selection of additional work across employee technology, service recovery, security, and business operations.</p>
-    </header>
-    <div class="work-list prose">
-      <article class="work-entry" aria-labelledby="phone-costs">
-        <h2 id="phone-costs">Finding and fixing avoidable phone charges</h2>
-        <p>When I became Director of IT, my first initiative was to review the department&#x27;s operating costs. Two toll-free numbers had unusually high charges. I used AI to develop database queries and support a review of call records. The records showed calls lasting up to 24 hours and remaining in the queue over weekends, when the team was unavailable.</p>
-        <p>I manually added a six-minute timeout in VICIdial, our calling system, to address calls that remained in the introductory phone menu. I also configured a business-hours schedule so calls outside those hours received an after-hours message and then disconnected.</p>
-        <p>The following month&#x27;s combined charges for both toll-free numbers were 74% lower than the previous month&#x27;s.</p>
-        <p class="note"><strong>Technologies and methods:</strong> VICIdial, SQL, IVR (automated phone menus), call timeouts, queue scheduling, call-record analysis, IT cost review.</p>
-      </article>
-      <article class="work-entry" aria-labelledby="workstations">
-        <h2 id="workstations">Modernizing older employee computers</h2>
-        <p>Our employee computers originally shipped with Windows 7 or Windows Vista. They were running Windows 10 Pro, and agents experienced frequent freezes and crashes during basic browser tasks.</p>
-        <p>I researched lightweight Linux options and chose Lubuntu. I designed the setup workflow and defined the configuration I wanted. AI translated those requirements into reusable setup files for Ansible.</p>
-        <p>During refinement, Bash scripts collected information about the computer settings. I shared those results with AI to account for details specific to Lubuntu.</p>
-        <p>After the switch, agents reported a much better experience. The computers ran faster and more reliably, and the freezing and crashing stopped.</p>
-        <p class="note"><strong>Technologies and methods:</strong> Lubuntu, Linux, Ansible playbooks, YAML, Bash, workflow design, workstation configuration.</p>
-        <p><a class="text-link" href="/projects/ansible-linux-deployment/">Read the workstation project</a></p>
-      </article>
-      <article class="work-entry" aria-labelledby="client-file-access">
-        <h2 id="client-file-access">Giving clients controlled file access</h2>
-        <p>Clients were receiving files containing personal information by email. I needed a more controlled way to deliver those files.</p>
-        <p>I used AI to install and configure SFTPGo on a Linux server, including its secure connection setup. I created the client accounts and configured their permissions.</p>
-        <p>Clients now sign in to a secure website to upload and download files. Each client can only see and access the files and folders assigned to their group.</p>
-        <p class="note"><strong>Technologies and methods:</strong> SFTPGo, Linux, SSL/TLS, client account management, group permissions, folder access controls, file transfer, personally identifiable information (PII).</p>
-      </article>
-      <article class="work-entry" aria-labelledby="server-recovery">
-        <h2 id="server-recovery">Restoring logins and shared files</h2>
-        <p>During an office move, a Windows server was damaged in transit and would no longer start. It handled employee sign-ins and shared files.</p>
-        <p>Two new servers were purchased, and my director decided to place sign-in and file storage on separate systems. As the IT Support Specialist, I researched options with no budget for software. I identified Samba AD for employee sign-ins and TrueNAS for shared files.</p>
-        <p>Using video tutorials and online forums, I installed and configured both systems manually. I used Windows administration tools (RSAT) to create accounts, set passwords, and assign permissions in Samba AD. I configured TrueNAS through its interface.</p>
-        <p>I then transferred the shared files to TrueNAS from an existing backup on an external hard drive. I mapped the shared drives on the Windows computers that needed access.</p>
-        <p class="note"><strong>Technologies and methods:</strong> Windows Server, Samba AD, TrueNAS, RSAT (Remote Server Administration Tools), account management, access permissions, file sharing, Windows mapped drives, backup restoration, manual configuration.</p>
-      </article>
-      <article class="work-entry" aria-labelledby="calling-incident">
-        <h2 id="calling-incident">Responding to an outbound calling suspension</h2>
-        <p>Our phone provider, AireSpring, suspended outbound calling after its systems flagged activity as suspected fraud. I was working as an IT Support Specialist at the time.</p>
-        <p>I found that an attacker had gained access through a default account in VICIdial, our calling system. The account still used its original password.</p>
-        <p>I deleted the default account and added firewall rules limiting access to our office IP address. I also installed and enabled Fail2Ban to help limit repeated failed access attempts.</p>
-        <p>AireSpring did not restore outbound calling. My director selected Twilio and configured a new phone connection to bring the service back.</p>
-        <p class="note"><strong>Technologies and methods:</strong> VICIdial, AireSpring, Twilio, firewall rules, IP access restrictions, Fail2Ban, default account removal, server hardening, incident response.</p>
-      </article>
-      <article class="work-entry" aria-labelledby="it-policies">
-        <h2 id="it-policies">Preparing IT policies for a client review</h2>
-        <p>A client sent us a self-assessment questionnaire about our IT policies and requested supporting policies and plans. No existing documents were available to me, so I prepared the required material from scratch.</p>
-        <p>I used AI to research HIPAA requirements relevant to our work and developed the policies from that research.</p>
-        <p>I submitted the documents to the CEO for approval, then shared them with the client. The client confirmed that our submission passed its review.</p>
-        <p>The work also highlighted an unencrypted connection between our calling system and phone provider. That finding led to the <a href="/projects/secure-voice-trunk/">secure calling project</a>.</p>
-        <p class="note"><strong>Topics and methods:</strong> HIPAA research with AI, IT policy documentation, client self-assessment, privacy, IT security, incident response planning, disaster recovery, business continuity, change control, patch management.</p>
-      </article>
-    </div>
-    <section class="article-section related-links" aria-labelledby="explore-title">
-      <h2 id="explore-title">Explore my work</h2>
-      <ul><li><a href="/#work">View featured projects</a></li><li><a href="/resume/">View my resume</a></li></ul>
+  <main id="main" tabindex="-1" class="paper-margins">
+    <div class="wrap work-collection">
+      <header class="work-intro">
+        <p class="eyebrow">Projects and stories</p>
+        <h1>More work</h1>
+        <p class="lead">A closer look at the systems I improve, the problems I work through, and what changes for the people using them.</p>
+      </header>
+    <section class="work-featured" id="featured-work" aria-labelledby="collection-work-title">
+      <div class="section-heading"><h2 id="collection-work-title">Featured Work</h2></div>
+      <div class="featured-list featured-list--overview">
+        <article class="feature-item">
+          <a class="feature-card" href="/projects/reporting-hub/" aria-labelledby="collection-reporting-title">
+            <div class="feature-media"><img src="/assets/work/reporting-hub-cover-848.jpg"
+                 srcset="/assets/work/reporting-hub-cover-480.jpg 480w, /assets/work/reporting-hub-cover-848.jpg 848w, /assets/work/reporting-hub-cover-1448.jpg 1448w"
+                 sizes="(max-width: 700px) calc(100vw - 42px), (max-width: 960px) calc(88vw - 2px), calc((min(88vw, 1120px) - 2.7rem) / 3 - 2px)" width="1448" height="1086" alt="" loading="lazy" decoding="async"></div>
+            <div class="feature-copy">
+              <p class="card-category">Automation</p>
+              <h3 id="collection-reporting-title">Making client reporting easier</h3>
+              <p class="feature-description">A reporting application that lets Operations generate client files directly.</p>
+              <div class="feature-outcome"><p class="outcome-label">Estimated combined weekly staff effort</p><p class="outcome-value">About 8 hours to about 30 minutes</p><p class="outcome-note">The current estimate includes review and upload.</p></div>
+              <span class="card-action">View case study <span class="link-arrow" aria-hidden="true">&rarr;</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="feature-item">
+          <a class="feature-card" href="/projects/cloud-transition/" aria-labelledby="collection-cloud-title">
+            <div class="feature-media"><img src="/assets/work/cloud-transition-cover-848.jpg"
+                 srcset="/assets/work/cloud-transition-cover-480.jpg 480w, /assets/work/cloud-transition-cover-848.jpg 848w, /assets/work/cloud-transition-cover-1448.jpg 1448w"
+                 sizes="(max-width: 700px) calc(100vw - 42px), (max-width: 960px) calc(88vw - 2px), calc((min(88vw, 1120px) - 2.7rem) / 3 - 2px)" width="1448" height="1086" alt="" loading="lazy" decoding="async"></div>
+            <div class="feature-copy">
+              <p class="card-category">Infrastructure</p>
+              <h3 id="collection-cloud-title">Making remote work possible</h3>
+              <p class="feature-description">Moving the remaining local file and application services to the cloud, with remote access and employee support.</p>
+              <div class="feature-outcome"><p class="outcome-label">Final stage of the cloud transition</p><p class="outcome-value">Completed within a 48-hour deadline</p><p class="outcome-note">Remaining services, remote access, and support ready.</p></div>
+              <span class="card-action">View case study <span class="link-arrow" aria-hidden="true">&rarr;</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="feature-item">
+          <a class="feature-card" href="/projects/secure-voice-trunk/" aria-labelledby="collection-calling-title">
+            <div class="feature-media"><img src="/assets/work/secure-calling-cover-848.jpg"
+                 srcset="/assets/work/secure-calling-cover-480.jpg 480w, /assets/work/secure-calling-cover-848.jpg 848w, /assets/work/secure-calling-cover-1448.jpg 1448w"
+                 sizes="(max-width: 700px) calc(100vw - 42px), (max-width: 960px) calc(88vw - 2px), calc((min(88vw, 1120px) - 2.7rem) / 3 - 2px)" width="1448" height="1086" alt="" loading="lazy" decoding="async"></div>
+            <div class="feature-copy">
+              <p class="card-category">Security</p>
+              <h3 id="collection-calling-title">Protecting business calls</h3>
+              <p class="feature-description">An encrypted connection between the calling server and its phone provider, Twilio.</p>
+              <div class="feature-outcome"><p class="outcome-label">Secure connection rollout</p><p class="outcome-value">12 active campaigns moved</p><p class="outcome-note">No reported cutover downtime.</p></div>
+              <span class="card-action">View case study <span class="link-arrow" aria-hidden="true">&rarr;</span></span>
+            </div>
+          </a>
+        </article>
+      </div>
     </section>
+      <section class="more-stories" aria-labelledby="more-stories-title">
+        <div class="section-heading"><h2 id="more-stories-title">More stories</h2></div>
+        <div class="story-grid">
+        <article class="story-item" id="phone-costs">
+          <a class="story-card" href="/projects/phone-cost-reduction/" aria-labelledby="card-phone-costs">
+            <p class="card-category">Cost control</p>
+            <h3 id="card-phone-costs">Finding and fixing avoidable phone charges</h3>
+            <p>After call limits and scheduling changes, the next month&#39;s combined charges for two toll-free numbers were 74% lower than the previous month&#39;s.</p>
+            <span class="card-action">Read the story <span class="link-arrow" aria-hidden="true">&rarr;</span></span>
+          </a>
+        </article>
+        <article class="story-item" id="workstations">
+          <a class="story-card" href="/projects/ansible-linux-deployment/" aria-labelledby="card-workstations">
+            <p class="card-category">Employee technology</p>
+            <h3 id="card-workstations">Modernizing older employee computers</h3>
+            <p>A lightweight Linux setup helped older computers run faster and more reliably, with agents reporting a better experience.</p>
+            <span class="card-action">Read the story <span class="link-arrow" aria-hidden="true">&rarr;</span></span>
+          </a>
+        </article>
+        <article class="story-item" id="client-file-access">
+          <a class="story-card" href="/projects/client-file-access/" aria-labelledby="card-client-file-access">
+            <p class="card-category">Client file access</p>
+            <h3 id="card-client-file-access">Giving clients controlled file access</h3>
+            <p>Clients gained a website for uploading and downloading files, with access limited to the folders and files assigned to their group.</p>
+            <span class="card-action">Read the story <span class="link-arrow" aria-hidden="true">&rarr;</span></span>
+          </a>
+        </article>
+        <article class="story-item" id="server-recovery">
+          <a class="story-card" href="/projects/server-recovery/" aria-labelledby="card-server-recovery">
+            <p class="card-category">Service recovery</p>
+            <h3 id="card-server-recovery">Restoring logins and shared files</h3>
+            <p>With no software budget, I configured separate systems for employee sign-ins and shared files, then restored data from an existing backup.</p>
+            <span class="card-action">Read the story <span class="link-arrow" aria-hidden="true">&rarr;</span></span>
+          </a>
+        </article>
+        <article class="story-item" id="calling-incident">
+          <a class="story-card" href="/projects/calling-incident-response/" aria-labelledby="card-calling-incident">
+            <p class="card-category">Incident response</p>
+            <h3 id="card-calling-incident">Responding to an outbound calling suspension</h3>
+            <p>I investigated a calling suspension and hardened the affected server. My director restored service with a new provider.</p>
+            <span class="card-action">Read the story <span class="link-arrow" aria-hidden="true">&rarr;</span></span>
+          </a>
+        </article>
+        <article class="story-item" id="it-policies">
+          <a class="story-card" href="/projects/it-policy-review/" aria-labelledby="card-it-policies">
+            <p class="card-category">IT governance</p>
+            <h3 id="card-it-policies">Preparing IT policies for a client review</h3>
+            <p>I prepared the requested IT policies using AI for research, and the client confirmed that the submitted documents passed its review.</p>
+            <span class="card-action">Read the story <span class="link-arrow" aria-hidden="true">&rarr;</span></span>
+          </a>
+        </article>
+        </div>
+      </section>
+    </div>
   </main>
   <footer class="site-footer"><div class="wrap footer-inner">
     <a class="brand" href="/"><span class="brand-name">Josh Escobar</span><span class="brand-moniker">greycarpet</span></a>

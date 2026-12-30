@@ -18,15 +18,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/work.css">
   <script src="/script.js" defer></script>
 </head>
-<body>
+<body class="work-home">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"><div class="wrap header-inner">
     <a class="brand" href="/" aria-label="Josh Escobar, home"><span class="brand-name">Josh Escobar</span><span class="brand-moniker">greycarpet</span></a>
-    <nav class="site-nav" aria-label="Primary"><a href="/#work">Work</a><a href="/about/">About</a><a href="/resume/">Resume</a><a href="/#contact">Contact</a></nav>
+    <nav class="site-nav" aria-label="Primary"><a href="/more-work/">Work</a><a href="/about/">About</a><a href="/resume/">Resume</a><a href="https://www.linkedin.com/in/joshescobarx/">Contact</a></nav>
   </div></header>
-  <main id="main">
+  <main id="main" tabindex="-1" class="paper-margins">
     <section class="hero wrap" id="home" aria-labelledby="hero-title">
       <div class="hero-copy">
         <h1 id="hero-title">Josh Escobar</h1>
@@ -36,36 +37,53 @@
       </div>
       <img class="hero-portrait" src="/assets/josh-escobar-portrait.png" width="1254" height="1254" alt="Professional portrait of Josh Escobar" fetchpriority="high">
     </section>
-    <section class="home-section wrap" id="work" aria-labelledby="work-title">
-      <h2 id="work-title">Selected work</h2>
-      <div class="project-list">
-        <article class="project-entry">
-          <h3>Making client reporting faster and easier</h3>
-          <p>I automated client report preparation so Operations could generate the required files directly. Estimated weekly staff effort fell from about eight hours to 30 minutes, including review and upload.</p>
-          <a class="text-link" href="/projects/reporting-hub/">Read the reporting project</a>
+    <section class="home-section home-featured wrap" id="work" aria-labelledby="home-work-title">
+      <div class="section-heading"><h2 id="home-work-title">Featured Work</h2></div>
+      <div class="featured-list">
+        <article class="feature-item">
+          <a class="feature-card" href="/projects/reporting-hub/" aria-labelledby="home-reporting-title">
+            <div class="feature-media"><img src="/assets/work/reporting-hub-cover-848.jpg"
+                 srcset="/assets/work/reporting-hub-cover-480.jpg 480w, /assets/work/reporting-hub-cover-848.jpg 848w, /assets/work/reporting-hub-cover-1448.jpg 1448w"
+                 sizes="(max-width: 700px) calc(100vw - 42px), (max-width: 960px) calc(88vw - 2px), calc((min(88vw, 1120px) - 2px) / 2)" width="1448" height="1086" alt="" loading="lazy" decoding="async"></div>
+            <div class="feature-copy">
+              <p class="card-category">Automation</p>
+              <h3 id="home-reporting-title">Making client reporting easier</h3>
+              <p class="feature-description">A reporting application that lets Operations generate client files directly.</p>
+              <div class="feature-outcome"><p class="outcome-label">Estimated combined weekly staff effort</p><p class="outcome-value">About 8 hours to about 30 minutes</p><p class="outcome-note">The current estimate includes review and upload.</p></div>
+              <span class="card-action">View case study <span class="link-arrow" aria-hidden="true">&rarr;</span></span>
+            </div>
+          </a>
         </article>
-        <article class="project-entry">
-          <h3>Moving business systems to the cloud</h3>
-          <p>I led the final stage of ECA Direct's cloud transition. I moved the remaining local file and application services, set up remote access and support, and introduced monitoring tools within a 48-hour deadline.</p>
-          <a class="text-link" href="/projects/cloud-transition/">Read the cloud transition project</a>
+        <article class="feature-item">
+          <a class="feature-card" href="/projects/cloud-transition/" aria-labelledby="home-cloud-title">
+            <div class="feature-media"><img src="/assets/work/cloud-transition-cover-848.jpg"
+                 srcset="/assets/work/cloud-transition-cover-480.jpg 480w, /assets/work/cloud-transition-cover-848.jpg 848w, /assets/work/cloud-transition-cover-1448.jpg 1448w"
+                 sizes="(max-width: 700px) calc(100vw - 42px), (max-width: 960px) calc(88vw - 2px), calc((min(88vw, 1120px) - 2px) / 2)" width="1448" height="1086" alt="" loading="lazy" decoding="async"></div>
+            <div class="feature-copy">
+              <p class="card-category">Infrastructure</p>
+              <h3 id="home-cloud-title">Making remote work possible</h3>
+              <p class="feature-description">Moving the remaining local file and application services to the cloud, with remote access and employee support.</p>
+              <div class="feature-outcome"><p class="outcome-label">Final stage of the cloud transition</p><p class="outcome-value">Completed within a 48-hour deadline</p><p class="outcome-note">Remaining services, remote access, and support ready.</p></div>
+              <span class="card-action">View case study <span class="link-arrow" aria-hidden="true">&rarr;</span></span>
+            </div>
+          </a>
         </article>
-        <article class="project-entry">
-          <h3>Protecting the connection for business calls</h3>
-          <p>I replaced the unencrypted connection between our calling system and phone provider with a tested, encrypted connection. I moved all 12 active calling campaigns to it with no reported downtime during the cutover.</p>
-          <a class="text-link" href="/projects/secure-voice-trunk/">Read the secure calling project</a>
+        <article class="feature-item">
+          <a class="feature-card" href="/projects/secure-voice-trunk/" aria-labelledby="home-calling-title">
+            <div class="feature-media"><img src="/assets/work/secure-calling-cover-848.jpg"
+                 srcset="/assets/work/secure-calling-cover-480.jpg 480w, /assets/work/secure-calling-cover-848.jpg 848w, /assets/work/secure-calling-cover-1448.jpg 1448w"
+                 sizes="(max-width: 700px) calc(100vw - 42px), (max-width: 960px) calc(88vw - 2px), calc((min(88vw, 1120px) - 2px) / 2)" width="1448" height="1086" alt="" loading="lazy" decoding="async"></div>
+            <div class="feature-copy">
+              <p class="card-category">Security</p>
+              <h3 id="home-calling-title">Protecting business calls</h3>
+              <p class="feature-description">An encrypted connection between the calling server and its phone provider, Twilio.</p>
+              <div class="feature-outcome"><p class="outcome-label">Secure connection rollout</p><p class="outcome-value">12 active campaigns moved</p><p class="outcome-note">No reported cutover downtime.</p></div>
+              <span class="card-action">View case study <span class="link-arrow" aria-hidden="true">&rarr;</span></span>
+            </div>
+          </a>
         </article>
       </div>
-      <p class="more-work-link"><a class="text-link" href="/more-work/">Explore more work</a></p>
-    </section>
-    <section class="home-section about-teaser wrap" id="about" aria-labelledby="about-title">
-      <h2 id="about-title">About</h2>
-      <p id="experience">My background spans IT support, business systems, and service in the U.S. Coast Guard. Learn more about my path, how I work, and the name greycarpet.</p>
-      <a class="text-link" href="/about/">More about me</a>
-    </section>
-    <section class="home-section home-contact wrap" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Get in touch</h2>
-      <p>Interested in discussing an IT opportunity? Connect with me on LinkedIn.</p>
-      <a class="button" href="https://www.linkedin.com/in/joshescobarx/">Connect on LinkedIn</a>
+      <p class="more-work-link"><a class="text-link" href="/more-work/">Explore more work <span class="link-arrow" aria-hidden="true">&rarr;</span></a></p>
     </section>
   </main>
   <footer class="site-footer"><div class="wrap footer-inner">
