@@ -2,13 +2,11 @@
 
 Josh Escobar's portfolio for IT engineering, business systems, automation, and user support. The site uses plain HTML, CSS, and a small JavaScript file, published through GitHub Pages.
 
-## Current design draft
+## Engineering Sketchbook
 
-This branch implements the approved **Visual Story Panels** direction: a light editorial layout with burnt orange accents, three illustrated featured cards, subtle graph-paper margins, and separate project stories.
+The homepage introduces Josh as an IT Engineer and presents three illustrated projects in one desktop row. The cards stack on small screens. The Work link and the button below the cards lead to `/more-work/`, where six more stories follow the same featured projects.
 
-**Status: draft. Responsive artwork is in place. Browser review is pending. This draft has not been published.** See [design QA](design-qa.md) and the [approved direction](docs/design/VISUAL_STORY_PANELS.md).
-
-The homepage keeps the existing header and hero and removes the lower About and Get in touch sections. Header Work opens the complete portfolio index at `/more-work/`. Its three featured projects appear first, followed by six smaller story cards.
+See the [design record](docs/design/VISUAL_STORY_PANELS.md) for layout and content decisions and [design QA](design-qa.md) for source checks and pending visual review.
 
 ## Pages
 
@@ -36,7 +34,7 @@ Contact uses Josh's supplied [LinkedIn profile](https://www.linkedin.com/in/josh
 
 `styles.css` imports `assets/portfolio.css`, which retains the existing palette, header, hero, fonts, and general article presentation. `assets/work.css` adds the illustrated cards, Work collection, case-study overviews, and story presentation on the affected pages.
 
-The actual professional portrait remains at `assets/josh-escobar-portrait.png`. Original generated artwork is under `assets/work/`. The pages use responsive JPEGs for project covers and a separate JPEG for the grid. The design record lists file sizes and the original PNG sources.
+The original professional portrait remains at `assets/josh-escobar-portrait.png`. Original generated artwork is under `assets/work/`. The pages use responsive JPEGs for project covers and a separate JPEG for the grid. A separate decorative PNG adds drafting marks behind the homepage portrait.
 
 Earlier brand guides remain as historical material. The old Nocturnal Lab and text-only project list directions are superseded.
 
@@ -60,12 +58,12 @@ The article with `id="resume-content"` in `resume/index.html` remains the canoni
 python tools/build_public_resume.py
 ```
 
-The generator writes `assets/Josh_Escobar_Resume.pdf`. Review the rendered PDF after regeneration. Website controls are excluded, and the HTML is the primary accessible resume view. This design draft does not change the resume article or PDF.
+The generator writes `assets/Josh_Escobar_Resume.pdf`. Review the rendered PDF after regeneration. Website controls are excluded, and the HTML is the primary accessible resume view. The Engineering Sketchbook update leaves the resume article and PDF unchanged.
 
 ## Publication and history
 
 Use a dedicated branch and an intentional pull request merge into `main`. Verify the Pages deployment against the merged commit and check the affected live pages. A source review does not substitute for the rendered comparison.
 
-The previous release was published through PRs [9](https://github.com/greycarpet/greycarpet.github.io/pull/9), [10](https://github.com/greycarpet/greycarpet.github.io/pull/10), [11](https://github.com/greycarpet/greycarpet.github.io/pull/11), and the documentation follow-up [12](https://github.com/greycarpet/greycarpet.github.io/pull/12). Its historical QA is retained separately; it does not validate this redesign.
+[PR 13](https://github.com/greycarpet/greycarpet.github.io/pull/13) introduced the illustrated case studies and full Work index. See [the earlier QA record](docs/design/qa/previous-published-release.md) for the layout that preceded it.
 
 Only public presentation assets and scoped project accounts belong in this repository. Do not add private company records, credentials, raw operational logs, employee data, or font files. Branches in this public repository are public.
