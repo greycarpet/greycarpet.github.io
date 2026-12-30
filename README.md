@@ -4,15 +4,20 @@ Josh Escobar's portfolio for IT engineering, business systems, automation, and u
 
 ## Current refresh
 
-The working redesign follows **Warm Editorial**, the selected light direction with burnt orange accents and a professional portrait. It is a multi-page site with a focused homepage and a fuller About page. The current direction is documented in [the refresh brief](docs/brand/REFRESH_BRIEF.md).
+The site follows **Warm Editorial**, the selected light direction with burnt orange accents and a professional portrait. It is a multi-page site with a focused homepage and a fuller About page. The current direction is documented in [the refresh brief](docs/brand/REFRESH_BRIEF.md).
 
-**Release status:** Josh explicitly authorized publication of the current redesign on December 28, 2026, before continuing to More work. This release includes the homepage, About, Resume/PDF, three featured projects, the existing workstation case, and supporting evidence. More work is deferred; its draft remains saved separately and in repository history. The local browser preview remains blocked by HTTP 503. Deployment and rendered browser QA have not yet been confirmed. The historical brand guide remains available as a record; its Nocturnal Lab visual direction has been superseded.
+**Release status:** The redesign was published through [PR #9](https://github.com/greycarpet/greycarpet.github.io/pull/9), followed by the desktop layout fixes in [PR #10](https://github.com/greycarpet/greycarpet.github.io/pull/10).
+
+The six-story More work page, its homepage entry point, the reconciled workstation case, and the sitemap update were merged through [PR #11](https://github.com/greycarpet/greycarpet.github.io/pull/11) at [`a289b70962bb9d5c78b7405eb2bc29127562c9a6`](https://github.com/greycarpet/greycarpet.github.io/commit/a289b70962bb9d5c78b7405eb2bc29127562c9a6). [Pages run 52680848072](https://github.com/greycarpet/greycarpet.github.io/actions/runs/52680848072) completed successfully for that exact commit. A live HTTPS desktop review at 1363 by 936 pixels verified the More work page, the updated workstation case and disclosure, the secure-calling cross-reference, the homepage entry point, and the observed keyboard journey. Narrow-width rendering remains unverified. See [design QA](design-qa.md) for the scoped results and limits.
+
+The historical brand guide remains available as a record; its Nocturnal Lab visual direction has been superseded.
 
 ## Pages
 
 | Page | Purpose |
 | --- | --- |
 | [Home](index.html) | Introduce Josh as an IT Engineer and feature three projects |
+| [More work](more-work/index.html) | Six additional stories covering business costs, employee technology, file access, recovery, security, and policies |
 | [About](about/index.html) | Background, approach to work, approved values, and the greycarpet moniker |
 | [Reporting Hub](projects/reporting-hub/index.html) | Client reporting automation |
 | [Cloud transition](projects/cloud-transition/index.html) | Completing remote access, support, and service migration |
@@ -40,7 +45,7 @@ npm run dev
 
 The command runs `tools/preview.mjs` at `http://127.0.0.1:4173/` by default. It accepts `--host` and `--port` arguments and serves the local custom 404 page for missing files. There is no dependency installation or build step for the static site.
 
-Check the homepage, About, Resume, all case studies, the evidence page, and a missing route. For this authorized release, rendered layout, keyboard, navigation, link, and PDF-download checks will be completed on GitHub Pages because the local browser preview is blocked.
+Check the homepage, More work, About, Resume, all case studies, the evidence page, and a missing route. The local browser preview could not be opened during the release workflow, so live rendered checks use the deployed HTTPS site. Record completed checks and their limits in [design QA](design-qa.md).
 
 ## Updating the public resume
 
@@ -54,6 +59,6 @@ The generator writes `assets/Josh_Escobar_Resume.pdf`. Review the rendered PDF a
 
 ## Publishing
 
-Keep the established GitHub Pages workflow: prepare changes on a dedicated feature branch and publish through an intentional pull request merge into `main`. Josh has authorized this release. Verify the Pages deployment and rendered site afterward, correct any observed issues, and update `design-qa.md`. Publication authorization does not mean deployment or visual verification has already succeeded.
+Keep the established GitHub Pages workflow: prepare changes on a dedicated feature branch and publish through an intentional pull request merge into `main`. Verify the Pages run against the merged commit, check the affected live pages, and record the actual results in `design-qa.md`. Keep pending deployment and rendering checks distinct from completed source checks.
 
 Use public presentation assets and appropriately scoped project evidence. Do not commit private company records, credentials, raw operational logs, employee data, or font files. A feature branch in this public repository is also public.
