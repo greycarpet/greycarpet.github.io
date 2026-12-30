@@ -7,7 +7,7 @@
     const target = document.getElementById(id);
     if (!target) return;
     let changed = false;
-    for (let parent = target.parentElement; parent; parent = parent.parentElement) {
+    for (let parent = target; parent; parent = parent.parentElement) {
       if (parent.tagName === 'DETAILS' && !parent.open) { parent.open = true; changed = true; }
     }
     if (changed) requestAnimationFrame(() => target.scrollIntoView({ block: 'start', behavior: 'auto' }));

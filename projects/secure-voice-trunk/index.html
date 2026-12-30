@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#FAF9F6">
   <title>Protecting business calls | Josh Escobar</title>
-  <meta name="description" content="How Josh Escobar configured and tested an encrypted connection between ECA Direct&#x27;s calling server and Twilio.">
+  <meta name="description" content="How Josh Escobar tested an encrypted connection to Twilio and moved all 12 active campaigns to it after hours, with no reported downtime during the switch.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Protecting business calls | Josh Escobar">
-  <meta property="og:description" content="How Josh Escobar configured and tested an encrypted connection between ECA Direct&#x27;s calling server and Twilio.">
+  <meta property="og:description" content="How Josh Escobar tested an encrypted connection to Twilio and moved all 12 active campaigns to it after hours, with no reported downtime during the switch.">
   <meta property="og:url" content="https://greycarpet.github.io/projects/secure-voice-trunk/">
   <meta property="og:image" content="https://greycarpet.github.io/assets/work/secure-calling-cover-1448.jpg">
   <link rel="canonical" href="https://greycarpet.github.io/projects/secure-voice-trunk/">
@@ -17,77 +17,181 @@
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/assets/work.css">
+  <link rel="stylesheet" href="../reporting-hub/reporting.css?v=4">
+  <link rel="stylesheet" href="./voice.css">
+  <script src="../reporting-hub/sections.js?v=2" defer></script>
   <script src="/script.js" defer></script>
 </head>
-<body class="case-study-page">
+<body class="case-study-page paper-margins reporting voice">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="/"><span class="brand-name">Josh Escobar</span><span class="brand-moniker">greycarpet</span></a>
+      <a class="brand" href="/" aria-label="Josh Escobar, home"><span class="brand-name">Josh Escobar</span><span class="brand-moniker">greycarpet</span></a>
       <nav class="site-nav" aria-label="Primary">
         <a href="/more-work/">Work</a><a href="/about/">About</a><a href="/resume/">Resume</a><a href="https://www.linkedin.com/in/joshescobarx/">Contact</a>
       </nav>
     </div>
   </header>
-  <main id="main" tabindex="-1" class="wrap case-page">
-    <header class="case-header">
-      <p class="page-kicker"><a href="/more-work/">Work</a> / Security</p>
-      <h1>Protecting business calls</h1>
-      <p class="lead">I replaced the unencrypted connection between ECA Direct's calling server and its phone provider, Twilio, with a tested, encrypted connection.</p>
+  <main class="wrap" id="main" tabindex="-1">
+    <a class="hub-back" href="/more-work/"><img src="../reporting-hub/arrow-right.svg" width="22" height="22" alt="">All work</a>
+
+    <header class="hub-hero">
+      <div>
+        <p class="hub-kicker">ECA Direct <span>/</span> October 2026</p>
+        <h1>Protecting business calls</h1>
+        <p class="hub-lead">I configured and tested an encrypted connection between ECA Direct’s calling server and Twilio, our phone provider.</p>
+      </div>
+      <div class="hub-result">
+        <p class="hub-time-label">After-hours rollout</p>
+        <p class="voice-total">12 campaigns</p>
+        <p class="hub-time-detail">No downtime was reported during the switch. The encrypted connection is now standard for every campaign.</p>
+      </div>
     </header>
-    <div class="case-overview">
-      <div class="case-cover"><img src="/assets/work/secure-calling-cover-848.jpg"
-                 srcset="/assets/work/secure-calling-cover-480.jpg 480w, /assets/work/secure-calling-cover-848.jpg 848w, /assets/work/secure-calling-cover-1448.jpg 1448w"
-                 sizes="(max-width: 700px) calc(100vw - 42px), (max-width: 960px) calc((88vw - 1.8rem) * 11 / 21 - 2px), calc((min(88vw, 1120px) - 2.75rem) * 11 / 21 - 2px)" width="1448" height="1086" alt="" fetchpriority="high" decoding="async"></div>
-      <aside class="case-summary" aria-label="Project overview">
-        <div class="case-result"><p class="outcome-label">Secure connection rollout</p><p class="outcome-value">12 active campaigns moved</p><p class="outcome-note">No reported cutover downtime.</p></div>
-        <dl class="case-facts"><div><dt>Why it mattered</dt><dd>Protecting the calling-server connection to the phone provider</dd></div>
-              <div><dt>My contribution</dt><dd>Provider configuration, server-change direction, and test calls</dd></div>
-              <div><dt>Scope</dt><dd>The connection between the calling server and Twilio.</dd></div></dl>
-      </aside>
-    </div>
-    <div class="case-content">
-    <article class="prose">
-      <section class="article-section" id="baseline">
-        <h2>The challenge</h2>
-        <p>ECA Direct handles sensitive health information. This project was part of a broader effort to align our systems with the company's technology and security policies.</p>
-        <p>The change needed to protect the connection to our phone provider while keeping the calling service available.</p>
-      </section>
-      <section class="article-section" id="design">
-        <h2>My contribution</h2>
-        <p>I configured the provider side of the secure connection in Twilio's control panel. I also supplied VICIdial configuration documentation and asked AI to review Twilio's requirements.</p>
-        <p>I worked with AI to review the server's existing settings and identify what needed to change. AI developed the script for those server changes.</p>
-      </section>
-      <section class="article-section" id="proof">
-        <h2>How I checked the change</h2>
-        <p>After the configuration work, I placed test calls through the new connection. I checked Twilio's control panel and confirmed that those calls were marked secure.</p>
-        <p>The project evidence also records a successful test call with encrypted audio between the calling server and Twilio.</p>
-      </section>
-      <section class="article-section result-section" id="outcome">
-        <h2>What changed</h2>
-        <p>In October 2026, all 12 campaigns active at the time moved to the new connection during an after-hours change. No downtime was reported during the change.</p>
-      </section>
-      <section class="article-section keyword-panel" id="constraints">
-        <h2 id="technologies-and-methods">Technologies and methods</h2>
-        <ul>
-          <li><strong>Calling platform:</strong> Linux, VICIdial, Asterisk, PJSIP.</li>
-          <li><strong>Phone provider:</strong> Twilio Elastic SIP Trunking.</li>
-          <li><strong>Connection protection:</strong> TLS, SRTP.</li>
-          <li><strong>Methods:</strong> Documentation review, configuration review, AI-generated scripts, certificate validation, test calls, Twilio call-log review.</li>
+
+    <nav class="hub-evolution" aria-labelledby="overview">
+      <h2 id="overview">How I secured the connection</h2>
+      <ol class="stages">
+        <li>
+          <a href="#design" aria-labelledby="design-label">
+            <img src="./overview.webp" alt="" width="2172" height="724" fetchpriority="high">
+            <span class="stage-number" aria-hidden="true">01</span>
+            <span class="stage-label" id="design-label">Secure setup</span>
+            <span class="stage-caption">I set up a secure route alongside the existing one.</span>
+          </a>
+        </li>
+        <li>
+          <a href="#proof" aria-labelledby="proof-label">
+            <img src="./overview.webp" alt="" width="2172" height="724" fetchpriority="high">
+            <span class="stage-number" aria-hidden="true">02</span>
+            <span class="stage-label" id="proof-label">Test call</span>
+            <span class="stage-caption">I verified a 45-second call on our server and in Twilio.</span>
+          </a>
+        </li>
+        <li>
+          <a href="#outcome" aria-labelledby="outcome-label">
+            <img src="./overview.webp" alt="" width="2172" height="724" fetchpriority="high">
+            <span class="stage-number" aria-hidden="true">03</span>
+            <span class="stage-label" id="outcome-label">Rollout</span>
+            <span class="stage-caption">I switched 12 campaigns and checked live calls.</span>
+          </a>
+        </li>
+      </ol>
+    </nav>
+
+    <div class="hub-layout">
+      <nav class="hub-index" aria-label="In this case study">
+        <p class="hub-kicker">In this case study</p>
+        <button type="button" aria-expanded="false" aria-controls="chapters" hidden>In this case study</button>
+        <ul id="chapters">
+          <li><a href="#baseline">Policy review</a></li>
+          <li><a href="#design">Secure setup</a></li>
+          <li><a href="#proof">Test call</a></li>
+          <li><a href="#outcome">Rollout</a></li>
+          <li><a href="#my-contribution">How I used AI</a></li>
+          <li><a href="#technologies-and-methods">Technologies</a></li>
         </ul>
-        <p>The connection used TLS to protect call setup and SRTP to protect audio between the calling server and Twilio. This case study covers that server-to-provider connection.</p>
-      </section>
-    </article>
-    <section class="article-section" aria-labelledby="evidence-title">
-      <h2 id="evidence-title">Supporting evidence</h2>
-      <p>The retained project record separates the initial test calls from the later rollout confirmation.</p>
-      <p><a class="text-link" href="/projects/secure-voice-trunk/evidence.html">Review the secure calling evidence</a></p>
-    </section>
-    <section class="article-section related-links" aria-labelledby="related-title">
-      <h2 id="related-title">Explore more work</h2>
-      <ul><li><a href="/projects/reporting-hub/">Automating client reporting</a></li><li><a href="/projects/cloud-transition/">Completing the move to the cloud</a></li><li><a href="/more-work/">All work</a></li></ul>
-    </section>
+      </nav>
+
+      <article class="hub-article" aria-label="Protecting business calls">
+        <section>
+          <header id="baseline" tabindex="-1">
+            <h2>What the policy review uncovered</h2>
+          </header>
+          <p>While preparing IT policies for a client review, I found that our outbound calls reached Twilio over an unencrypted connection. We handled sensitive health information, so I needed to protect that link and keep the call center running.</p>
+          <a class="voice-link" href="/projects/it-policy-review/">Read about the policy review</a>
+        </section>
+
+        <section>
+          <header id="design" tabindex="-1">
+            <p class="hub-kicker">01 <span>/</span> Secure setup</p>
+            <h2>What needed protection</h2>
+          </header>
+          <p>In Twilio’s control panel, I set up a new connection called a trunk. I needed to protect both the instructions our server sent to start a call and the audio that traveled back and forth during the conversation.</p>
+          <figure class="voice-route" role="img" aria-label="Between ECA Direct’s calling server and Twilio, TLS protected call setup and SRTP protected the audio.">
+            <div class="voice-end">
+              <img src="./server.webp" width="500" height="500" alt="" loading="lazy">
+              <strong>ECA Direct</strong>Calling server
+            </div>
+            <div class="voice-lines">
+              <div>Call setup <strong>TLS</strong></div>
+              <div>Voice audio <strong>SRTP</strong></div>
+            </div>
+            <div class="voice-end">
+              <img src="./provider.webp" width="500" height="500" alt="" loading="lazy">
+              <strong>Twilio</strong>Phone provider
+            </div>
+          </figure>
+          <p>I kept the original route available during setup. Before testing a call, I verified that each of the four Twilio gateways we checked had a trusted certificate that matched its hostname.</p>
+        </section>
+
+        <section>
+          <header id="proof" tabindex="-1">
+            <p class="hub-kicker">02 <span>/</span> Test call</p>
+            <h2>One call, two records</h2>
+          </header>
+          <p>I placed a test call and heard my own voice echo back. That told me the audio worked. To check the encryption, I looked at the same call in two places.</p>
+          <div class="voice-checks">
+            <div>
+              <h3>On our calling server</h3>
+              <p>Asterisk reported encrypted audio while the call was connected.</p>
+              <a class="voice-link" href="./evidence.html#e04">View the server check</a>
+              <h3>In Twilio’s call log</h3>
+              <p>Twilio marked the same 45-second call as completed and secure.</p>
+              <a class="voice-link" href="./evidence.html#e05">View the matching Twilio record</a>
+            </div>
+            <img src="./records.webp" width="900" height="750" loading="lazy" alt="">
+          </div>
+        </section>
+
+        <section>
+          <header id="outcome" tabindex="-1">
+            <p class="hub-kicker">03 <span>/</span> Rollout</p>
+            <h2>A new standard for outbound calls</h2>
+          </header>
+          <div class="voice-rollout">
+            <p>In our VICIdial setup, the dial prefix determined which trunk a campaign used. After hours, I changed the prefix for all 12 campaigns active at the time. No downtime was reported during the switch.</p>
+            <img src="./evening.webp" width="500" height="500" loading="lazy" alt="">
+          </div>
+          <p><strong>The encrypted trunk is now standard for every campaign.</strong></p>
+          <h3>Checking live calls</h3>
+          <p>I ran <code>asterisk -r</code> on our calling server to open the live Asterisk console. I looked for the PJSIP channel on outbound calls, then matched those calls to entries in Twilio’s log. Twilio marked them secure.</p>
+          <a class="voice-link" href="./evidence.html#e08">View the original rollout confirmation</a>
+        </section>
+
+        <section>
+          <header id="my-contribution" tabindex="-1">
+            <h2>How I used AI</h2>
+          </header>
+          <p>I provided the VICIdial setup guide and asked AI to review Twilio’s requirements. I used that comparison to identify which Linux server settings needed to change.</p>
+          <p>AI wrote the server configuration script. I set up Twilio, changed the campaign settings and verified the calls.</p>
+        </section>
+
+        <section id="constraints">
+          <header id="technologies-and-methods" tabindex="-1">
+            <h2>Technologies and methods</h2>
+          </header>
+          <dl class="hub-tools">
+            <div><dt>Calling platform</dt><dd>Linux, VICIdial, Asterisk and PJSIP</dd></div>
+            <div><dt>Phone provider</dt><dd>Twilio Elastic SIP Trunking</dd></div>
+            <div><dt>Encryption</dt><dd>TLS for call setup and SRTP for voice audio</dd></div>
+            <div><dt>Verification</dt><dd>Certificate checks, echo testing and live call log review</dd></div>
+          </dl>
+          <h3 id="evidence-title">Supporting evidence</h3>
+          <div class="voice-sources">
+            <a class="voice-link" href="./evidence.html">Review the project evidence</a>
+            <a class="voice-link" href="https://www.twilio.com/docs/sip-trunking#secure-trunking">Twilio’s secure trunking guide</a>
+          </div>
+        </section>
+      </article>
     </div>
+
+    <nav class="hub-related" aria-label="Explore more work">
+      <a href="/projects/reporting-hub/" class="hub-next">
+        <span class="hub-kicker" id="related-title">Next case study</span>
+        <span>Automating client reporting <img src="../reporting-hub/arrow-right.svg" width="30" height="30" alt=""></span>
+      </a>
+      <div><a href="/projects/cloud-transition/">Making remote work possible</a><a href="/more-work/">All work</a></div>
+    </nav>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
