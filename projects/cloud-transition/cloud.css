@@ -17,3 +17,53 @@
   .cloud-transition .stages { --inset: 3%; }
   .cloud-transition .stage-label { font-size: clamp(.96rem, 4vw, 1.22rem); }
 }
+
+/* Allow for the longer introduction on laptop screens. */
+@media screen and (min-width: 48rem) and (min-height: 51.01rem) and (max-height: 62rem) {
+  .cloud-transition .stages { max-width: clamp(46.5rem, 85vh, 56rem); }
+}
+.cloud-transition .hub-time-detail { text-wrap: pretty; }
+.cloud-network {
+  display: block;
+  margin: 1.25em auto;
+}
+.cloud-network img { width: 100%; }
+.cloud-migration {
+  width: min(100%, 43rem);
+  margin: 0 auto 1em;
+}
+
+/* Each third of the troubleshooting illustration stays with its own caption. */
+.cloud-fix {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0 auto 1.7em;
+  padding: 0;
+  max-width: 46rem;
+  list-style: none;
+  font-size: clamp(1.05rem, 1.65vw, 1.2rem);
+  line-height: 1.35;
+  text-align: center;
+  color: var(--muted);
+}
+.cloud-fix li { margin: 0; }
+.cloud-fix img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
+.cloud-fix li:first-child img { object-position: left; }
+.cloud-fix li:last-child img { object-position: right; }
+.cloud-fix div { padding: .4em .3em 0; text-wrap: balance; }
+.cloud-fix strong { display: block; margin-bottom: .16em; color: var(--ink); font-size: 1.11em; }
+@media (max-width: 39rem) {
+  .cloud-network { max-width: 24rem; }
+  .cloud-fix { grid-template-columns: 1fr; gap: .6rem; text-align: left; }
+  .cloud-fix li { display: grid; align-items: center; grid-template-columns: min(31%, 7rem) 1fr; }
+  .cloud-fix div { padding: 0 0 0 .65rem; text-wrap: pretty; }
+}
+@media print {
+  .cloud-network, .cloud-migration, .cloud-fix { break-inside: avoid; }
+}
