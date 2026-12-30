@@ -6,6 +6,36 @@
   })).filter(item => item.section);
   if (!items.length) return;
 
+  // Without JavaScript the complete set of links stays visible.
+  const index = document.querySelector('.hub-index');
+  const toggle = index.querySelector('button');
+  const compact = window.matchMedia('(max-width: 47.99rem)');
+  function setExpanded(open) {
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+  function resizeIndex() {
+    toggle.hidden = !compact.matches;
+    setExpanded(false);
+  }
+  toggle.addEventListener('click', () => setExpanded(toggle.getAttribute('aria-expanded') !== 'true'));
+  index.addEventListener('click', event => {
+    if (event.target.closest('a')) setExpanded(false);
+  });
+  index.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      setExpanded(false);
+      toggle.focus();
+    }
+  });
+  index.addEventListener('focusout', event => {
+    if (!index.contains(event.relatedTarget)) setExpanded(false);
+  });
+  document.addEventListener('click', event => {
+    if (!index.contains(event.target)) setExpanded(false);
+  });
+  compact.addEventListener('change', resizeIndex);
+  resizeIndex();
+
   let current;
   let scheduled = false;
   function update() {
