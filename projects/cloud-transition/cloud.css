@@ -1,0 +1,19 @@
+/* Keep the case study layout shared with the Reporting Hub. The deadline
+   replaces its before-and-after figures. */
+.cloud-time {
+  color: var(--accent);
+  font: 700 clamp(2rem, 4.58vw, 3.5rem)/1.2 var(--serif);
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.cloud-transition .hub-index a[aria-current] { text-decoration: underline; }
+.cloud-transition .stage-label { overflow-wrap: anywhere; }
+
+@media (max-width: 47.99rem) {
+  .cloud-time { font-size: clamp(1.9rem, 10.4vw, 2.85rem); }
+  .cloud-transition .hub-hero .hub-kicker { text-wrap: balance; }
+}
+@media (max-width: 39rem) {
+  .cloud-transition .stages { --inset: 3%; }
+  .cloud-transition .stage-label { font-size: clamp(.96rem, 4vw, 1.22rem); }
+}
