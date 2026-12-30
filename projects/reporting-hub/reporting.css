@@ -90,6 +90,7 @@
 .hub-evolution { padding-block: var(--hub-space); border-bottom: 1px solid var(--hub-rule); }
 .hub-evolution h2 { font-size: clamp(2.1rem, 5.3vw, 3.5rem); letter-spacing: -.046em; margin: 0; }
 .stages {
+  --inset: 5.8%;
   margin: 0 -1.7%;
   padding: 0;
   display: grid;
@@ -100,14 +101,13 @@
 .stages a {
   display: block;
   height: 100%;
-  padding-inline: 5.8%;
   text-decoration: none;
   color: var(--ink);
 }
 .stages img {
-  width: calc(100% / .884);
+  width: 100%;
   max-width: none;
-  margin-inline: calc(-5.8% / .884);
+  margin: 0;
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
@@ -115,6 +115,7 @@
 }
 .stages li:nth-child(2) img { object-position: center; }
 .stages li:last-child img { object-position: right; }
+.stage-number, .stage-label, .stage-caption { padding-inline: var(--inset); }
 .stage-number {
   display: flex;
   align-items: center;
@@ -138,6 +139,9 @@
 }
 .stages a:is(:hover,:focus-visible) .stage-label { color: var(--accent-hover); text-decoration-thickness: 3px; }
 .stage-caption { display: block; margin-top: .66em; font-size: clamp(1.1rem, 2.05vw, 1.32rem); line-height: 1.38; }
+
+/* Complete keyboard jumps before moving focus, even on very long chapters. */
+html:has(.reporting :focus-visible) { scroll-behavior: auto; }
 
 /* Keep the chapter menu beside the story, below the full-width overview. */
 .hub-layout {
@@ -196,9 +200,9 @@
 .hub-article .hub-kicker { margin-bottom: 1.1em; }
 .hub-article section + section { margin-top: var(--hub-space); }
 .hub-article section:not(:last-child) { padding-bottom: var(--hub-space); border-bottom: 1px solid var(--line); }
-.hub-article section:focus-visible { outline: 2px solid var(--accent); outline-offset: .55rem; }
+.hub-article header:focus-visible { outline: 2px solid var(--accent); outline-offset: .55rem; }
 .hub-deployment { display: grid; grid-template-columns: 49% 51%; align-items: center; }
-.hub-deployment > img { width: 100%; }
+.hub-deployment > img { width: min(100%, 21rem); justify-self: center; }
 .hub-explore { font-size: .99em; line-height: 1.25; }
 .hub-explore img { width: 1.2em; }
 .hub-comparison { margin: 1.7em 0 1.4em; }
@@ -238,17 +242,18 @@
 
 /* Give the complete overview more room on shorter laptop screens. */
 @media screen and (min-width: 48rem) and (max-height: 62rem) {
-  .hub-back { margin-block: .6rem .95rem; font-size: 1.16rem; }
-  .hub-hero { padding-bottom: 1.6rem; }
+  .reporting .header-inner { min-height: 4rem; padding-block: .55rem; }
+  .hub-back { margin-block: .35rem .6rem; font-size: 1.16rem; }
+  .hub-hero { padding-bottom: 1.25rem; }
   .hub-hero .hub-kicker { margin-bottom: .85rem; }
   .hub-hero h1 { font-size: clamp(2.5rem, 5.65vw, 3.55rem); }
   .hub-hero h1::after { margin-block: .23em; }
   .hub-lead { font-size: 1.32rem; max-width: 26em; }
   .hub-result { gap: .9rem; }
-  .hub-evolution { padding-block: 1.35rem 1.7rem; }
+  .hub-evolution { padding-block: 1.1rem 1.5rem; }
   .hub-evolution h2 { font-size: 2.45rem; }
   .hub-evolution h2::after { margin-block: .24em; }
-  .stages { max-width: 59rem; margin-inline: auto; }
+  .stages { --inset: 4%; max-width: clamp(49rem, 94vh, 59rem); margin-inline: auto; }
   .stage-number { font-size: 1.7rem; margin: .1em 0; }
   .stage-label { font-size: 1.48rem; }
   .stage-caption { font-size: 1.15rem; margin-top: .45em; }
@@ -298,11 +303,21 @@
     color: var(--accent);
     cursor: pointer;
   }
+  .hub-index button::after {
+    content: "";
+    float: right;
+    width: 1.25rem;
+    height: 1.4rem;
+    margin-right: -1.7rem;
+    background: url(./arrow-right.svg) center / contain no-repeat;
+    transform: rotate(90deg);
+  }
+  .hub-index button[aria-expanded="true"]::after { transform: rotate(-90deg); }
   .hub-index button:focus-visible { outline-offset: -2px; }
   .hub-index button[aria-expanded="false"]:not([hidden]) + ul { display: none; }
   .hub-index ul { padding: 0 0 .7rem; }
   .hub-article { font-size: 1.18rem; line-height: 1.5; }
-  .hub-article [id] { scroll-margin-top: 3rem; }
+  .hub-article [id] { scroll-margin-top: 3.5rem; }
   .hub-tools div { grid-template-columns: 1fr; gap: .3rem; }
   .hub-related { padding-block: 1.75rem; }
   .hub-compare-labels { font-size: .8rem; letter-spacing: .09em; }
@@ -320,13 +335,3 @@
   .hub-hero, .hub-evolution, .hub-workflow, .hub-test, .hub-comparison, .hub-tools div { break-inside: avoid; }
   .hub-article { font-size: 12pt; }
 }
-.hub-index button::after {
-  content: "";
-  float: right;
-  width: 1.25rem;
-  height: 1.4rem;
-  margin-right: -1.7rem;
-  background: url(./arrow-right.svg) center / contain no-repeat;
-  transform: rotate(90deg);
-}
-.hub-index button[aria-expanded="true"]::after { transform: rotate(-90deg); }

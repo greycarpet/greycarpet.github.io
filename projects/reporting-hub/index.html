@@ -17,7 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/assets/work.css">
-  <link rel="stylesheet" href="./reporting.css?v=2">
+  <link rel="stylesheet" href="./reporting.css?v=3">
   <script src="./sections.js?v=2" defer></script>
   <script src="/script.js" defer></script>
 </head>
@@ -66,7 +66,7 @@
             <img src="./evolution.webp" alt="" width="2172" height="724" fetchpriority="high">
             <span class="stage-number" aria-hidden="true">02</span>
             <span class="stage-label" id="desktop-label">Desktop app</span>
-            <span class="stage-caption">The team could run reports, but the app froze when both users worked at once.</span>
+            <span class="stage-caption">The app froze when both users worked at the same time.</span>
           </a>
         </li>
         <li>
@@ -95,33 +95,41 @@
       </nav>
 
       <article class="hub-article" aria-label="Reporting Hub case study">
-        <section id="problem" tabindex="-1">
-          <h2>The challenge</h2>
+        <section>
+          <header id="problem" tabindex="-1">
+            <h2>The challenge</h2>
+          </header>
           <p>After each calling campaign, I combined call records with survey responses in Microsoft Access. Then I exported the results to Excel and translated each call code into the wording the client expected.</p>
           <img class="hub-example" src="./code-example.webp" width="736" height="155" loading="lazy" alt="For example, I translated code 04 to Answering Machine.">
           <p>For a dental outreach campaign, I also had to include the location, date and time of each appointment. Then I prepared billing counts, a summary report and, when needed, a file for postcard mailings.</p>
           <p>Operations had to wait for me to finish before sending the files to the client.</p>
         </section>
 
-        <section id="python-script" tabindex="-1">
-          <p class="hub-kicker">01 <span>/</span> Python script</p>
-          <h2>It started with one report</h2>
+        <section>
+          <header id="python-script" tabindex="-1">
+            <p class="hub-kicker">01 <span>/</span> Python script</p>
+            <h2>It started with one report</h2>
+          </header>
           <p>I wanted to spend less time preparing spreadsheets. I researched ways to automate the work, enrolled in a self-paced Python course through Boot.dev and put what I learned to use right away.</p>
           <p id="ownership">AI generated most of the first script. I corrected the code that connected it to our MariaDB database and added the rules that turned raw data into the format the client needed.</p>
           <p>That script produced one client-ready file. I expanded the approach to other projects, each with its own script. Reporting was faster, but I still had to run the scripts from a terminal.</p>
         </section>
 
-        <section id="desktop-app" tabindex="-1">
-          <p class="hub-kicker">02 <span>/</span> Desktop app</p>
-          <h2>Giving Operations control</h2>
+        <section>
+          <header id="desktop-app" tabindex="-1">
+            <p class="hub-kicker">02 <span>/</span> Desktop app</p>
+            <h2>Giving Operations control</h2>
+          </header>
           <p>The team knew which reports it needed. Running commands in a terminal was the obstacle. Drawing on my design background, I brought the scripts together in a desktop application.</p>
           <p>I used past reports to define which records to include, how to interpret the results and which files to generate. I asked AI to build questionnaires that helped me work through design and technical decisions.</p>
           <p>Operations could now run reports independently. But both workstations opened the same SQLite database file on a shared drive. The app was slow and sometimes froze when both people worked at once. I also had to install each update on both computers.</p>
         </section>
 
-        <section id="web-app" tabindex="-1">
-          <p class="hub-kicker">03 <span>/</span> Web app</p>
-          <h2>Moving to the web</h2>
+        <section>
+          <header id="web-app" tabindex="-1">
+            <p class="hub-kicker">03 <span>/</span> Web app</p>
+            <h2>Moving to the web</h2>
+          </header>
           <div class="hub-deployment">
             <div>
               <p>I tested the Hub on an Ubuntu virtual machine in Proxmox. I then set up a cloud server and deployed the app with AI assistance.</p>
@@ -155,8 +163,10 @@
           <p id="impact">The director reviews the files and uploads them to the client’s file share. I no longer need to prepare routine reports.</p>
         </section>
 
-        <section id="validation" tabindex="-1">
-          <h2>Testing and supporting the Hub</h2>
+        <section>
+          <header id="validation" tabindex="-1">
+            <h2>Testing and supporting the Hub</h2>
+          </header>
           <div class="hub-test">
             <p>I prepared the same reports by hand and through the Hub, then compared the results. They matched in every comparison I made.</p>
             <img src="./testing-reports.webp" width="352" height="298" loading="lazy" alt="">
@@ -173,8 +183,10 @@
           <p>I started out trying to save myself time. The first script did that, but Operations still had to wait for me. The project taught me to consider who would use the system, how it would perform during everyday work and how I would keep it running.</p>
         </section>
 
-        <section id="technologies-and-methods" tabindex="-1">
-          <h2>Technologies and methods</h2>
+        <section>
+          <header id="technologies-and-methods" tabindex="-1">
+            <h2>Technologies and methods</h2>
+          </header>
           <dl class="hub-tools">
             <div><dt>Infrastructure</dt><dd>Proxmox, Ubuntu Server, Linux, virtualization and cloud hosting.</dd></div>
             <div><dt>Automation</dt><dd>Python, PowerShell, Bash and SSH.</dd></div>
