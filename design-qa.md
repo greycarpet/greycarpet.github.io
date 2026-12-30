@@ -22,6 +22,7 @@ The previously published layout was subsequently rejected by Josh. Its historica
 | Copy scan | No em dash characters or em dash HTML entities found in the proposed HTML. |
 | Artwork | Individual generated illustrations and the final opaque grid patch were visually inspected as assets. This is not an inspection of their rendered placement. |
 | Resume | No PDF or resume article-content changes. Shared navigation and main skip-link target were updated. |
+| Independent source review | No factual blockers found. A forced artwork crop at tablet widths was corrected by stacking feature panels at 960px and preserving their full aspect ratio. The actual rendered result remains unverified. |
 
 ## Blocking conditions
 

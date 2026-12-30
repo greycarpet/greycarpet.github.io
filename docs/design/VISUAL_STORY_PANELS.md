@@ -12,7 +12,7 @@ The graph-paper reference informs a quiet background treatment: pale blue-green 
 
 - Preserve the hero copy, portrait, layout rules, and View my work anchor.
 - Follow it with Featured Work: three wide image-and-text cards.
-- Alternate artwork left, right, left.
+- Alternate artwork left, right, left on desktop. At widths of 960px or less, stack artwork above text and retain the full image aspect ratio.
 - Use the existing reporting, cloud transition, and secure calling routes.
 - End the content with Explore more work and the existing compact footer.
 - Remove the homepage About and Get in touch sections. About remains a dedicated page.
