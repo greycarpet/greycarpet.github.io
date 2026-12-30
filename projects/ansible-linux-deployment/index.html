@@ -15,20 +15,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/work.css">
   <script src="/script.js" defer></script>
 </head>
-<body>
+<body class="story-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="/"><span class="brand-name">Josh Escobar</span><span class="brand-moniker">greycarpet</span></a>
       <nav class="site-nav" aria-label="Primary">
-        <a href="/#work">Work</a><a href="/about/">About</a><a href="/resume/">Resume</a><a href="/#contact">Contact</a>
+        <a href="/more-work/">Work</a><a href="/about/">About</a><a href="/resume/">Resume</a><a href="https://www.linkedin.com/in/joshescobarx/">Contact</a>
       </nav>
     </div>
   </header>
-  <main id="main" class="wrap reading-page">
-    <header class="page-header">
+  <main id="main" tabindex="-1" class="wrap reading-page story-article">
+    <header class="page-header story-header">
       <p class="page-kicker"><a href="/more-work/">More work</a> / Employee technology</p>
       <h1>Modernizing older employee computers</h1>
       <p class="lead">I moved older employee computers to Lubuntu and developed a repeatable setup with Ansible. Agents reported a better experience, with faster, more reliable computers and an end to the freezing and crashing.</p>
@@ -54,12 +55,12 @@
         <p>I started a test workstation from a fresh installation and applied the documented configuration again. This checked whether the process could produce the intended setup without relying on changes left over on the reference computer.</p>
         <p>I also used a validation playbook to check required software and components. I tested several employee accounts and the local administrator account, and confirmed that the tested root login was rejected.</p>
       </section>
-      <section class="article-section" id="outcome">
+      <section class="article-section result-section" id="outcome">
         <h2>What changed</h2>
         <p>The project standardized approximately 50 workstations and kept existing hardware in use. After the switch, agents reported a much better experience. The computers ran faster and more reliably, and the freezing and crashing stopped.</p>
         <p>The documented baseline and automated configuration gave future setup and troubleshooting a consistent starting point.</p>
       </section>
-      <section class="article-section" id="technologies">
+      <section class="article-section keyword-panel" id="technologies">
         <h2>Technologies and methods</h2>
         <p>Lubuntu, Linux, Ansible playbooks, YAML, Bash, workflow design, workstation configuration.</p>
       </section>

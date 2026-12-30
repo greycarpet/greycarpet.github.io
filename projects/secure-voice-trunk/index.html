@@ -4,35 +4,47 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#FAF9F6">
-  <title>Securing the connection for business calls | Josh Escobar</title>
+  <title>Protecting business calls | Josh Escobar</title>
   <meta name="description" content="How Josh Escobar configured and tested an encrypted connection between ECA Direct&#x27;s calling server and Twilio.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Securing the connection for business calls | Josh Escobar">
+  <meta property="og:title" content="Protecting business calls | Josh Escobar">
   <meta property="og:description" content="How Josh Escobar configured and tested an encrypted connection between ECA Direct&#x27;s calling server and Twilio.">
   <meta property="og:url" content="https://greycarpet.github.io/projects/secure-voice-trunk/">
+  <meta property="og:image" content="https://greycarpet.github.io/assets/work/secure-calling-cover.png">
   <link rel="canonical" href="https://greycarpet.github.io/projects/secure-voice-trunk/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/work.css">
   <script src="/script.js" defer></script>
 </head>
-<body>
+<body class="case-study-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="/"><span class="brand-name">Josh Escobar</span><span class="brand-moniker">greycarpet</span></a>
       <nav class="site-nav" aria-label="Primary">
-        <a href="/#work">Work</a><a href="/about/">About</a><a href="/resume/">Resume</a><a href="/#contact">Contact</a>
+        <a href="/more-work/">Work</a><a href="/about/">About</a><a href="/resume/">Resume</a><a href="https://www.linkedin.com/in/joshescobarx/">Contact</a>
       </nav>
     </div>
   </header>
-  <main id="main" class="wrap reading-page">
-    <header class="page-header">
-      <p class="page-kicker"><a href="/#work">Selected work</a> / ECA Direct's connection to its phone provider</p>
-      <h1>Securing the connection for business calls</h1>
+  <main id="main" tabindex="-1" class="wrap case-page">
+    <header class="case-header">
+      <p class="page-kicker"><a href="/more-work/">Work</a> / Security</p>
+      <h1>Protecting business calls</h1>
       <p class="lead">I replaced the unencrypted connection between ECA Direct's calling server and its phone provider, Twilio, with a tested, encrypted connection.</p>
     </header>
+    <div class="case-overview">
+      <div class="case-cover"><img src="/assets/work/secure-calling-cover.png" width="1448" height="1086" alt="" fetchpriority="high" decoding="async"></div>
+      <aside class="case-summary" aria-label="Project overview">
+        <div class="case-result"><p class="outcome-label">Secure connection rollout</p><p class="outcome-value">12 active campaigns moved</p><p class="outcome-note">No reported cutover downtime.</p></div>
+        <dl class="case-facts"><div><dt>Why it mattered</dt><dd>Protecting the calling-server connection to the phone provider</dd></div>
+              <div><dt>My contribution</dt><dd>Provider configuration, server-change direction, and test calls</dd></div>
+              <div><dt>Scope</dt><dd>The connection between the calling server and Twilio.</dd></div></dl>
+      </aside>
+    </div>
+    <div class="case-content">
     <article class="prose">
       <section class="article-section" id="baseline">
         <h2>The challenge</h2>
@@ -49,11 +61,11 @@
         <p>After the configuration work, I placed test calls through the new connection. I checked Twilio's control panel and confirmed that those calls were marked secure.</p>
         <p>The project evidence also records a successful test call with encrypted audio between the calling server and Twilio.</p>
       </section>
-      <section class="article-section" id="outcome">
+      <section class="article-section result-section" id="outcome">
         <h2>What changed</h2>
         <p>In October 2026, all 12 campaigns active at the time moved to the new connection during an after-hours change. No downtime was reported during the change.</p>
       </section>
-      <section class="article-section" id="constraints">
+      <section class="article-section keyword-panel" id="constraints">
         <h2 id="technologies-and-methods">Technologies and methods</h2>
         <ul>
           <li><strong>Calling platform:</strong> Linux, VICIdial, Asterisk, PJSIP.</li>
@@ -71,8 +83,9 @@
     </section>
     <section class="article-section related-links" aria-labelledby="related-title">
       <h2 id="related-title">Explore more work</h2>
-      <ul><li><a href="/projects/reporting-hub/">Automating client reporting</a></li><li><a href="/projects/cloud-transition/">Completing the move to the cloud</a></li><li><a href="/#work">Featured work</a></li></ul>
+      <ul><li><a href="/projects/reporting-hub/">Automating client reporting</a></li><li><a href="/projects/cloud-transition/">Completing the move to the cloud</a></li><li><a href="/more-work/">All work</a></li></ul>
     </section>
+    </div>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
