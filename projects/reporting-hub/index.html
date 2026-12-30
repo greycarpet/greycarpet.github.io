@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#FAF9F6">
   <title>Automating client reporting | Josh Escobar</title>
-  <meta name="description" content="How Josh Escobar directed and tested reporting automation that lets Operations generate client files directly.">
+  <meta name="description" content="How Josh Escobar took one Python script from a desktop tool to a cloud-hosted reporting app, cutting estimated weekly staff time from 8 hours to 30 minutes.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Automating client reporting | Josh Escobar">
-  <meta property="og:description" content="How Josh Escobar directed and tested reporting automation that lets Operations generate client files directly.">
+  <meta property="og:description" content="How Josh Escobar took one Python script from a desktop tool to a cloud-hosted reporting app, cutting estimated weekly staff time from 8 hours to 30 minutes.">
   <meta property="og:url" content="https://greycarpet.github.io/projects/reporting-hub/">
   <meta property="og:image" content="https://greycarpet.github.io/assets/work/reporting-hub-cover-1448.jpg">
   <link rel="canonical" href="https://greycarpet.github.io/projects/reporting-hub/">
@@ -17,8 +17,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/assets/work.css">
-  <link rel="stylesheet" href="./reporting.css">
-  <script src="./sections.js" defer></script>
+  <link rel="stylesheet" href="./reporting.css?v=2">
+  <script src="./sections.js?v=2" defer></script>
   <script src="/script.js" defer></script>
 </head>
 <body class="case-study-page paper-margins reporting">
@@ -38,30 +38,58 @@
       <div>
         <p class="hub-kicker">Automation <span>/</span> Reporting Hub</p>
         <h1>Automating client reporting</h1>
-        <p class="hub-lead">Operations can now generate client reports without waiting for IT.</p>
+        <p class="hub-lead">I turned a Python script into a web app that lets Operations run reports without waiting for IT.</p>
       </div>
-      <img class="hub-cover" src="/assets/work/reporting-hub-cover-848.jpg"
-           srcset="/assets/work/reporting-hub-cover-480.jpg 480w, /assets/work/reporting-hub-cover-848.jpg 848w, /assets/work/reporting-hub-cover-1448.jpg 1448w"
-           sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 767px) 89vw, min(45vw, 563px)"
-           width="1448" height="1086" alt="" fetchpriority="high">
+      <div class="hub-result">
+        <p class="hub-time-label">Estimated weekly staff time</p>
+        <dl class="hub-time">
+          <div><dt>Before</dt><dd>8 hrs</dd></div>
+          <div><dt>After</dt><dd>30 min</dd></div>
+        </dl>
+        <p class="hub-time-detail">Includes review and upload.</p>
+      </div>
     </header>
 
-    <div class="hub-result">
-      <p class="hub-time">8 hours <img src="./arrow-right.svg" width="48" height="48" alt="to"> 30 minutes</p>
-      <div>
-        <p class="hub-time-label">Estimated weekly staff time</p>
-        <p class="hub-time-detail">The new estimate includes review and upload.</p>
-      </div>
-    </div>
+    <nav class="hub-evolution" aria-labelledby="evolution">
+      <h2 id="evolution">How the Hub evolved</h2>
+      <ol class="stages">
+        <li>
+          <a href="#python-script" aria-labelledby="python-label">
+            <img src="./evolution.webp" alt="" width="2172" height="724" fetchpriority="high">
+            <span class="stage-number" aria-hidden="true">01</span>
+            <span class="stage-label" id="python-label">Python script</span>
+            <span class="stage-caption">I automated one report, but the team still needed me to run it.</span>
+          </a>
+        </li>
+        <li>
+          <a href="#desktop-app" aria-labelledby="desktop-label">
+            <img src="./evolution.webp" alt="" width="2172" height="724" fetchpriority="high">
+            <span class="stage-number" aria-hidden="true">02</span>
+            <span class="stage-label" id="desktop-label">Desktop app</span>
+            <span class="stage-caption">The team could run reports, but the app froze when both users worked at once.</span>
+          </a>
+        </li>
+        <li>
+          <a href="#web-app" aria-labelledby="web-label">
+            <img src="./evolution.webp" alt="" width="2172" height="724" fetchpriority="high">
+            <span class="stage-number" aria-hidden="true">03</span>
+            <span class="stage-label" id="web-label">Web app</span>
+            <span class="stage-caption">Both users can work together, and I deploy updates from the server.</span>
+          </a>
+        </li>
+      </ol>
+    </nav>
 
     <div class="hub-layout">
-      <nav class="hub-index" aria-label="On this page">
-        <p class="hub-kicker">On this page</p>
-        <ul>
+      <nav class="hub-index" aria-label="In this case study">
+        <p class="hub-kicker">In this case study</p>
+        <button type="button" aria-expanded="false" aria-controls="chapters" hidden>In this case study</button>
+        <ul id="chapters">
           <li><a href="#problem">The challenge</a></li>
-          <li><a href="#ownership">My role</a></li>
-          <li><a href="#platform">How it works</a></li>
-          <li><a href="#validation">Testing</a></li>
+          <li><a href="#python-script">Python script</a></li>
+          <li><a href="#desktop-app">Desktop app</a></li>
+          <li><a href="#web-app">Web app</a></li>
+          <li><a href="#validation">Testing &amp; support</a></li>
           <li><a href="#technologies-and-methods">Technologies</a></li>
         </ul>
       </nav>
@@ -69,47 +97,91 @@
       <article class="hub-article" aria-label="Reporting Hub case study">
         <section id="problem" tabindex="-1">
           <h2>The challenge</h2>
-          <p>After each calling campaign, I combined call records with survey answers, translated codes and prepared the files in Excel.</p>
-          <p>Each call result had to match the wording the client expected. Here’s how one code appeared in the final report.</p>
-          <img class="hub-example" src="./code-example.webp" alt="I translated the call result code 04 to Answering Machine." width="736" height="155">
+          <p>After each calling campaign, I combined call records with survey responses in Microsoft Access. Then I exported the results to Excel and translated each call code into the wording the client expected.</p>
+          <img class="hub-example" src="./code-example.webp" width="736" height="155" loading="lazy" alt="For example, I translated code 04 to Answering Machine.">
           <p>For a dental outreach campaign, I also had to include the location, date and time of each appointment. Then I prepared billing counts, a summary report and, when needed, a file for postcard mailings.</p>
-          <p>Operations had to wait for me to finish those steps before sending the files to the client.</p>
+          <p>Operations had to wait for me to finish before sending the files to the client.</p>
         </section>
 
-        <section id="ownership" tabindex="-1">
-          <h2>My role</h2>
-          <p>I used past projects to define which records belonged in each report, how to translate call results and what the client should receive.</p>
-          <p>I directed development and tested the reports. I worked with AI to map the rules. AI generated the full backend and technical implementation.</p>
+        <section id="python-script" tabindex="-1">
+          <p class="hub-kicker">01 <span>/</span> Python script</p>
+          <h2>It started with one report</h2>
+          <p>I wanted to spend less time preparing spreadsheets. I researched ways to automate the work, enrolled in a self-paced Python course through Boot.dev and put what I learned to use right away.</p>
+          <p id="ownership">AI generated most of the first script. I corrected the code that connected it to our MariaDB database and added the rules that turned raw data into the format the client needed.</p>
+          <p>That script produced one client-ready file. I expanded the approach to other projects, each with its own script. Reporting was faster, but I still had to run the scripts from a terminal.</p>
         </section>
 
-        <section id="platform" tabindex="-1">
-          <h2>How it works</h2>
-          <p>When calling ends, the Director of Operations enters the calling list ID and clicks <strong>Run</strong>. The Reporting Hub combines the records, applies the client’s rules and generates the files.</p>
-          <figure class="hub-workflow">
-            <img src="./reporting-workflow.webp" width="1500" height="710" loading="lazy"
-                 alt="Illustration of the Reporting Hub with an example list ID and a Run button beside a folder of reports.">
-            <figcaption>Illustration of the reporting process using a sample list ID.</figcaption>
+        <section id="desktop-app" tabindex="-1">
+          <p class="hub-kicker">02 <span>/</span> Desktop app</p>
+          <h2>Giving Operations control</h2>
+          <p>The team knew which reports it needed. Running commands in a terminal was the obstacle. Drawing on my design background, I brought the scripts together in a desktop application.</p>
+          <p>I used past reports to define which records to include, how to interpret the results and which files to generate. I asked AI to build questionnaires that helped me work through design and technical decisions.</p>
+          <p>Operations could now run reports independently. But both workstations opened the same SQLite database file on a shared drive. The app was slow and sometimes froze when both people worked at once. I also had to install each update on both computers.</p>
+        </section>
+
+        <section id="web-app" tabindex="-1">
+          <p class="hub-kicker">03 <span>/</span> Web app</p>
+          <h2>Moving to the web</h2>
+          <div class="hub-deployment">
+            <div>
+              <p>I tested the Hub on an Ubuntu virtual machine in Proxmox. I then set up a cloud server and deployed the app with AI assistance.</p>
+              <a class="hub-explore" href="#infrastructure">Explore the infrastructure <img src="./arrow-right.svg" alt="" width="24" height="24"></a>
+            </div>
+            <img src="./ubuntu-server.webp" width="840" height="700" alt="" loading="lazy">
+          </div>
+
+          <h3 id="infrastructure" tabindex="-1">How I set up the servers</h3>
+          <p>I set up the Proxmox server, created the virtual machine and assigned its resources. I configured networking so I could connect from my Windows computer over SSH.</p>
+          <p>I chose PostgreSQL to support multiple users working with shared records. I defined how the application should behave, and AI generated the web app’s backend. I used PowerShell and Bash scripts to configure the new Ubuntu cloud server.</p>
+
+          <figure class="hub-comparison">
+            <div class="hub-compare-labels">
+              <span>Before / Desktop</span><span>After / Web</span>
+            </div>
+            <img src="./desktop-web.webp" width="1350" height="614" loading="lazy" alt="Two workstations shared a database file. Now both use a browser to reach the same application server.">
+            <figcaption>
+              <span>One SQLite file on a shared drive. Updates on each computer.</span>
+              <span>PostgreSQL on the server. One update for both users.</span>
+            </figcaption>
           </figure>
-          <p id="impact">The director reviews the reports and uploads them to the client’s file share. The team can now finish the entire reporting process without waiting for me.</p>
+          <p>Both users could work on the same records without the app freezing. One told me the new version was much faster. I could deploy updates on the server without touching either computer.</p>
+
+          <h3 id="platform" tabindex="-1">How Operations runs a report</h3>
+          <p>When calling ends, the Director of Operations enters the calling list ID and clicks <strong>Run</strong>. The Hub combines the records, applies the client’s rules and generates the files.</p>
+          <figure class="hub-workflow">
+            <img src="./reporting-workflow.webp" width="1500" height="710" loading="lazy" alt="Illustration of the Hub with a sample list ID and the Run button next to a folder of reports.">
+            <figcaption>Reporting Hub illustration with a sample list ID.</figcaption>
+          </figure>
+          <p id="impact">The director reviews the files and uploads them to the client’s file share. I no longer need to prepare routine reports.</p>
         </section>
 
         <section id="validation" tabindex="-1">
-          <h2>Testing</h2>
+          <h2>Testing and supporting the Hub</h2>
           <div class="hub-test">
             <p>I prepared the same reports by hand and through the Hub, then compared the results. They matched in every comparison I made.</p>
             <img src="./testing-reports.webp" width="352" height="298" loading="lazy" alt="">
           </div>
-          <p>The spreadsheets also had to look familiar to the client. I gave AI examples of our existing files and used them to refine the Excel formatting.</p>
+          <p>The spreadsheets also had to look familiar to the client. I used examples of the existing files to refine the Excel formatting with AI.</p>
+          <h3>When a report looks wrong</h3>
+          <ol class="hub-steps">
+            <li><strong>Compare.</strong> I check the report against the original client file to identify the discrepancy.</li>
+            <li><strong>Investigate.</strong> I run an AI-generated PowerShell script from my Windows computer. It connects to the Ubuntu server over SSH and collects diagnostic results.</li>
+            <li><strong>Repair.</strong> After reviewing the findings with AI, I run a repair script. It backs up the affected files, applies the changes and restarts the affected services.</li>
+            <li><strong>Verify.</strong> I regenerate the report and check the results against the source file again.</li>
+          </ol>
+          <h3>What I learned</h3>
+          <p>I started out trying to save myself time. The first script did that, but Operations still had to wait for me. The project taught me to consider who would use the system, how it would perform during everyday work and how I would keep it running.</p>
         </section>
 
         <section id="technologies-and-methods" tabindex="-1">
           <h2>Technologies and methods</h2>
           <dl class="hub-tools">
-            <div><dt>Data sources</dt><dd>VICIdial and LimeSurvey share a MariaDB database server. The Reporting Hub stores its own application data in PostgreSQL.</dd></div>
-            <div><dt>Reporting</dt><dd>Python, SQL, data transformation, disposition mapping, automated Microsoft Excel reports and manual output validation.</dd></div>
-            <div><dt>Application and hosting</dt><dd>Django, Gunicorn, Celery, Celery Beat, Redis, Docker Compose and Linux.</dd></div>
-            <div><dt>Server configuration</dt><dd>I used PowerShell and Bash scripts from my local Windows computer to configure the application server.</dd></div>
-            <div><dt>Earlier workflow</dt><dd>I joined call records and survey responses using Microsoft Access queries, then created summaries with Excel pivot tables.</dd></div>
+            <div><dt>Infrastructure</dt><dd>Proxmox, Ubuntu Server, Linux, virtualization and cloud hosting.</dd></div>
+            <div><dt>Automation</dt><dd>Python, PowerShell, Bash and SSH.</dd></div>
+            <div><dt>Data sources</dt><dd>VICIdial and LimeSurvey share a MariaDB server. The Hub used SQLite on the desktop and now stores its own data in PostgreSQL.</dd></div>
+            <div><dt>Application</dt><dd>Django, Docker Compose, Gunicorn, Celery, Celery Beat and Redis.</dd></div>
+            <div><dt>Reporting</dt><dd>SQL, Microsoft Access queries, Excel pivot tables, automated spreadsheets and call disposition mapping.</dd></div>
+            <div><dt>Practices</dt><dd>UX design, requirements gathering, AI-assisted development, report validation, troubleshooting and file backups.</dd></div>
           </dl>
         </section>
       </article>
