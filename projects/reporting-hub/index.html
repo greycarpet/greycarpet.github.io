@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#FAF9F6">
-  <title>Making client reporting easier | Josh Escobar</title>
+  <title>Automating client reporting | Josh Escobar</title>
   <meta name="description" content="How Josh Escobar directed and tested reporting automation that lets Operations generate client files directly.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Making client reporting easier | Josh Escobar">
+  <meta property="og:title" content="Automating client reporting | Josh Escobar">
   <meta property="og:description" content="How Josh Escobar directed and tested reporting automation that lets Operations generate client files directly.">
   <meta property="og:url" content="https://greycarpet.github.io/projects/reporting-hub/">
   <meta property="og:image" content="https://greycarpet.github.io/assets/work/reporting-hub-cover-1448.jpg">
@@ -17,81 +17,111 @@
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/assets/work.css">
+  <link rel="stylesheet" href="./reporting.css">
+  <script src="./sections.js" defer></script>
   <script src="/script.js" defer></script>
 </head>
-<body class="case-study-page">
+<body class="case-study-page paper-margins reporting">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="/"><span class="brand-name">Josh Escobar</span><span class="brand-moniker">greycarpet</span></a>
+      <a class="brand" href="/" aria-label="Josh Escobar, home"><span class="brand-name">Josh Escobar</span><span class="brand-moniker">greycarpet</span></a>
       <nav class="site-nav" aria-label="Primary">
         <a href="/more-work/">Work</a><a href="/about/">About</a><a href="/resume/">Resume</a><a href="https://www.linkedin.com/in/joshescobarx/">Contact</a>
       </nav>
     </div>
   </header>
-  <main id="main" tabindex="-1" class="wrap case-page">
-    <header class="case-header">
-      <p class="page-kicker"><a href="/more-work/">Work</a> / Automation</p>
-      <h1>Making client reporting easier</h1>
-      <p class="lead">Estimated weekly reporting work fell from about eight combined staff hours to about 30 minutes. Operations can now generate the required files directly, with the current estimate including review and upload to the client's file share.</p>
+  <main class="wrap" id="main" tabindex="-1">
+    <a class="hub-back" href="/more-work/"><img src="./arrow-right.svg" width="22" height="22" alt="">All work</a>
+
+    <header class="hub-hero">
+      <div>
+        <p class="hub-kicker">Automation <span>/</span> Reporting Hub</p>
+        <h1>Automating client reporting</h1>
+        <p class="hub-lead">Operations can now generate client reports without waiting for IT.</p>
+      </div>
+      <img class="hub-cover" src="/assets/work/reporting-hub-cover-848.jpg"
+           srcset="/assets/work/reporting-hub-cover-480.jpg 480w, /assets/work/reporting-hub-cover-848.jpg 848w, /assets/work/reporting-hub-cover-1448.jpg 1448w"
+           sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 767px) 89vw, min(45vw, 563px)"
+           width="1448" height="1086" alt="" fetchpriority="high">
     </header>
-    <div class="case-overview">
-      <div class="case-cover"><img src="/assets/work/reporting-hub-cover-848.jpg"
-                 srcset="/assets/work/reporting-hub-cover-480.jpg 480w, /assets/work/reporting-hub-cover-848.jpg 848w, /assets/work/reporting-hub-cover-1448.jpg 1448w"
-                 sizes="(max-width: 700px) calc(100vw - 42px), (max-width: 960px) calc((88vw - 1.8rem) * 11 / 21 - 2px), calc((min(88vw, 1120px) - 2.75rem) * 11 / 21 - 2px)" width="1448" height="1086" alt="" fetchpriority="high" decoding="async"></div>
-      <aside class="case-summary" aria-label="Project overview">
-        <div class="case-result"><p class="outcome-label">Estimated combined weekly staff effort</p><p class="outcome-value">About 8 hours to about 30 minutes</p><p class="outcome-note">The current estimate includes review and upload.</p></div>
-        <dl class="case-facts"><div><dt>Who it helps</dt><dd>Operations staff preparing client reports</dd></div>
-              <div><dt>My contribution</dt><dd>Workflow rules, development direction, and report comparisons</dd></div>
-              <div><dt>Outcome</dt><dd>Operations generates, reviews, and delivers the files directly.</dd></div></dl>
-      </aside>
+
+    <div class="hub-result">
+      <p class="hub-time">8 hours <img src="./arrow-right.svg" width="48" height="48" alt="to"> 30 minutes</p>
+      <div>
+        <p class="hub-time-label">Estimated weekly staff time</p>
+        <p class="hub-time-detail">The new estimate includes review and upload.</p>
+      </div>
     </div>
-    <div class="case-content">
-    <article class="prose">
-      <section class="article-section" id="problem">
-        <h2>The challenge</h2>
-        <p>Preparing client reports involved repeated manual work across our calling system, survey platform, Microsoft Access, and Excel.</p>
-<p>After calling finished, I downloaded call records from VICIdial and survey responses from LimeSurvey. I combined the call and survey records in Access and exported the results to Excel. I then changed internal call-result codes into the descriptions the client expected.</p>
-<p>For a dental outreach campaign, the results also needed to include appointment locations, dates, and times. Once the detailed results were ready, I summarized the results in Excel and prepared billing counts, summary reports, and postcard files for selected outcomes when required.</p>
-<p>Each reporting run depended on me to prepare and combine the data before the files were ready.</p>
-      </section>
-      <section class="article-section" id="ownership">
-        <h2>My contribution</h2>
-        <p>I supplied the history of our client projects and worked with AI in stages to map the reporting rules, develop the Hub, and test it. AI generated the full backend and technical implementation.</p>
-<p>I brought the knowledge of the existing workflow and client requirements and directed the development process.</p>
-      </section>
-      <section class="article-section" id="validation">
-        <h2>How I checked the results</h2>
-        <p>During development, I generated the same reports through the Hub and manually, then compared the results. They matched in the comparisons I performed.</p>
-<p>I also supplied existing report files as references for the required Excel formatting and worked with AI to refine the presentation.</p>
-      </section>
-      <section class="article-section" id="platform">
-        <h2>How it works today</h2>
-        <p>Once calling is complete, the Director of Operations:</p>
-<ol class="workflow-steps"><li>Enters the calling list's ID and clicks <strong>Run</strong> to generate the required files.</li><li>Reviews the generated reports.</li><li>Uploads the files to the client's file share.</li></ol>
-<p>The Hub handles the data processing and file generation. Operations retains responsibility for review and delivery.</p>
-      </section>
-      <section class="article-section result-section" id="impact">
-        <h2>What changed</h2>
-        <p>Routine report preparation no longer requires my involvement. Operations can produce and deliver the reports directly, while the reporting rules and file preparation are handled through the application.</p>
-      </section>
-      <section class="article-section keyword-panel" id="technologies-and-methods">
-        <h2>Technologies and methods</h2>
+
+    <div class="hub-layout">
+      <nav class="hub-index" aria-label="On this page">
+        <p class="hub-kicker">On this page</p>
         <ul>
-          <li><strong>Languages and scripting:</strong> Python, SQL, PowerShell, Bash.</li>
-          <li><strong>Application and hosting:</strong> Django, Gunicorn, Celery, Celery Beat, PostgreSQL, Redis, Docker Compose, Linux.</li>
-          <li><strong>Data sources and reports:</strong> VICIdial, LimeSurvey, MariaDB, Microsoft Excel.</li>
-          <li><strong>Methods:</strong> Server configuration, data transformation, disposition mapping, report automation, manual output validation.</li>
-          <li><strong>Earlier manual workflow:</strong> Microsoft Access, Excel pivot tables.</li>
+          <li><a href="#problem">The challenge</a></li>
+          <li><a href="#ownership">My role</a></li>
+          <li><a href="#platform">How it works</a></li>
+          <li><a href="#validation">Testing</a></li>
+          <li><a href="#technologies-and-methods">Technologies</a></li>
         </ul>
-        <p>PowerShell and Bash scripts were used from my local Windows computer to configure the application server. VICIdial and LimeSurvey share a MariaDB database server. PostgreSQL stores the Reporting Hub's application data.</p>
-      </section>
-    </article>
-    <section class="article-section related-links" aria-labelledby="related-title">
-      <h2 id="related-title">Explore more work</h2>
-      <ul><li><a href="/projects/cloud-transition/">Completing the move to the cloud</a></li><li><a href="/projects/secure-voice-trunk/">Securing the connection for business calls</a></li><li><a href="/more-work/">All work</a></li></ul>
-    </section>
+      </nav>
+
+      <article class="hub-article" aria-label="Reporting Hub case study">
+        <section id="problem" tabindex="-1">
+          <h2>The challenge</h2>
+          <p>After each calling campaign, I combined call records with survey answers, translated codes and prepared the files in Excel.</p>
+          <p>Each call result had to match the wording the client expected. Here’s how one code appeared in the final report.</p>
+          <img class="hub-example" src="./code-example.webp" alt="I translated the call result code 04 to Answering Machine." width="736" height="155">
+          <p>For a dental outreach campaign, I also had to include the location, date and time of each appointment. Then I prepared billing counts, a summary report and, when needed, a file for postcard mailings.</p>
+          <p>Operations had to wait for me to finish those steps before sending the files to the client.</p>
+        </section>
+
+        <section id="ownership" tabindex="-1">
+          <h2>My role</h2>
+          <p>I used past projects to define which records belonged in each report, how to translate call results and what the client should receive.</p>
+          <p>I directed development and tested the reports. I worked with AI to map the rules. AI generated the full backend and technical implementation.</p>
+        </section>
+
+        <section id="platform" tabindex="-1">
+          <h2>How it works</h2>
+          <p>When calling ends, the Director of Operations enters the calling list ID and clicks <strong>Run</strong>. The Reporting Hub combines the records, applies the client’s rules and generates the files.</p>
+          <figure class="hub-workflow">
+            <img src="./reporting-workflow.webp" width="1500" height="710" loading="lazy"
+                 alt="Illustration of the Reporting Hub with an example list ID and a Run button beside a folder of reports.">
+            <figcaption>Illustration of the reporting process using a sample list ID.</figcaption>
+          </figure>
+          <p id="impact">The director reviews the reports and uploads them to the client’s file share. The team can now finish the entire reporting process without waiting for me.</p>
+        </section>
+
+        <section id="validation" tabindex="-1">
+          <h2>Testing</h2>
+          <div class="hub-test">
+            <p>I prepared the same reports by hand and through the Hub, then compared the results. They matched in every comparison I made.</p>
+            <img src="./testing-reports.webp" width="352" height="298" loading="lazy" alt="">
+          </div>
+          <p>The spreadsheets also had to look familiar to the client. I gave AI examples of our existing files and used them to refine the Excel formatting.</p>
+        </section>
+
+        <section id="technologies-and-methods" tabindex="-1">
+          <h2>Technologies and methods</h2>
+          <dl class="hub-tools">
+            <div><dt>Data sources</dt><dd>VICIdial and LimeSurvey share a MariaDB database server. The Reporting Hub stores its own application data in PostgreSQL.</dd></div>
+            <div><dt>Reporting</dt><dd>Python, SQL, data transformation, disposition mapping, automated Microsoft Excel reports and manual output validation.</dd></div>
+            <div><dt>Application and hosting</dt><dd>Django, Gunicorn, Celery, Celery Beat, Redis, Docker Compose and Linux.</dd></div>
+            <div><dt>Server configuration</dt><dd>I used PowerShell and Bash scripts from my local Windows computer to configure the application server.</dd></div>
+            <div><dt>Earlier workflow</dt><dd>I joined call records and survey responses using Microsoft Access queries, then created summaries with Excel pivot tables.</dd></div>
+          </dl>
+        </section>
+      </article>
     </div>
+
+    <nav class="hub-related" aria-label="Explore more work">
+      <a href="/projects/cloud-transition/" class="hub-next">
+        <span class="hub-kicker">Next case study</span>
+        <span>Making remote work possible <img src="./arrow-right.svg" width="30" height="30" alt=""></span>
+      </a>
+      <div><a href="/projects/secure-voice-trunk/">Protecting business calls</a><a href="/more-work/">All work</a></div>
+    </nav>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
