@@ -1,27 +1,15 @@
-# Visual Story Panels
+# Engineering Sketchbook
 
-## Approved direction
+## Homepage and Work index
 
-Josh selected the third visual concept, Visual Story Panels, and approved the restrained amount of graph-paper texture in the refined concept on December 29, 2026.
+Josh selected the second Engineering Sketchbook concept after reviewing the wide, alternating cards from [PR 13](https://github.com/greycarpet/greycarpet.github.io/pull/13). The priority is to let a visitor compare all three projects at a glance.
 
-Use the existing light palette, burnt orange accents, Libre Baskerville headings, Source Sans 3 text, and professional portrait. Keep the current header and hero composition. This direction supersedes the earlier text-only Selected work list.
-
-The graph-paper reference informs a quiet background treatment: pale blue-green grid accents in wide outer margins and illustration corners. Text remains on solid light surfaces. Fine warm-gray card borders, modest shadows, and a short orange rule beneath section headings provide depth.
-
-## Homepage
-
-- Preserve the hero copy, portrait, layout rules, and View my work anchor.
-- Follow it with Featured Work: three wide image-and-text cards.
-- Alternate artwork left, right, left on desktop. At widths of 960px or less, stack artwork above text and retain the full image aspect ratio.
-- Use the existing reporting, cloud transition, and secure calling routes.
-- End the content with Explore more work and the existing compact footer.
-- Remove the homepage About and Get in touch sections. About remains a dedicated page.
-
-## Work index
-
-Header Work links to `/more-work/` from every page. The index presents three prominent featured cards first, then six smaller editorial story cards. Each card links to an individual article or case study. Homepage Explore more work links to the same index.
-
-Contact links directly to the existing public LinkedIn profile because its old homepage destination has been removed.
+- Keep Josh's portrait, the IT Engineer title, Libre Baskerville headings, Source Sans 3 text, warm paper, and burnt orange accents.
+- Put the grid in the outer margins and the drafting marks behind the portrait. Keep text on plain surfaces.
+- Use a single row of three numbered cards from 48rem wide. At narrower widths, stack them in the same order. Allow text to wrap without truncation.
+- On shorter desktops, reduce the space taken by the introduction. Keep the project illustrations and titles high enough for the first view.
+- Link View featured work to the homepage section. Link Work and Explore all 9 projects to `/more-work/`. The index repeats the same three case studies, followed by six smaller stories.
+- Keep About on its own page and Contact linked to LinkedIn.
 
 ## Case studies and stories
 
@@ -48,10 +36,11 @@ The six supporting cards cover phone charges, employee computers, client file ac
 | Cloud illustration | PNG, 1448 x 1086 | 2,705,486 | `af974ed8dbda0bbf4a70b64af9885cdf4c161256` |
 | Calling illustration | PNG, 1448 x 1086 | 2,628,010 | `d4549209b0e6563c4a4d9fc65fbba8075c0f425d` |
 | Opaque grid patch | PNG, 1254 x 1254 | 952,566 | `8e871f605bc390f88f19737c3790c9a9d8915b5c` |
+| Portrait drafting guide | Indexed PNG, 1402 x 1122 | 89,815 | `7aa7917c0a185a159d8e94c4a48440fdec0b54ce` |
 
-These are original generated conceptual illustrations, not actual application screenshots or exact architecture diagrams. The existing portrait is reused.
+The three project illustrations are conceptual. The portrait is the original photo with a separate decorative guide. The page margins use the 1254 × 1254 JPEG grid at half opacity.
 
-The PNGs are the source artwork. The pages use JPEGs at 480 x 360, 848 x 636 and 1448 x 1086 pixels. Each image keeps the original aspect ratio and composition. The grid uses a 1254 x 1254 JPEG with the existing 18% opacity in the outer margins. Its background image applies only on screens at least 1169 CSS pixels wide.
+Case studies and narrow cards use the full 4:3 covers. Desktop cards use a 3:2 crop set slightly above center to keep the top of the cloud in frame. The source images stay intact.
 
 | Artwork | 480px bytes | 848px bytes | 1448px bytes |
 | --- | ---: | ---: | ---: |
@@ -59,10 +48,4 @@ The PNGs are the source artwork. The pages use JPEGs at 480 x 360, 848 x 636 and
 | Cloud | 29,391 | 96,434 | 360,969 |
 | Calling | 37,413 | 120,291 | 411,160 |
 
-The largest covers and the 134,957-byte grid total 1,458,703 bytes. The original four PNGs total 9,252,378 bytes. These are file sizes. Actual network usage depends on the viewport, screen density, cache and browser selection.
-
-## Review state
-
-This is a draft implementation. The original header and hero source is retained, and source checks cover routes, anchors, headings, card counts, and narrative preservation. Desktop and mobile rendering, keyboard behavior, image cropping, texture intensity, and page-loading performance have not been verified.
-
-See [design QA](../../design-qa.md). The draft must remain unpublished until the rendered comparison is complete.
+See [design QA](../../design-qa.md) for the checks and open review items.
