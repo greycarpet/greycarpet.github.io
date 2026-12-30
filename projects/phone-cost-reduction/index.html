@@ -4,53 +4,97 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f6">
-  <title>Finding and fixing avoidable phone charges | Josh Escobar</title>
-  <meta name="description" content="After call limits and scheduling changes, the next month&#39;s combined charges for two toll-free numbers were 74% lower than the previous month&#39;s.">
+  <title>Reducing toll-free charges | Josh Escobar</title>
+  <meta name="description" content="Josh Escobar used SQL to investigate long calls and changed the phone menu and queue schedule in VICIdial. Combined charges for two numbers fell 74% the next month.">
   <link rel="canonical" href="https://greycarpet.github.io/projects/phone-cost-reduction/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Finding and fixing avoidable phone charges | Josh Escobar">
-  <meta property="og:description" content="After call limits and scheduling changes, the next month&#39;s combined charges for two toll-free numbers were 74% lower than the previous month&#39;s.">
+  <meta property="og:title" content="Reducing toll-free charges | Josh Escobar">
+  <meta property="og:description" content="Josh Escobar used SQL to investigate long calls and changed the phone menu and queue schedule in VICIdial. Combined charges for two numbers fell 74% the next month.">
   <meta property="og:url" content="https://greycarpet.github.io/projects/phone-cost-reduction/">
-  <meta property="og:image" content="https://greycarpet.github.io/assets/josh-escobar-portrait.png">
+  <meta property="og:image" content="https://greycarpet.github.io/more-work/phone-costs.webp">
   <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/assets/work.css">
+  <link rel="stylesheet" href="/assets/project-page.css">
   <script src="/script.js" defer></script>
 </head>
-<body class="story-page">
+<body class="paper-margins project-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"><div class="wrap header-inner">
     <a class="brand" href="/" aria-label="Josh Escobar, home"><span class="brand-name">Josh Escobar</span><span class="brand-moniker">greycarpet</span></a>
     <nav class="site-nav" aria-label="Primary"><a href="/more-work/">Work</a><a href="/about/">About</a><a href="/resume/">Resume</a><a href="https://www.linkedin.com/in/joshescobarx/">Contact</a></nav>
   </div></header>
-  <main id="main" tabindex="-1" class="wrap reading-page story-article">
-    <header class="page-header story-header">
-      <p class="page-kicker"><a href="/more-work/">Work</a> / Cost control</p>
-      <h1>Finding and fixing avoidable phone charges</h1>
-      <p class="lead">After call limits and scheduling changes, the next month&#39;s combined charges for two toll-free numbers were 74% lower than the previous month&#39;s.</p>
-    </header>
-    <article class="prose">
-      <section class="article-section" id="section-1">
-        <h2>Investigating unusual charges</h2>
-        <p>When I became Director of IT, my first initiative was to review the department&#x27;s operating costs. Two toll-free numbers had unusually high charges. I used AI to develop database queries and support a review of call records. The records showed calls lasting up to 24 hours and remaining in the queue over weekends, when the team was unavailable.</p>
+  <main id="main" tabindex="-1" class="wrap project">
+    <a class="project-back text-link" href="/more-work/#more-stories-title"><span aria-hidden="true">←</span> All projects</a>
+
+    <article>
+      <header class="project-intro">
+        <p class="project-label">Telephony Engineering</p>
+        <h1>Reducing toll-free charges</h1>
+        <p class="project-lead">When I became Director of IT, my first priority was to review our operating costs. Two toll-free numbers cost much more than the others. I wanted to know what happened after someone dialed in.</p>
+        <img src="/more-work/phone-costs.webp" width="384" height="384" alt="" fetchpriority="high">
+      </header>
+
+      <div class="project-result">
+        <p><span class="project-label">Monthly charges</span><strong>74% lower</strong></p>
+        <p>After I added a time limit to the menu and set business hours for the queue, the combined cost of those two numbers fell on the next bill.</p>
+      </div>
+
+      <section id="section-1" class="project-section">
+        <h2>How a call could last 24 hours</h2>
+        <p>I used AI to help write SQL queries and review call records from VICIdial, our call center software. For each number, I looked at when calls came in and how long they stayed connected.</p>
+        <p>Some calls lasted <strong>24 hours</strong> before the phone provider disconnected them. Others sat in the queue over the weekend, when no one was there to answer.</p>
+        <p>I checked how VICIdial routed incoming calls. Setting business hours would stop people from waiting all weekend, but a caller could still get stuck in the opening menu on a Monday morning.</p>
       </section>
-      <section class="article-section" id="section-2">
-        <h2>Adding limits and a calling schedule</h2>
-        <p>I manually added a six-minute timeout in VICIdial, our calling system, to address calls that remained in the introductory phone menu. I also configured a business-hours schedule so calls outside those hours received an after-hours message and then disconnected.</p>
+
+      <section id="section-2" class="project-section">
+        <h2>Two changes to the phone system</h2>
+        <p>I configured both rules manually in VICIdial.</p>
+        <div class="project-pair">
+          <div>
+            <h3><span aria-hidden="true">01</span> Opening menu</h3>
+            <p>The greeting asked callers to press a number to reach the right queue. If they never pressed a key, the menu kept waiting.</p>
+            <p>I set a <strong>six-minute timeout</strong> for callers who stayed in the menu without choosing an option. The timer applies only to the menu, so it doesn’t cut off a conversation with an agent.</p>
+          </div>
+          <div>
+            <h3><span aria-hidden="true">02</span> After hours</h3>
+            <p>Agents answered calls Monday through Friday, from 9 a.m. to 5 p.m. The queue still accepted calls at night and on weekends.</p>
+            <p>I set the queue to follow our <strong>business hours</strong>. Outside those hours, callers hear a recorded message and the system ends the call.</p>
+          </div>
+        </div>
       </section>
-      <section class="article-section" id="section-3">
-        <h2>Comparing the next bill</h2>
-        <p>The following month&#x27;s combined charges for both toll-free numbers were 74% lower than the previous month&#x27;s.</p>
+
+      <section id="section-3" class="project-section project-comparison">
+        <div>
+          <h2>Checking the next bill</h2>
+          <p>I compared the month before the changes with the month after. For every dollar we had spent on those two numbers, we spent about 26 cents on the next bill.</p>
+        </div>
+        <figure class="charge-chart">
+          <figcaption>Combined charges for both numbers</figcaption>
+          <div class="charge-row">Previous month <strong>100%</strong></div>
+          <div class="charge-bar" aria-hidden="true"></div>
+          <div class="charge-row">Following month <strong>26%</strong></div>
+          <div class="charge-bar" aria-hidden="true"></div>
+          <p>Percent of the previous month’s charges.</p>
+        </figure>
       </section>
-      <section class="article-section keyword-panel" id="technologies-and-methods">
+
+      <section id="technologies-and-methods" class="project-tools">
         <h2>Technologies and methods</h2>
-        <p class="note">VICIdial, SQL, IVR (automated phone menus), call timeouts, queue scheduling, call-record analysis, IT cost review.</p>
+        <p>VICIdial, SQL, call record analysis, interactive voice response (IVR), call routing, menu timeouts and queue scheduling.</p>
       </section>
     </article>
-    <nav class="story-navigation" aria-label="Project navigation"><a class="text-link" href="/more-work/#more-stories-title">Back to additional IT projects <span class="link-arrow" aria-hidden="true">&rarr;</span></a><a class="text-link" href="/more-work/#featured-work">Explore featured work</a></nav>
+
+    <nav class="project-nav" aria-label="Project navigation">
+      <div>
+        <p class="project-label">Next project</p>
+        <a href="/projects/ansible-linux-deployment/">Keeping older computers in use <span aria-hidden="true">→</span></a>
+      </div>
+      <a class="text-link" href="/more-work/#more-stories-title">All projects <span aria-hidden="true">→</span></a>
+    </nav>
   </main>
   <footer class="site-footer"><div class="wrap footer-inner">
     <a class="brand" href="/"><span class="brand-name">Josh Escobar</span><span class="brand-moniker">greycarpet</span></a>
