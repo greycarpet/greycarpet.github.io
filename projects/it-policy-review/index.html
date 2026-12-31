@@ -35,68 +35,67 @@
       <header class="project-intro">
         <p class="project-label">IT Governance</p>
         <h1>Writing IT policies from scratch</h1>
-        <p class="project-lead" id="section-1">A client sent us a questionnaire about our IT practices and asked for the policies and plans behind our answers. I had no existing documents to work from.</p>
+        <p class="project-lead" id="section-1">A client asked for written policies to back up our IT self-assessment. As Director of IT, I wrote policies and plans covering six areas, from privacy to disaster recovery.</p>
         <img src="/more-work/it-policies.webp" width="384" height="384" alt="" fetchpriority="high">
       </header>
 
       <div class="project-result" id="section-3">
         <p><span class="project-label">Client review</span><strong>Passed</strong></p>
-        <p>I sent the policies and plans to our CEO for approval, then shared them with the client. The client confirmed that we passed.</p>
+        <p>I submitted the documents to our CEO for approval, then shared them with the client. The client confirmed we passed the review.</p>
       </div>
+
+      <section class="project-section" id="change-control">
+        <h2>When is it riskier to wait?</h2>
+        <p>I wrote our change control policy to require approval before routine updates. I included an exception for emergencies when waiting would put operations or client data at greater risk.</p>
+        <div class="project-pair">
+          <div>
+            <h3><span aria-hidden="true">01</span> Planned change</h3>
+            <p>A change to a reporting script could alter a client’s results. Before an update, we had to assess its impact, plan how to undo it and get approval.</p>
+            <p>Afterward, we had to check the report for accuracy.</p>
+          </div>
+          <div>
+            <h3><span aria-hidden="true">02</span> Emergency fix</h3>
+            <p>During a phone outage, waiting for full approval could keep agents from making calls. If that delay posed the greater risk, we could restore service first.</p>
+            <p>We still had to document the fix afterward and review it as soon as practical.</p>
+          </div>
+        </div>
+      </section>
 
       <section id="section-2" class="project-section">
         <h2>What the policies covered</h2>
-        <p>We handled sensitive health information. I used AI to research relevant HIPAA requirements and drew on that research to write our policies and plans.</p>
-        <p>The six areas the client requested came down to three questions.</p>
+        <p>I used AI to research HIPAA requirements for handling sensitive health information. I then wrote the rules for our systems and the procedures our team would follow.</p>
         <dl class="policy-topics">
           <div>
             <dt>How do we protect client information?</dt>
             <dd>Privacy and IT security</dd>
           </div>
           <div>
-            <dt>How do we respond to an incident and keep the business running?</dt>
+            <dt>How do we keep working during an incident?</dt>
             <dd>Incident response, disaster recovery and business continuity</dd>
           </div>
           <div>
-            <dt>How do we manage system changes and software updates?</dt>
+            <dt>How do we change and update systems?</dt>
             <dd>Change control and patch management</dd>
           </div>
         </dl>
       </section>
 
-      <section class="project-section" id="change-control">
-        <h2>When can a fix go ahead?</h2>
-        <p>A mistake in a reporting script could change a client’s results. During a phone outage, waiting for approval could keep agents from making calls. I wrote different rules for each situation.</p>
-        <div class="project-pair">
-          <div>
-            <h3><span aria-hidden="true">01</span> Planned change</h3>
-            <p>Under the change control policy, a planned update to the script required an impact review and approval before it went live.</p>
-            <p>We also had to plan how to undo the update and check the report for accuracy after the change.</p>
-          </div>
-          <div>
-            <h3><span aria-hidden="true">02</span> Emergency fix</h3>
-            <p>If a delay put operations or client data at greater risk, the policy allowed a fix before the full approval process was complete.</p>
-            <p>We still had to document the change afterward and review it as soon as practical.</p>
-          </div>
-        </div>
-      </section>
-
       <section id="section-4" class="project-section policy-findings">
-        <h2>What the review uncovered</h2>
-        <p>I followed up on two findings by changing how we shared files and placed calls.</p>
+        <h2>Two gaps I found during the review</h2>
+        <p>Our mailboxes weren’t set up to handle files containing personal information. The connection between our calling server and our phone provider was unencrypted.</p>
         <div class="policy-projects">
           <div>
             <img src="/more-work/client-file-access.webp" width="384" height="384" loading="lazy" decoding="async" alt="">
             <div>
               <h3><a href="/projects/client-file-access/">Moving client files out of email <span aria-hidden="true">→</span></a></h3>
-              <p>Our mailboxes weren’t set up to handle the personal information in client files. I moved transfers to a secure portal where each client could see only their own folders.</p>
+              <p>I replaced email attachments with a secure portal. I signed in with a client account and confirmed that only the folders assigned to that client were visible.</p>
             </div>
           </div>
           <div>
             <img src="/projects/secure-voice-trunk/provider.webp" width="500" height="500" loading="lazy" decoding="async" alt="">
             <div>
               <h3><a href="/projects/secure-voice-trunk/">Protecting business calls <span aria-hidden="true">→</span></a></h3>
-              <p>The connection between our calling server and Twilio, our phone provider, was unencrypted. I configured and tested encryption for both call setup and voice audio.</p>
+              <p>I set up an encrypted connection to Twilio, our phone provider. I matched live calls on our server to entries that Twilio marked secure in its call log.</p>
             </div>
           </div>
         </div>
@@ -104,7 +103,7 @@
 
       <section id="technologies-and-methods" class="project-tools">
         <h2>Technologies and methods</h2>
-        <p>IT governance, policy writing, client self-assessment, HIPAA research, change control, rollback planning and post-change verification.</p>
+        <p>IT governance, policy writing, IT self-assessment, HIPAA research, change control, rollback planning and post-change verification.</p>
       </section>
     </article>
 
