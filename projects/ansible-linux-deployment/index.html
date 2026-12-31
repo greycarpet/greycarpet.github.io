@@ -3,91 +3,118 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#FAF9F6">
-  <title>Modernizing employee computers | Josh Escobar</title>
-  <meta name="description" content="How Josh Escobar used Lubuntu and Ansible to improve older employee computers with a repeatable setup and better reliability.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Modernizing employee computers | Josh Escobar">
-  <meta property="og:description" content="How Josh Escobar used Lubuntu and Ansible to improve older employee computers with a repeatable setup and better reliability.">
-  <meta property="og:url" content="https://greycarpet.github.io/projects/ansible-linux-deployment/">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Keeping older computers in use | Josh Escobar</title>
+  <meta name="description" content="Josh Escobar used Lubuntu and Ansible to keep about 50 older computers in service. Call center agents reported faster performance and an end to freezes and crashes.">
   <link rel="canonical" href="https://greycarpet.github.io/projects/ansible-linux-deployment/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Keeping older computers in use | Josh Escobar">
+  <meta property="og:description" content="Josh Escobar used Lubuntu and Ansible to keep about 50 older computers in service. Call center agents reported faster performance and an end to freezes and crashes.">
+  <meta property="og:url" content="https://greycarpet.github.io/projects/ansible-linux-deployment/">
+  <meta property="og:image" content="https://greycarpet.github.io/more-work/workstations.webp">
+  <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/assets/work.css">
+  <link rel="stylesheet" href="/assets/project-page.css?v=2">
+  <link rel="stylesheet" href="./endpoint.css">
   <script src="/script.js" defer></script>
 </head>
-<body class="story-page">
+<body class="paper-margins project-page">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="/"><span class="brand-name">Josh Escobar</span><span class="brand-moniker">greycarpet</span></a>
-      <nav class="site-nav" aria-label="Primary">
-        <a href="/more-work/">Work</a><a href="/about/">About</a><a href="/resume/">Resume</a><a href="https://www.linkedin.com/in/joshescobarx/">Contact</a>
-      </nav>
-    </div>
-  </header>
-  <main id="main" tabindex="-1" class="wrap reading-page story-article">
-    <header class="page-header story-header">
-      <p class="page-kicker"><a href="/more-work/">More work</a> / Employee technology</p>
-      <h1>Modernizing older employee computers</h1>
-      <p class="lead">I moved older employee computers to Lubuntu and developed a repeatable setup with Ansible. Agents reported a better experience, with faster, more reliable computers and an end to the freezing and crashing.</p>
-    </header>
-    <article class="prose">
-      <section class="article-section" id="challenge">
-        <h2>The challenge</h2>
-        <p>The computers originally shipped with Windows 7 or Windows Vista. They were running Windows 10 Pro, and agents experienced frequent freezes and crashes during basic browser tasks. I researched lightweight Linux options and chose Lubuntu.</p>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Josh Escobar, home"><span class="brand-name">Josh Escobar</span><span class="brand-moniker">greycarpet</span></a>
+    <nav class="site-nav" aria-label="Primary"><a href="/more-work/">Work</a><a href="/about/">About</a><a href="/resume/">Resume</a><a href="https://www.linkedin.com/in/joshescobarx/">Contact</a></nav>
+  </div></header>
+  <main id="main" tabindex="-1" class="wrap project">
+    <a class="project-back text-link" href="/more-work/#more-stories-title"><span aria-hidden="true">←</span> All projects</a>
+
+    <article>
+      <header class="project-intro" id="challenge">
+        <p class="project-label">Endpoint Management</p>
+        <h1>Keeping older computers in use</h1>
+        <p class="project-lead">Even basic browser tasks could cause a call center agent’s computer to freeze or crash. These PCs had shipped with Windows Vista or Windows 7 and were struggling to run Windows 10 Pro.</p>
+        <img src="/more-work/workstations.webp" width="384" height="384" alt="" fetchpriority="high">
+      </header>
+
+      <div class="project-result" id="outcome">
+        <p><span class="project-label">Computers kept in use</span><strong>About 50</strong></p>
+        <p>I switched the PCs to Lubuntu Linux and used Ansible to configure them. Agents said their computers ran faster and stopped freezing and crashing.</p>
+      </div>
+
+      <section id="baseline" class="project-section">
+        <h2>A setup I could repeat</h2>
+        <p>I compared lightweight versions of Linux and chose Lubuntu. I set up one workstation so an agent could sign in with a company account, use a browser and make calls with Zoiper.</p>
+        <p id="s1">Once those tasks worked on the first computer, I documented the setup. I learned Ansible so I could apply the same settings across the team.</p>
+        <p id="automation">Bash scripts helped me identify the settings on the first computer. I chose which ones to keep and used AI to turn my requirements into <strong>Ansible playbooks</strong>. These files tell Ansible how to configure each machine.</p>
       </section>
-      <section class="article-section" id="baseline">
-        <h2>Defining a consistent setup</h2>
-        <p>I selected Lubuntu and documented a reference workstation. That established the applications, login settings, and administrative access needed for ordinary employee work.</p>
-        <p>The computers received fresh Lubuntu installations before Ansible ran. Ansible handled the configuration that followed, rather than installing the operating system itself.</p>
+
+      <section id="validation" class="project-section">
+        <h2>Testing on a fresh installation</h2>
+        <p id="s2">I started over with a fresh copy of Lubuntu on a test computer. That way, a setting I had changed by hand on the first machine couldn’t hide a missing step in the playbook.</p>
+        <div class="project-pair">
+          <div id="s3">
+            <h3><span aria-hidden="true">01</span> Software and settings</h3>
+            <p>With Lubuntu installed, I ran Ansible to install Zoiper, configure the browser and set up employee sign-ins.</p>
+            <p>I ran a separate playbook to check that the required software and login components were in place.</p>
+          </div>
+          <div id="identity">
+            <h3><span aria-hidden="true">02</span> Accounts and access</h3>
+            <p>I tested several employee accounts and the local administrator account to make sure both agents and IT could sign in.</p>
+            <p>I also tried signing in directly as root, the most powerful Linux account. The computer rejected that login as expected.</p>
+          </div>
+        </div>
       </section>
-      <section class="article-section" id="automation">
-        <h2>My contribution</h2>
-        <p>I designed the workflow and defined the desired workstation configuration. AI translated those requirements into Ansible playbooks written in YAML.</p>
-        <p>We refined the setup in stages. Bash discovery scripts collected settings and generated results files. I shared those results with AI to provide context and account for details specific to Lubuntu.</p>
-        <p>The playbooks applied the required packages and settings, including the Zoiper calling application, browser configuration, and employee login components.</p>
+
+      <section class="project-section project-comparison" id="rollout">
+        <div>
+          <h2>When a PC couldn’t join the domain</h2>
+          <p>Some PCs failed to join the company domain, which lets employees sign in with their work accounts. I used Ansible to rerun only the <strong>domain join</strong> step on the affected machines. They joined successfully without repeating the entire setup.</p>
+        </div>
+        <figure class="agent-feedback" id="s4">
+          <figcaption>What agents reported</figcaption>
+          <dl>
+            <div>
+              <dt>Before</dt>
+              <dd>Even simple browser tasks could freeze or crash the computer.</dd>
+            </div>
+            <div>
+              <dt>After</dt>
+              <dd>Everyday work felt faster. The freezes and crashes stopped.</dd>
+            </div>
+          </dl>
+        </figure>
       </section>
-      <section class="article-section" id="validation">
-        <h2>How I checked the setup</h2>
-        <p>I started a test workstation from a fresh installation and applied the documented configuration again. This checked whether the process could produce the intended setup without relying on changes left over on the reference computer.</p>
-        <p>I also used a validation playbook to check required software and components. I tested several employee accounts and the local administrator account, and confirmed that the tested root login was rejected.</p>
-      </section>
-      <section class="article-section result-section" id="outcome">
-        <h2>What changed</h2>
-        <p>The project standardized approximately 50 workstations and kept existing hardware in use. After the switch, agents reported a much better experience. The computers ran faster and more reliably, and the freezing and crashing stopped.</p>
-        <p>The documented baseline and automated configuration gave future setup and troubleshooting a consistent starting point.</p>
-      </section>
-      <section class="article-section keyword-panel" id="technologies">
+
+      <section id="technologies" class="project-tools">
         <h2>Technologies and methods</h2>
-        <p>Lubuntu, Linux, Ansible playbooks, YAML, Bash, workflow design, workstation configuration.</p>
-      </section>
-      <section class="article-section" id="sources">
-        <details><summary>Technical detail and evidence scope</summary>
-          <div id="identity"><h3>Employee and administrator access</h3><p>The setup included domain-login components and a designated local administrator account. I checked selected employee logins and the administrative account. These were practical access checks, not a complete authentication audit.</p></div>
-          <div id="rollout"><h3>Handling deployment exceptions</h3><p>Some computers failed the domain-join step. I targeted the affected computers individually and repeated that task successfully. The cause of the original failures was not conclusively established.</p></div>
-          <p id="s1">The project description is based on my recorded deployment account and career evidence. The record supports fresh Lubuntu installations, Ansible configuration, clean-install testing, and a rollout of approximately 50 workstations.</p>
-          <p id="s2">The identity and troubleshooting account records the selected employee and local-account checks and the successful targeted retries.</p>
-          <p id="s3">A later infrastructure handover documents the Windows/WSL administration workflow and Ansible inventory. It provides supporting context, rather than a transcript of the original rollout.</p>
-          <p id="s4">The page makes no provisioning-time or cost-saving claim. A successful clean-install test also does not establish how every task behaves when run again on an already-configured computer.</p>
-          <p>The workflow attribution and improved everyday performance reflect my December 2026 project review and the feedback agents gave me. The performance result is qualitative, without a benchmark percentage.</p>
-          <p>Original internal inventories, employee details, and raw production records are not published here.</p>
-          <ul><li id="r1"><a href="https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_intro.html">Ansible documentation: playbooks</a></li><li id="r2"><a href="https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/apt_module.html">Ansible documentation: package management</a></li><li><a href="https://youtube.com/playlist?list=PLT98CRl2KxKEUHie1m24-wkyHpEsa4Y70">The YouTube playlist I used to learn Ansible</a></li></ul>
-        </details>
+        <div>
+          <p>Lubuntu Linux, Ansible, YAML, Bash, Zoiper, workstation configuration, domain enrollment and access testing.</p>
+          <details id="sources" class="project-resources">
+            <summary>How I learned Ansible</summary>
+            <ul>
+              <li><a href="https://youtube.com/playlist?list=PLT98CRl2KxKEUHie1m24-wkyHpEsa4Y70">The video series I used to learn Ansible</a></li>
+              <li id="r1"><a href="https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_intro.html">Ansible playbook guide</a></li>
+              <li id="r2"><a href="https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/apt_module.html">Installing packages with Ansible</a></li>
+            </ul>
+          </details>
+        </div>
       </section>
     </article>
-    <section class="article-section related-links" aria-labelledby="related-title">
-      <h2 id="related-title">Explore more work</h2>
-      <ul><li><a href="/more-work/">More work</a></li><li><a href="/#work">Featured work</a></li><li><a href="/projects/cloud-transition/">Completing the move to the cloud</a></li><li><a href="/projects/reporting-hub/">Automating client reporting</a></li></ul>
-    </section>
+
+    <nav class="project-nav" id="related-title" aria-label="Project navigation">
+      <div>
+        <p class="project-label">Next project</p>
+        <a href="/projects/client-file-access/">Moving client files out of email <span aria-hidden="true">→</span></a>
+      </div>
+      <a class="text-link" href="/more-work/#more-stories-title">All projects <span aria-hidden="true">→</span></a>
+    </nav>
   </main>
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <a class="brand" href="/"><span class="brand-name">Josh Escobar</span><span class="brand-moniker">greycarpet</span></a>
-      <div class="footer-links"><a href="https://www.linkedin.com/in/joshescobarx/">LinkedIn</a><a href="https://github.com/greycarpet">GitHub</a></div>
-    </div>
-  </footer>
+  <footer class="site-footer"><div class="wrap footer-inner">
+    <a class="brand" href="/"><span class="brand-name">Josh Escobar</span><span class="brand-moniker">greycarpet</span></a>
+    <div class="footer-links"><a href="https://www.linkedin.com/in/joshescobarx/">LinkedIn</a><a href="https://github.com/greycarpet">GitHub</a></div>
+  </div></footer>
 </body>
 </html>
