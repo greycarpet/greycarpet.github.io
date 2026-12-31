@@ -35,7 +35,7 @@
       <header class="project-intro">
         <p class="project-label">Infrastructure Monitoring</p>
         <h1>Monitoring servers and services</h1>
-        <p class="project-lead">Before agents started calling each morning, I logged in to our servers one at a time. I set up automatic checks so I could track performance, review outages and get email alerts between logins.</p>
+        <p class="project-lead">As our company moved to fully remote work, I set up centralized monitoring across seven Linux servers. I could compare performance, review outages and get email alerts between my daily checks.</p>
         <img src="/more-work/monitoring.webp" width="1254" height="1254" alt="" fetchpriority="high">
       </header>
 
@@ -55,8 +55,8 @@
 
       <section class="project-section" id="design">
         <h2>What happened between checks?</h2>
-        <p>If a service went offline overnight and recovered by morning, my usual checks could miss it. I wanted to see what happened while I was away, so I researched open source tools on my own and set up centralized monitoring on our existing application server.</p>
-        <p>I still use the command line to investigate individual servers. Now I can decide where to look first.</p>
+        <p>Before agents started calling each morning, I logged in to one server at a time. If a service went offline overnight and recovered by morning, I could miss the entire outage.</p>
+        <p>I wanted to see what changed between logins. I researched open-source tools and set up monitoring in Docker on the new Ubuntu server that would also host our business applications.</p>
       </section>
 
       <section class="project-section" id="tools">
@@ -72,7 +72,7 @@
           </div>
           <div>
             <dt>Grafana <span>Server comparisons</span></dt>
-            <dd><code>htop</code> helps me inspect processes on one server. I built charts with Prometheus data to compare all seven servers side by side, then added a filter to focus every chart on one machine.</dd>
+            <dd><code>htop</code> helps me inspect processes on one server. In Grafana, I can compare all seven servers side by side. I added a server selector so I can investigate one machine while keeping overall health and alerts in view.</dd>
           </div>
           <div>
             <dt>Loki <span>Log search</span></dt>
@@ -118,12 +118,18 @@
         </figure>
       </section>
 
+      <section class="project-section" id="rollout">
+        <h2>Protecting business operations</h2>
+        <p>Before installing Node Exporter on the outbound calling server, I checked whether agents were still on the phone. I found <strong>11 calls in progress</strong> and postponed the installation.</p>
+        <p>The next morning, I confirmed the server was idle and installed Node Exporter. I verified that the calling software was still running without a restart and that Prometheus was receiving data from the server.</p>
+      </section>
+
       <section class="project-section lessons" id="checks">
         <h2>How I tested the setup</h2>
         <div class="project-pair">
           <div>
             <h3><span aria-hidden="true">01</span> Server filter</h3>
-            <p>I backed up the Grafana dashboard before changing it. With the filter applied, I verified that all 19 queries behind the charts returned data.</p>
+            <p>I backed up the dashboard before adding the filter. It narrows 11 panels to one server and keeps three summaries for the whole system. I verified that all 19 queries returned data with <strong>All servers</strong> selected.</p>
           </div>
           <div>
             <h3><span aria-hidden="true">02</span> Email alerts</h3>
@@ -138,7 +144,7 @@
       </section>
       <section id="technologies" class="project-tools">
         <h2>Technologies and methods</h2>
-        <p>Linux, Node Exporter, Prometheus, Grafana, Loki, Uptime Kuma, Alertmanager, PowerShell, SSH, centralized logging, service monitoring and alert testing.</p>
+        <p>Ubuntu Linux, Docker, Node Exporter, Prometheus, Grafana, Loki, Uptime Kuma, Alertmanager, PowerShell, SSH, centralized logging, service monitoring and alert testing.</p>
       </section>
     </article>
 
