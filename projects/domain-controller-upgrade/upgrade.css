@@ -1,0 +1,26 @@
+.project-intro img { border-radius: 0; }
+.project-result strong {
+  font-size: clamp(1.8rem, 3.6vw, 2.85rem);
+  white-space: nowrap;
+  letter-spacing: -.045em;
+}
+.version-join {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#workstation-check {
+  padding-block-start: var(--section-gap);
+  border-top: 1px solid var(--line);
+}
+#workstation-check .text-link { display: inline-flex; margin-top: 1rem; }
+@media (max-width: 48rem) {
+  .project-result strong { font-size: clamp(1.9rem, 8vw, 2.4rem); }
+}
+@media (max-width: 24rem) {
+  .project-intro { grid-template-columns: minmax(0, 1fr) 24%; }
+  .project-intro h1 { font-size: 1.6rem; }
+}

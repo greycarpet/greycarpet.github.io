@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Upgrading a domain controller | Josh Escobar</title>
+  <meta name="description" content="Josh Escobar upgraded a U.S. Coast Guard domain controller from Windows Server 2012 to 2016 and checked services and user access with a senior administrator.">
+  <link rel="canonical" href="https://greycarpet.github.io/projects/domain-controller-upgrade/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Upgrading a domain controller | Josh Escobar">
+  <meta property="og:description" content="Josh Escobar upgraded a U.S. Coast Guard domain controller from Windows Server 2012 to 2016 and checked services and user access with a senior administrator.">
+  <meta property="og:url" content="https://greycarpet.github.io/projects/domain-controller-upgrade/">
+  <meta property="og:image" content="https://greycarpet.github.io/more-work/domain-controller-upgrade.webp">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/work.css">
+  <link rel="stylesheet" href="/assets/project-page.css?v=2">
+  <link rel="stylesheet" href="./upgrade.css">
+  <script src="/script.js" defer></script>
+</head>
+<body class="paper-margins project-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Josh Escobar, home"><span class="brand-name">Josh Escobar</span><span class="brand-moniker">greycarpet</span></a>
+    <nav class="site-nav" aria-label="Primary"><a href="/more-work/">Work</a><a href="/about/">About</a><a href="/resume/">Resume</a><a href="/contact/">Contact</a></nav>
+  </div></header>
+  <main id="main" tabindex="-1" class="wrap project">
+    <a class="project-back text-link" href="/more-work/#more-stories-title"><span aria-hidden="true">←</span> All projects</a>
+
+    <article>
+      <header class="project-intro">
+        <p class="project-label">Windows Server Administration</p>
+        <h1>Upgrading a domain controller</h1>
+        <p class="project-lead">As an Information Systems Technician in the U.S. Coast Guard, I upgraded a Windows server that verified users’ identities when they signed in to our network.</p>
+        <img src="/more-work/domain-controller-upgrade.webp" width="1254" height="1254" alt="" fetchpriority="high">
+      </header>
+
+      <div class="project-result">
+        <p><span class="project-label">Windows Server</span><strong><span>2012</span> <span aria-hidden="true">→</span><span class="version-join">to</span> <span>2016</span></strong></p>
+        <p>The upgrade kept our files and applications in place. We confirmed that a standard user could still sign in.</p>
+      </div>
+
+      <section id="upgrade" class="project-section">
+        <h2>How we split the work</h2>
+        <p>A senior administrator scheduled a <strong>one-hour maintenance window</strong>. We worked side by side in the data center. I ran the installation while he supervised.</p>
+        <p>I followed Microsoft’s instructions for an <strong>in-place upgrade</strong>. I started Windows Setup, applied the updates and selected the option to keep the files and applications already on the server.</p>
+      </section>
+
+      <section id="verification" class="project-section">
+        <h2>From the server room to our desks</h2>
+        <p>When Windows reported that the upgrade was complete, we had two checks left.</p>
+        <div class="project-pair">
+          <div>
+            <h3><span aria-hidden="true">01</span> At the server</h3>
+            <p>After the restart, we signed back in through the keyboard, video and mouse (KVM) console. We checked the server’s services and confirmed they were running.</p>
+          </div>
+          <div>
+            <h3><span aria-hidden="true">02</span> At our workstations</h3>
+            <p>We went back to our desks to try the same sign-in process our users relied on every day. <strong>We could sign in with a standard account.</strong></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="workstation-check" class="project-section">
+        <h2>A check I still use</h2>
+        <p>Years later, when I set up remote access for 22 workstations, I tested it from a call center agent’s computer. I could place a call, and the file and application servers were both blocked.</p>
+        <a class="text-link" href="/projects/cloud-transition/#how-i-checked-the-setup">See how I tested remote access <span aria-hidden="true">→</span></a>
+      </section>
+
+      <section id="technologies-and-methods" class="project-tools">
+        <h2>Technologies and methods</h2>
+        <p>Windows Server 2012 and 2016, Active Directory, domain controllers, in-place upgrades, KVM console, service checks and user access testing.</p>
+      </section>
+    </article>
+
+    <nav class="project-nav" aria-label="Project navigation">
+      <div>
+        <p class="project-label">Next project</p>
+        <a href="/projects/server-recovery/">Restoring logins and shared files <span aria-hidden="true">→</span></a>
+      </div>
+      <a class="text-link" href="/more-work/#more-stories-title">All projects <span aria-hidden="true">→</span></a>
+    </nav>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner">
+    <a class="brand" href="/"><span class="brand-name">Josh Escobar</span><span class="brand-moniker">greycarpet</span></a>
+    <div class="footer-links"><a href="https://www.linkedin.com/in/joshescobarx/">LinkedIn</a><a href="https://github.com/greycarpet">GitHub</a></div>
+  </div></footer>
+</body>
+</html>
