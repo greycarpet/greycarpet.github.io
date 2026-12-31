@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f6">
   <title>Reducing toll-free charges | Josh Escobar</title>
-  <meta name="description" content="Josh Escobar used SQL to investigate long calls and changed the phone menu and queue schedule in VICIdial. Combined charges for two numbers fell 74% the next month.">
+  <meta name="description" content="Josh Escobar used SQL to investigate long calls and set menu and queue time limits in VICIdial. Combined charges for two numbers fell 74% the next month.">
   <link rel="canonical" href="https://greycarpet.github.io/projects/phone-cost-reduction/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Reducing toll-free charges | Josh Escobar">
-  <meta property="og:description" content="Josh Escobar used SQL to investigate long calls and changed the phone menu and queue schedule in VICIdial. Combined charges for two numbers fell 74% the next month.">
+  <meta property="og:description" content="Josh Escobar used SQL to investigate long calls and set menu and queue time limits in VICIdial. Combined charges for two numbers fell 74% the next month.">
   <meta property="og:url" content="https://greycarpet.github.io/projects/phone-cost-reduction/">
   <meta property="og:image" content="https://greycarpet.github.io/more-work/phone-costs.webp">
   <link rel="icon" href="data:,">
@@ -18,7 +18,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/assets/work.css">
-  <link rel="stylesheet" href="/assets/project-page.css?v=2">
+  <link rel="stylesheet" href="/assets/project-page.css?v=3">
   <script src="/script.js" defer></script>
 </head>
 <body class="paper-margins project-page">
@@ -34,57 +34,57 @@
       <header class="project-intro">
         <p class="project-label">Telephony Engineering</p>
         <h1>Reducing <span class="keep-together">toll-free</span> charges</h1>
-        <p class="project-lead">When I became Director of IT, my first priority was to review our operating costs. Two toll-free numbers cost much more than the others. I wanted to know what happened after someone dialed in.</p>
+        <p class="project-lead">When I became Director of IT, I reviewed our operating costs. Two toll-free numbers cost far more than the others. I checked the call records and found calls that lasted up to 24 hours.</p>
         <img src="/more-work/phone-costs.webp" width="384" height="384" alt="" fetchpriority="high">
       </header>
 
       <div class="project-result">
-        <p><span class="project-label">Monthly charges</span><strong>74% lower</strong></p>
-        <p>After I added a time limit to the menu and set business hours for the queue, the combined cost of those two numbers fell on the next bill.</p>
+        <p><span class="project-label">Combined charges</span><strong>74% lower</strong></p>
+        <p>I set separate time limits for the menu and the queue. I also set the queue to close after hours. The savings showed up on the next bill.</p>
       </div>
 
       <section id="section-1" class="project-section">
-        <h2>How a call could last 24 hours</h2>
-        <p>I used AI to help write SQL queries and review call records from VICIdial, our call center software. For each number, I looked at when calls came in and how long they stayed connected.</p>
-        <p>Some calls lasted <strong>24 hours</strong> before the phone provider disconnected them. Others sat in the queue over the weekend, when no one was there to answer.</p>
-        <p>I checked how VICIdial routed incoming calls. Setting business hours would stop people from waiting all weekend, but a caller could still get stuck in the opening menu on a Monday morning.</p>
+        <h2>Why calls stayed connected</h2>
+        <p>I compared call start times and durations with the hours agents worked. AI helped me write SQL queries and review the records from VICIdial, our call center software.</p>
+        <p>Some calls lasted <strong>24 hours</strong> before our phone provider disconnected them. Others sat in the queue over the weekend, when no one was there to answer.</p>
+        <p>I traced a call from the opening menu to the queue. The menu kept waiting if the caller never pressed a key. Once the caller chose an option, there was no limit on how long they could wait for an agent.</p>
       </section>
 
       <section id="section-2" class="project-section">
-        <h2>Two changes to the phone system</h2>
-        <p>I configured both rules manually in VICIdial.</p>
-        <div class="project-pair">
+        <h2>Three rules for incoming calls</h2>
+        <p>Closing the queue on weekends wouldn’t help someone stuck in the menu on a Monday morning. I configured three rules manually in VICIdial.</p>
+        <div class="call-rules">
           <div>
             <h3><span aria-hidden="true">01</span> Opening menu</h3>
-            <p>The greeting asked callers to press a number to reach the right queue. If they never pressed a key, the menu kept waiting.</p>
-            <p>I set a <strong>six-minute timeout</strong> for callers who stayed in the menu without choosing an option. The timer applies only to the menu, so it doesn’t cut off a conversation with an agent.</p>
+            <p>I set the menu to replay the greeting three times. After the third replay, callers had <strong>10&nbsp;seconds</strong> to press a key before the call ended.</p>
           </div>
           <div>
-            <h3><span aria-hidden="true">02</span> After hours</h3>
-            <p>Agents answered calls Monday through Friday, from 9&nbsp;a.m. to 5&nbsp;p.m. The queue still accepted calls at night and on weekends.</p>
-            <p>I set the queue to follow our <strong>business hours</strong>. Outside those hours, callers hear a recorded message and the system ends the call.</p>
+            <h3><span aria-hidden="true">02</span> In the queue</h3>
+            <p>Once a caller pressed a key and joined the queue, an agent had <strong>six&nbsp;minutes</strong> to answer. If no one answered, the call ended.</p>
+          </div>
+          <div>
+            <h3><span aria-hidden="true">03</span> After hours</h3>
+            <p>The queue accepted calls <strong>Monday through Friday</strong> from 9&nbsp;a.m. to 5&nbsp;p.m. Outside those hours, callers heard a recorded message and the call ended.</p>
           </div>
         </div>
+        <p>I placed test calls to check the queue’s time limit and the after-hours message.</p>
       </section>
 
       <section id="section-3" class="project-section project-comparison">
         <div>
           <h2>Checking the next bill</h2>
-          <p>I compared the month before the changes with the month after. For every dollar we had spent on those two numbers, we spent about 26 cents on the next bill.</p>
+          <p>I compared the next bill with the previous month’s bill. Together, the two toll-free numbers cost us <strong>74% less</strong>.</p>
         </div>
-        <figure class="charge-chart">
-          <figcaption>Combined charges for both numbers</figcaption>
-          <div class="charge-row">Previous month <strong>100%</strong></div>
-          <div class="charge-bar" aria-hidden="true"></div>
-          <div class="charge-row">Following month <strong>26%</strong></div>
-          <div class="charge-bar" aria-hidden="true"></div>
-          <p>Percent of the previous month’s charges.</p>
-        </figure>
+        <p class="bill-comparison">
+          <span>For every <strong>$1.00</strong> on the previous bill,</span>
+          <span class="bill-arrow" aria-hidden="true">→</span>
+          <span>we paid <strong>26¢</strong> on the next bill.</span>
+        </p>
       </section>
 
       <section id="technologies-and-methods" class="project-tools">
         <h2>Technologies and methods</h2>
-        <p>VICIdial, SQL, call record analysis, interactive voice response (IVR), call routing, menu timeouts and queue scheduling.</p>
+        <p>VICIdial, SQL, call record analysis, interactive voice response (IVR), call routing, menu and queue timeouts, queue scheduling and test calls.</p>
       </section>
     </article>
 

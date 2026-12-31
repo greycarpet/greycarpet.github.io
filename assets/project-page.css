@@ -88,15 +88,26 @@
   gap: 1.65rem 6%;
 }
 .project-pair { margin-top: 1.75rem; }
-.project-pair h3 {
+.call-rules {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.65rem 4%;
+  margin-block: 1.75rem;
+  font-size: 1.25rem;
+}
+.call-rules + p { padding-top: 1.25rem; border-top: 1px solid var(--line); }
+@media (max-width: 58rem) {
+  .call-rules { grid-template-columns: 1fr; font-size: inherit; }
+}
+:is(.project-pair, .call-rules) h3 {
   display: flex;
   gap: .65em;
   align-items: center;
   font-size: clamp(1.3rem, 2.5vw, 1.7rem);
   margin-bottom: .65em;
 }
-.project-pair h3 span { font-size: 1.13em; font-style: italic; color: var(--accent); }
-.project-pair h3::after {
+:is(.project-pair, .call-rules) h3 span { font-size: 1.13em; font-style: italic; color: var(--accent); }
+:is(.project-pair, .call-rules) h3::after {
   content: "";
   flex: 1;
   border-top: 1px solid #b9aa99;
@@ -106,17 +117,37 @@
   padding-top: var(--section-gap);
   align-items: center;
 }
-.charge-chart { margin: 0; font-size: 1.125rem; }
-.charge-chart figcaption { font-weight: 700; font-size: 1.2rem; }
-.charge-row { display: flex; justify-content: space-between; gap: .5rem; margin-top: .85rem; }
-.charge-bar {
-  margin-top: .2rem;
-  height: .75rem;
-  border-radius: 2px;
-  background: #707960;
+.project .bill-comparison {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  align-items: center;
+  padding: 1.6rem .5rem;
+  background: #f3f0e8;
+  text-align: center;
+  font-size: clamp(1rem, 1.65vw, 1.18rem);
+  line-height: 1.35;
+  text-wrap: balance;
 }
-.charge-bar:last-of-type { width: 26%; background: var(--accent); }
-.charge-chart p { margin-top: .75rem; font-size: 1rem; color: var(--muted); }
+.bill-comparison span:not(.bill-arrow) {
+  display: grid;
+  grid-row: 1 / -1;
+  grid-template-rows: subgrid;
+  align-items: start;
+}
+.bill-comparison strong {
+  display: block;
+  margin-block: .16em;
+  font: 700 clamp(2.1rem, 5vw, 3.5rem)/1.1 var(--serif);
+  letter-spacing: -.05em;
+  white-space: nowrap;
+}
+.bill-arrow, .bill-comparison span:last-child strong { color: var(--accent); }
+.bill-arrow {
+  grid-area: 2 / 2;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  line-height: 1;
+}
 .project-tools {
   display: grid;
   grid-template-columns: minmax(13rem, 29%) 1fr;
@@ -158,8 +189,8 @@
   .project-result p + p { border: none; padding: 0; }
   .project-tools { gap: .5rem; }
   .project-nav { padding-block: 2rem; }
-  .project-pair h3 { font-size: 1.45rem; }
-  .charge-chart { max-width: 30rem; width: 100%; }
+  :is(.project-pair, .call-rules) h3 { font-size: 1.45rem; }
+  .bill-comparison strong { font-size: clamp(2rem, 10vw, 3.5rem); }
 }
 @media (max-width: 34rem) {
   .project-intro { grid-template-areas: "category category" "title art" "lead lead"; }
@@ -170,6 +201,6 @@
 }
 @media print {
   .project .project-back, .project-nav { display: none; }
-  .project-pair > div, .project-result, .project-comparison, .project-tools { break-inside: avoid; }
-  .charge-bar { print-color-adjust: exact; }
+  .project-pair > div, .call-rules > div, .project-result, .project-comparison, .project-tools { break-inside: avoid; }
+  .bill-comparison { print-color-adjust: exact; }
 }
