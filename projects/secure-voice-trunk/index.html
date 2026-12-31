@@ -39,7 +39,7 @@
       <div>
         <p class="hub-kicker">Network Security</p>
         <h1>Protecting business calls</h1>
-        <p class="hub-lead">I configured and tested an encrypted connection between our calling server and Twilio, our phone provider.</p>
+        <p class="hub-lead">I set up a second connection to our phone provider, Twilio, so I could test encryption while the team kept making calls.</p>
       </div>
       <div class="hub-result">
         <p class="hub-time-label">After-hours rollout</p>
@@ -56,7 +56,7 @@
             <img src="./overview.webp" alt="" width="2172" height="724" fetchpriority="high">
             <span class="stage-number" aria-hidden="true">01</span>
             <span class="stage-label" id="design-label">Secure setup</span>
-            <span class="stage-caption">I set up a secure route alongside the existing one.</span>
+            <span class="stage-caption">I set up a separate route for one calling server.</span>
           </a>
         </li>
         <li>
@@ -64,7 +64,7 @@
             <img src="./overview.webp" alt="" width="2172" height="724" fetchpriority="high">
             <span class="stage-number" aria-hidden="true">02</span>
             <span class="stage-label" id="proof-label">Test call</span>
-            <span class="stage-caption">I verified a 45-second call on our server and in Twilio.</span>
+            <span class="stage-caption">I checked the same 45-second call on our server and in Twilio.</span>
           </a>
         </li>
         <li>
@@ -72,7 +72,7 @@
             <img src="./overview.webp" alt="" width="2172" height="724" fetchpriority="high">
             <span class="stage-number" aria-hidden="true">03</span>
             <span class="stage-label" id="outcome-label">Rollout</span>
-            <span class="stage-caption">I switched 12 campaigns and checked live calls.</span>
+            <span class="stage-caption">I moved all 12 active campaigns after hours and checked live calls.</span>
           </a>
         </li>
       </ol>
@@ -85,9 +85,9 @@
         <ul id="chapters">
           <li><a href="#baseline">Policy review</a></li>
           <li><a href="#design">Secure setup</a></li>
+          <li><a href="#address-fix">Troubleshooting</a></li>
           <li><a href="#proof">Test call</a></li>
           <li><a href="#outcome">Rollout</a></li>
-          <li><a href="#my-contribution">How I used AI</a></li>
           <li><a href="#technologies-and-methods">Technologies</a></li>
         </ul>
       </nav>
@@ -95,18 +95,20 @@
       <article class="hub-article" aria-label="Protecting business calls">
         <section>
           <header id="baseline" tabindex="-1">
-            <h2>What the policy review uncovered</h2>
+            <h2>What the policy review revealed</h2>
           </header>
-          <p>While preparing IT policies for a client review, I found that our outbound calls reached Twilio over an unencrypted connection. We handled sensitive health information, so I needed to protect that link and keep the call center running.</p>
+          <p>While preparing IT policies for a client review, I found that the connection from our calling server to Twilio was unencrypted. Our team handled sensitive health information over the phone.</p>
           <a class="voice-link" href="/projects/it-policy-review/">Read about the policy review</a>
         </section>
 
         <section>
           <header id="design" tabindex="-1">
             <p class="hub-kicker">01 <span>/</span> Secure setup</p>
-            <h2>What needed protection</h2>
+            <h2>Why I kept the original route</h2>
           </header>
-          <p>In Twilio’s control panel, I set up a new connection called a trunk. I needed to protect both the instructions our server sent to start a call and the audio that traveled back and forth during the conversation.</p>
+          <p>Several servers shared the same route to Twilio. To keep calls running while I tested, I left that route in place. In Twilio’s control panel, I created a second connection, called a trunk, for just one server.</p>
+          <p id="my-contribution" tabindex="-1">I used AI to compare our Linux server settings with the VICIdial setup guide and Twilio’s requirements. AI wrote the configuration script. From my Windows computer, I used PowerShell to connect over SSH and run the script on the server.</p>
+          <p>I needed to protect both the instructions that start a call and the conversation itself.</p>
           <figure class="voice-route" role="img" aria-label="Between the Asterisk calling server and Twilio, TLS protected call setup and SRTP protected the audio.">
             <div class="voice-end">
               <img src="./server.webp" width="500" height="500" alt="" loading="lazy">
@@ -121,7 +123,10 @@
               <strong>Twilio</strong>Phone provider
             </div>
           </figure>
-          <p>I kept the original route available during setup. Before testing a call, I verified that each of the four Twilio gateways we checked had a trusted certificate that matched its hostname.</p>
+          <p>I checked four Twilio gateways. Each had a trusted certificate that matched its hostname.</p>
+          <h3 id="address-fix" tabindex="-1">A missing semicolon</h3>
+          <p>Our calling software, Asterisk, couldn’t use the new Twilio address. VICIdial had dropped a semicolon when it generated the settings file.</p>
+          <p>I changed the settings manually in VICIdial because it would overwrite any edits made directly to the file. Once VICIdial rebuilt the file, I verified that Asterisk had loaded the corrected address and still required encryption.</p>
         </section>
 
         <section>
@@ -129,15 +134,15 @@
             <p class="hub-kicker">02 <span>/</span> Test call</p>
             <h2>One call, two records</h2>
           </header>
-          <p>I placed a test call and heard my own voice echo back. That told me the audio worked. To check the encryption, I looked at the same call in two places.</p>
+          <p>Hearing my voice echo back confirmed the audio worked both ways. To verify encryption, I checked the same test call in two places.</p>
           <div class="voice-checks">
             <div>
               <h3>On our calling server</h3>
               <p>Asterisk reported encrypted audio while the call was connected.</p>
-              <a class="voice-link" href="./evidence.html#e04">View the server check</a>
+              <a class="voice-link" href="./evidence.html#e04">Read the server test summary</a>
               <h3>In Twilio’s call log</h3>
               <p>Twilio marked the same 45-second call as completed and secure.</p>
-              <a class="voice-link" href="./evidence.html#e05">View the matching Twilio record</a>
+              <a class="voice-link" href="./evidence.html#e05">Read the Twilio test summary</a>
             </div>
             <img src="./records.webp" width="900" height="750" loading="lazy" alt="">
           </div>
@@ -146,24 +151,16 @@
         <section>
           <header id="outcome" tabindex="-1">
             <p class="hub-kicker">03 <span>/</span> Rollout</p>
-            <h2>A new standard for outbound calls</h2>
+            <h2>Switching 12 campaigns after hours</h2>
           </header>
           <div class="voice-rollout">
-            <p>In our VICIdial setup, the dial prefix determined which trunk a campaign used. After hours, I changed the prefix for all 12 campaigns active at the time. No downtime was reported during the switch.</p>
+            <p>In our VICIdial setup, each campaign’s dial prefix determined which trunk it used. Once I verified the test call, I changed the prefix on all 12 active campaigns to use the encrypted trunk.</p>
             <img src="./evening.webp" width="500" height="500" loading="lazy" alt="">
           </div>
-          <p><strong>The encrypted trunk is now standard for every campaign.</strong></p>
           <h3>Checking live calls</h3>
-          <p>I ran <code>asterisk -r</code> on our calling server to open the live Asterisk console. I looked for the PJSIP channel on outbound calls, then matched those calls to entries in Twilio’s log. Twilio marked them secure.</p>
-          <a class="voice-link" href="./evidence.html#e08">View the original rollout confirmation</a>
-        </section>
-
-        <section>
-          <header id="my-contribution" tabindex="-1">
-            <h2>How I used AI</h2>
-          </header>
-          <p>I provided the VICIdial setup guide and asked AI to review Twilio’s requirements. I used that comparison to identify which Linux server settings needed to change.</p>
-          <p>AI wrote the server configuration script. I set up Twilio, changed the campaign settings and verified the calls.</p>
+          <p>I opened the live console with <code>asterisk -r</code> and identified outbound calls using the PJSIP channel. I matched those calls to entries in Twilio’s log and confirmed that Twilio marked them secure.</p>
+          <p>No downtime was reported during the switch. <strong>The encrypted trunk is now standard for every campaign.</strong></p>
+          <a class="voice-link" href="./evidence.html#e08">Read my rollout notes</a>
         </section>
 
         <section id="constraints">
@@ -172,6 +169,7 @@
           </header>
           <dl class="hub-tools">
             <div><dt>Calling platform</dt><dd>Linux, VICIdial, Asterisk and PJSIP</dd></div>
+            <div><dt>Server setup</dt><dd>PowerShell, SSH and AI-generated scripts</dd></div>
             <div><dt>Phone provider</dt><dd>Twilio Elastic SIP Trunking</dd></div>
             <div><dt>Encryption</dt><dd>TLS for call setup and SRTP for voice audio</dd></div>
             <div><dt>Verification</dt><dd>Certificate checks, echo testing and live call log review</dd></div>
