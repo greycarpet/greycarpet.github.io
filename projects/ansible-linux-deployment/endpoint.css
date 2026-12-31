@@ -1,0 +1,28 @@
+/* Agent feedback is qualitative. Keep both accounts equally prominent. */
+.agent-feedback { margin: 0; }
+.agent-feedback figcaption { font-weight: 700; font-size: 1.27rem; }
+.agent-feedback dl { margin: .85rem 0 0; font-size: 1.2rem; line-height: 1.45; }
+.agent-feedback dl > div {
+  display: grid;
+  grid-template-columns: 4.4rem 1fr;
+  gap: 1rem;
+  border-top: 1px solid var(--line);
+  padding-block: 1rem;
+}
+.agent-feedback dl > div:last-child { padding-bottom: 0; }
+.agent-feedback dt { font-weight: 700; color: var(--accent); }
+.agent-feedback dl > div:last-child dt { color: #506145; }
+.agent-feedback dd { margin: 0; text-wrap: pretty; }
+.project-resources {
+  margin: .65rem 0 0;
+  padding: 0;
+  border: none;
+  font-size: 1.1rem;
+}
+.project-resources summary { padding: .32rem 0; }
+.project-resources[open] summary { margin-bottom: .4rem; }
+.project-resources ul { padding-left: 1.25rem; margin-bottom: 0; }
+.project-resources li + li { margin-top: .45rem; }
+@media (max-width: 30rem) {
+  .agent-feedback dl > div { grid-template-columns: 1fr; gap: .2rem; }
+}
