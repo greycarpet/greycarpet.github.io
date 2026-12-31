@@ -26,11 +26,34 @@
 .cost-model p { color: #4e5456; font-size: 1.03rem; }
 .project-pair h3 { letter-spacing: -.035em; }
 .project-pair h3::after { min-width: 1rem; }
-@media (max-width: 34rem) {
-  .cost-model dt { font-size: 1rem; }
-  .cost-model dl { column-gap: .65rem; }
-  .cost-model dd { font-size: 1.65rem; }
-}
 @media print {
   .cost-model { break-inside: avoid; }
+}
+
+/* Keep the access result legible beside the release summary. */
+.project-result > p:first-child strong {
+  font-size: clamp(1.65rem, 3.25vw, 2.4rem);
+}
+.access-tests .test-result {
+  display: flex;
+  align-items: baseline;
+  gap: .3em .7em;
+  flex-wrap: wrap;
+  font-weight: 700;
+}
+.test-result span {
+  color: var(--accent);
+  font-size: .82em;
+  letter-spacing: .05em;
+}
+.access-tests .test-result + p { margin-top: .4em; }
+@media (max-width: 48rem) {
+  .project-result > p:first-child strong { font-size: clamp(1.7rem, 5vw, 2.1rem); }
+  .project-result br { display: none; }
+}
+@media (max-width: 35rem) {
+  .cost-model dt { font-size: 1rem; }
+  .cost-model dl { grid-template-columns: 1fr; gap: .75rem; }
+  .cost-model dl > div + div { border: none; border-top: 1px solid #c7bfb4; padding: .75rem 0 0; }
+  .cost-model dd { font-size: 1.8rem; }
 }

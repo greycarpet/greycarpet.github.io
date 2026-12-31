@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f6">
   <title>Hosting a website on AWS | Josh Escobar</title>
-  <meta name="description" content="How Josh Escobar published two website releases on AWS, tested access and compared hosting costs for Team7, a two-person CyberTex capstone.">
+  <meta name="description" content="For a two-person CyberTex capstone, Josh Escobar led an AWS website deployment, limited access to private storage and verified two releases.">
   <link rel="canonical" href="https://greycarpet.github.io/projects/team7/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Hosting a website on AWS | Josh Escobar">
-  <meta property="og:description" content="How Josh Escobar published two website releases on AWS, tested access and compared hosting costs for Team7, a two-person CyberTex capstone.">
+  <meta property="og:description" content="For a two-person CyberTex capstone, Josh Escobar led an AWS website deployment, limited access to private storage and verified two releases.">
   <meta property="og:url" content="https://greycarpet.github.io/projects/team7/">
   <meta property="og:image" content="https://greycarpet.github.io/more-work/team7.webp">
   <link rel="icon" href="data:,">
@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/assets/work.css">
   <link rel="stylesheet" href="/assets/project-page.css?v=2">
-  <link rel="stylesheet" href="./team7.css">
+  <link rel="stylesheet" href="./team7.css?v=2">
   <script src="/script.js" defer></script>
 </head>
 <body class="paper-margins project-page">
@@ -35,18 +35,18 @@
       <header class="project-intro">
         <p class="project-label">Cloud Engineering / Team7</p>
         <h1>Hosting a website on AWS</h1>
-        <p class="project-lead">For my CyberTex capstone, a classmate and I had a $5 monthly budget for Amazon Web Services (AWS). Our website had to stay online even when we turned off our lab server.</p>
+        <p class="project-lead">A classmate and I had $5 a month for our CyberTex capstone. I led the website deployment on Amazon Web Services (AWS). The site needed to stay online when we shut down our lab server.</p>
         <img src="/more-work/team7.webp" width="768" height="768" alt="" fetchpriority="high">
       </header>
 
       <div class="project-result">
-        <p><span class="project-label">Website deployment</span><strong>Two releases</strong></p>
-        <p>I verified that both versions of the site matched the files I published. I also confirmed that visitors couldn’t bypass the website and open the files directly in storage.</p>
+        <p><span class="project-label">Access control</span><strong>Public site,<br> private storage</strong></p>
+        <p>Both website releases passed <b>all 17 checks</b>. I verified that visitors could open the homepage through CloudFront and that Amazon S3 blocked direct public access to the same file.</p>
       </div>
 
       <section class="project-section" id="hosting">
-        <h2>Why I kept the website off our server</h2>
-        <p>My teammate built our AWS network. I compared hosting costs and led the website deployment. Running our Amazon EC2 server around the clock would have put us over budget. Hosting the site there would also mean taking it offline every time we stopped the server.</p>
+        <h2>Why I kept the site off our lab server</h2>
+        <p>My teammate built the AWS network. I compared two estimates from the AWS Pricing Calculator. If we hosted the site on our Amazon EC2 lab server, we’d have to leave it on all month or take the site offline between labs.</p>
         <figure class="cost-model">
           <figcaption>Estimated monthly cost of our AWS setup</figcaption>
           <dl>
@@ -55,44 +55,48 @@
               <dd>$0.98</dd>
             </div>
             <div>
-              <dt>Server on for 730 hours</dt>
+              <dt>Server on all month (730 hours)</dt>
               <dd>$11.91</dd>
             </div>
           </dl>
-          <p>These estimates cover the setup before we added the page view counter. They exclude taxes and account credits.</p>
+          <p>Estimates assume shared AWS allowances were available and exclude the page view counter, taxes and credits.</p>
         </figure>
-        <p>I chose Amazon S3 to store the website files privately and CloudFront to deliver them to visitors. That let us turn off the server when we finished our lab work.</p>
+        <p>Running the server all month would cost more than twice our budget. I kept EC2 for lab work, stored the site in a private Amazon S3 bucket and used CloudFront to deliver the pages to visitors.</p>
       </section>
 
       <section class="project-section" id="access">
-        <h2>One page, two ways to reach it</h2>
-        <p>I tried opening the same file from two different addresses. I expected only one of them to work.</p>
-        <div class="project-pair">
+        <h2>One homepage, two access tests</h2>
+        <p>I used Origin Access Control to give CloudFront permission to read the files in S3. I then tried to open the same homepage two ways without signing in.</p>
+        <div class="project-pair access-tests">
           <div>
-            <h3><span aria-hidden="true">01</span> Through the website</h3>
-            <p>I opened the public address, changed the headline and published the second version. After clearing the cached copy, I checked that the new headline appeared.</p>
+            <h3><span aria-hidden="true">01</span> Through CloudFront</h3>
+            <p class="test-result"><span>HTTP 200</span> Page loaded</p>
+            <p>For the second release, I changed the headline. After CloudFront’s cache cleared, I confirmed the new headline appeared and the files matched the version I approved.</p>
           </div>
           <div>
-            <h3><span aria-hidden="true">02</span> Directly from storage</h3>
-            <p>I requested the same homepage file directly from S3 without signing in. S3 returned <strong>Access Denied</strong>, just as I expected.</p>
+            <h3><span aria-hidden="true">02</span> Directly from S3</h3>
+            <p class="test-result"><span>HTTP 403</span> Access denied</p>
+            <p>An authorized download confirmed the file was in S3. When I tried to open it directly without signing in, S3 blocked the request on both releases.</p>
           </div>
         </div>
       </section>
 
       <section class="project-section" id="counter">
-        <h2>Would every page view count?</h2>
-        <p>We wanted to count page views while the lab server was off. I connected the site to Amazon API Gateway. Each time the page loaded, AWS Lambda ran a small Python function that added one to the count in DynamoDB.</p>
-        <p>I sent one test request, then three at the same time. When I checked the database, <strong>the count had gone from zero to four.</strong></p>
+        <h2>Counting views without the lab server</h2>
+        <p>I connected the site to Amazon API Gateway. Each page load triggered a Python function in AWS Lambda that added one to the count.</p>
+        <p>I instructed AI to give the function only the permissions it needed. The function could update only the site’s counter record in DynamoDB.</p>
+        <p>I tested one request, then three at the same time. The count went from <strong>zero to four</strong>. The next page load in a browser brought it to <strong>five</strong>.</p>
       </section>
 
       <section class="project-section" id="delivery">
-        <h2>How we worked together</h2>
-        <p>I organized our tasks in Jira and reviewed changes in GitHub. We used CloudFormation templates to describe the AWS resources we needed. AI helped me prepare changes and run checks. I reviewed the proposed changes before approving deployment and documented the test results.</p>
+        <h2>How I reviewed changes</h2>
+        <p>I organized our tasks in Jira. AI prepared the AWS deployments using CloudFormation templates. I reviewed the proposed changes in GitHub before authorizing each deployment.</p>
+        <p>AI then deployed the changes and helped run the checks. I reviewed the results and documented what we tested.</p>
       </section>
 
       <section id="technologies-and-methods" class="project-tools">
         <h2>Technologies and methods</h2>
-        <p>AWS CloudFormation, Amazon EC2, Amazon S3, CloudFront, API Gateway, Lambda, DynamoDB, GitHub, Jira, cost estimation and access testing.</p>
+        <p>Amazon S3, CloudFront, Origin Access Control, EC2, AWS IAM roles, least privilege, API Gateway, Lambda, Python, DynamoDB, CloudFormation, infrastructure as code, GitHub and Jira.</p>
       </section>
     </article>
 
