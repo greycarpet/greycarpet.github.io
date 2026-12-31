@@ -38,7 +38,7 @@
       <div>
         <p class="hub-kicker">Automation &amp; Infrastructure</p>
         <h1>Automating client reporting</h1>
-        <p class="hub-lead">I designed the Reporting Hub, deployed it on a Linux cloud server and continue to support it. Operations now runs reports without waiting for IT.</p>
+        <p class="hub-lead">I designed the Reporting Hub so Operations could run reports without waiting for IT. I deployed it on a Linux cloud server and still support it.</p>
       </div>
       <div class="hub-result">
         <p class="hub-time-label">Estimated weekly staff time</p>
@@ -46,7 +46,7 @@
           <div><dt>Before</dt><dd>8 hrs</dd></div>
           <div><dt>After</dt><dd>30 min</dd></div>
         </dl>
-        <p class="hub-time-detail">Includes review and upload.</p>
+        <p class="hub-time-detail">Includes preparing, reviewing and uploading the files.</p>
       </div>
     </header>
 
@@ -66,7 +66,7 @@
             <img src="./evolution.webp" alt="" width="2172" height="724" fetchpriority="high">
             <span class="stage-number" aria-hidden="true">02</span>
             <span class="stage-label" id="desktop-label">Desktop app</span>
-            <span class="stage-caption">Operations ran reports, but the app froze with two users.</span>
+            <span class="stage-caption">Operations ran reports independently. With two users, the app sometimes froze.</span>
           </a>
         </li>
         <li>
@@ -99,7 +99,7 @@
           <header id="problem" tabindex="-1">
             <h2>The challenge</h2>
           </header>
-          <p>After each calling campaign, Operations had to wait for me to prepare the client’s reports. I combined call records and survey responses in Microsoft Access, then translated the call codes in Excel.</p>
+          <p>After each campaign, I combined call records and survey responses in Microsoft Access. In Excel, I translated each call code into the wording the client expected.</p>
           <img class="hub-example" src="./code-example.webp" width="736" height="155" loading="lazy" alt="For example, I translated code 04 to Answering Machine.">
           <p>I also prepared billing counts, summary reports and, when needed, files for postcard mailings.</p>
         </section>
@@ -107,31 +107,32 @@
         <section>
           <header id="python-script" tabindex="-1">
             <p class="hub-kicker">01 <span>/</span> Python automation</p>
-            <h2>It started with one report</h2>
+            <h2>From one report to 32 campaigns</h2>
           </header>
-          <p id="ownership">I learned Python fundamentals through Boot.dev and put them to work on my first script. I fixed its connection to MariaDB and added the rules that turned raw data into a client-ready report.</p>
-          <p>I added separate scripts for other projects. Reports took less time, but the team still needed me to run the scripts from a terminal.</p>
+          <p id="ownership">I learned the basics of Python through Boot.dev. AI wrote most of my first script. I fixed its connection to MariaDB and added the rules that turned raw data into a client-ready report.</p>
+          <p>I expanded the automation to cover <strong>32 campaigns</strong> with daily, weekly or monthly reports. The scripts saved time, but Operations still had to wait for me to run them.</p>
         </section>
 
         <section>
           <header id="desktop-app" tabindex="-1">
             <p class="hub-kicker">02 <span>/</span> Desktop application</p>
-            <h2>Giving Operations control</h2>
+            <h2>Letting Operations run reports</h2>
           </header>
-          <p>I used past reports to define which records to include and which files to generate. I designed a desktop app so Operations could run the reports without typing commands.</p>
-          <p>Both computers opened the same SQLite database file on a shared drive. The app slowed down and sometimes froze when two people worked at once. I also had to install each update on both computers.</p>
+          <p>I designed a desktop app so Operations could run reports without typing commands. I used past reports to define which records to include, how to translate call codes and which files to generate.</p>
+          <p>Both computers opened the same SQLite database file on a shared drive. The app sometimes froze when both people worked at once. I also had to install each update twice.</p>
         </section>
 
         <section>
           <header id="web-app" tabindex="-1">
             <p class="hub-kicker">03 <span>/</span> Cloud deployment</p>
-            <h2>One server for both users</h2>
+            <h2>Why I moved the Hub to the web</h2>
           </header>
+          <p>I wanted both people to work on the same records without opening a shared database file. I used an AI-generated questionnaire to plan the change and chose PostgreSQL to manage the data on the server. A web app also let me install updates once for both users.</p>
           <div class="hub-deployment" id="infrastructure" tabindex="-1">
-            <p>To test the web app, I set up a Proxmox server, created an Ubuntu virtual machine and allocated its resources. I configured the network so I could connect over SSH from Windows.</p>
+            <p>I set up a Proxmox server for testing, created an Ubuntu virtual machine and assigned its resources. I configured the network so I could connect from Windows over SSH.</p>
             <img src="./ubuntu-server.webp" width="840" height="700" alt="" loading="lazy">
           </div>
-          <p>I used PowerShell and Bash scripts to configure a new Ubuntu server in the cloud, then deployed the Hub. I chose PostgreSQL to support multiple users working with shared records.</p>
+          <p>AI wrote the web app’s backend from my reporting rules and generated the setup scripts. From Windows, I used those PowerShell and Bash scripts to configure a new Ubuntu cloud server, then deployed the Hub.</p>
 
           <figure class="hub-comparison">
             <div class="hub-compare-labels">
@@ -143,10 +144,10 @@
               <span>PostgreSQL on the server. One update for both users.</span>
             </figcaption>
           </figure>
-          <p>Both users could work on the same records without the app freezing. One told me the new version was much faster.</p>
+          <p>Both users could work on the same records without the app freezing. One told me it was much faster.</p>
 
           <h3 id="platform" tabindex="-1">How Operations runs a report</h3>
-          <p>After calling ends, the Director of Operations enters the list ID and clicks <strong>Run</strong>. The Hub combines the records, applies the client’s rules and generates the files.</p>
+          <p>After calling ends, the Director of Operations enters the calling list ID and clicks <strong>Run</strong>. The Hub combines call records with survey responses and generates the files.</p>
           <figure class="hub-workflow">
             <img src="./reporting-workflow.webp" width="1500" height="710" loading="lazy" alt="Illustration of the Hub with a sample list ID and the Run button next to a folder of reports.">
             <figcaption>Reporting Hub with a sample list ID.</figcaption>
@@ -159,21 +160,19 @@
             <h2>Testing and support</h2>
           </header>
           <div class="hub-test">
-            <p>I generated reports through the Hub and prepared the same reports by hand. The results matched in every comparison I made.</p>
+            <p>I prepared reports by hand, then ran the same reports through the Hub. The results matched in every comparison I made.</p>
             <img src="./testing-reports.webp" width="352" height="298" loading="lazy" alt="">
           </div>
-          <p>I also adjusted the Excel formatting to match the reports the client was used to receiving.</p>
+          <p>Most changes involved Excel formatting. I used previous reports as examples to refine the layout with AI.</p>
           <h3>When a report looks wrong</h3>
           <ol class="hub-steps">
-            <li><strong>Compare.</strong> I check the report against the original client file to find the discrepancy.</li>
-            <li><strong>Investigate.</strong> From Windows, I run a PowerShell script that collects diagnostics from the Ubuntu server over SSH.</li>
-            <li><strong>Repair.</strong> I review the findings, then run a script that backs up the affected files, applies the fix and restarts the affected services.</li>
-            <li><strong>Verify.</strong> I regenerate the report and check it against the original file again.</li>
+            <li><strong>Compare.</strong> I check the report against the original client file to pinpoint the difference.</li>
+            <li><strong>Investigate.</strong> From Windows, I run an AI-generated PowerShell script to collect diagnostics from Ubuntu over SSH.</li>
+            <li><strong>Repair.</strong> I review the results with AI, then run a script that backs up the affected files, applies the fix and restarts the affected services.</li>
+            <li><strong>Verify.</strong> I generate the report again and check it against the original file.</li>
           </ol>
-          <h3>How I used AI</h3>
-          <p>I used AI-generated questionnaires to work through design decisions. AI wrote most of the first Python script, the web app’s backend and scripts for server setup and troubleshooting. I defined the reporting rules, chose the infrastructure and tested the results. I still use AI to help diagnose issues.</p>
           <h3>What I learned</h3>
-          <p>At first, I measured success by how fast a report ran. Now I also ask whether the team can finish the job without calling IT.</p>
+          <p>My first script saved me time. The bigger change came when Operations could finish the job without calling me.</p>
         </section>
 
         <section>
