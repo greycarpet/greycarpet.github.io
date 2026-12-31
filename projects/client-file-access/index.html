@@ -35,43 +35,42 @@
       <header class="project-intro">
         <p class="project-label">Secure File Transfer</p>
         <h1>Moving client files out of email</h1>
-        <p class="project-lead">During an <a href="/projects/it-policy-review/">IT governance review</a>, I found that our mailboxes weren’t set up to handle the personal information in client files. That finding led me to replace email attachments with a secure portal.</p>
+        <p class="project-lead">During an <a href="/projects/it-policy-review/">IT governance review</a>, I found that our mailboxes weren’t set up to handle the personal information in client files. I replaced email attachments with a secure web portal.</p>
         <img src="/more-work/client-file-access.webp" width="384" height="384" alt="" fetchpriority="high">
       </header>
 
       <div class="project-result">
-        <p><span class="project-label">File exchange</span><strong>One portal</strong></p>
-        <p>Clients now use the same website to send and receive files. I created the accounts and set permissions to keep each client’s folders private.</p>
+        <p><span class="project-label">Client access</span><strong>Separate client folders</strong></p>
+        <p>Clients use one website to upload and download files. I set group permissions so each client can access only its own folders.</p>
       </div>
 
       <section id="section-1" class="project-section">
         <h2>Why I chose a portal</h2>
-        <p>Once we emailed a report, changing permissions on our server had no effect on the copy in the recipient’s inbox. I wanted the system to check a client’s permissions before showing them a report.</p>
-        <p>I chose <strong>SFTPGo</strong>, a file transfer service I could run on a Linux server we already had. Clients could use it through their web browser.</p>
-        <p>To pick up a report, a client signs in, opens their folder and downloads the file. When they need to send us a file, they can upload it through the same portal.</p>
+        <p>Once a report reached a client’s inbox, changing permissions on our server had no effect on that copy. I wanted the system to check access before each download.</p>
+        <p>I chose <strong>SFTPGo</strong> because I could run it on our existing Linux server. Clients could sign in through a web browser, open their folder and download a report or send us a file.</p>
       </section>
 
       <section id="section-2" class="project-section">
         <h2>How I set up the portal</h2>
-        <p>Several companies would use the same site. I needed an encrypted connection for every transfer and a way to keep each company’s files separate.</p>
+        <p>Several companies would share the site. I needed to keep their files separate and protect each transfer.</p>
         <div class="project-pair">
           <div>
-            <h3><span aria-hidden="true">01</span> Secure connection</h3>
-            <p>I used AI to install and configure SFTPGo on the Linux server, including the certificate for the website.</p>
-            <p>The site uses TLS to encrypt the connection between a client’s browser and our server during uploads and downloads.</p>
+            <h3><span aria-hidden="true">01</span> Folder permissions</h3>
+            <p>I created client accounts, assigned them to groups and chose which folders each group could open.</p>
+            <p>For example, if two people at the same company needed the same reports, I could add both accounts to one group.</p>
           </div>
           <div>
-            <h3><span aria-hidden="true">02</span> Folder permissions</h3>
-            <p>I created the client accounts and assigned each one to the appropriate group. I then configured which folders each group could access.</p>
-            <p>If two people at the same company needed the same reports, I could give them access through one group.</p>
+            <h3><span aria-hidden="true">02</span> Secure connection</h3>
+            <p>AI installed and configured SFTPGo on the Linux server, including the website’s security certificate.</p>
+            <p>The portal uses TLS to encrypt uploads and downloads between the client’s browser and our server.</p>
           </div>
         </div>
       </section>
 
       <section id="section-3" class="project-section project-comparison">
         <div>
-          <h2>What I verified</h2>
-          <p>I signed in with a client account and checked the folder list against the permissions I had set. Only the files and folders assigned to that client’s group appeared.</p>
+          <h2>What a client could see</h2>
+          <p>I signed in with a client account and compared the folder list with the permissions I’d set. Only the files and folders assigned to that client’s group appeared.</p>
         </div>
         <table class="folder-access">
           <caption>Example of folder access</caption>
