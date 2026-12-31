@@ -35,35 +35,35 @@
       <header class="project-intro">
         <p class="project-label">Infrastructure Recovery</p>
         <h1>Restoring logins and shared files</h1>
-        <p class="project-lead">A Windows server was damaged during an office move and wouldn’t start. Employees relied on that one machine to sign in to their computers and open shared files.</p>
+        <p class="project-lead">The Windows server that handled logins and shared files was damaged during an office move. When it wouldn’t start, I rebuilt employee accounts on one new server and restored the files to the other.</p>
         <img src="/more-work/server-recovery.webp" width="384" height="384" alt="" fetchpriority="high">
       </header>
 
       <div class="project-result">
-        <p><span class="project-label">Software license costs</span><strong>$0</strong></p>
-        <p>I rebuilt employee accounts and restored shared files from an external backup. Employees could sign in to Windows and open their shared drives again.</p>
+        <p><span class="project-label">Services restored</span><strong>2</strong></p>
+        <p>Within two to three days, employees could sign in to Windows again and open the shared folders they needed.</p>
       </div>
 
       <section id="section-1" class="project-section">
-        <h2>Choosing the software</h2>
-        <p>The company bought two new servers. My director asked me to put employee sign-ins on one and shared files on the other. As the IT Support Specialist, I had to find software for both without a licensing budget.</p>
-        <p>I researched the options and chose <strong>Samba Active Directory</strong> to manage employee accounts from Windows. For file storage, I chose <strong>TrueNAS</strong>, which let me set up shared folders through a web interface.</p>
-        <p>I used video tutorials and online forums to learn how to install both systems, then configured each one by hand.</p>
+        <h2>Choosing software for two servers</h2>
+        <p>The company bought two servers. My director asked me to put logins on one and file sharing on the other. As the IT Support Specialist, I had to find software for both without a licensing budget.</p>
+        <p>I chose <strong>Samba Active Directory</strong> so I could manage employee accounts from Windows. I chose <strong>TrueNAS</strong> because I could set up shared folders through its web interface.</p>
+        <p>I learned how to install both systems from video tutorials and online forums, then configured them by hand. We spent <strong>$0 on software licenses</strong>.</p>
       </section>
 
       <section id="section-2" class="project-section">
-        <h2>Rebuilding the two services</h2>
-        <p>My director had a backup of the shared files on an external drive connected to his computer. I could restore those files directly. I recreated the employee accounts separately.</p>
+        <h2>What I could restore from backup</h2>
+        <p>My director had a backup of the shared files on an external drive. I restored those files directly and rebuilt the employee accounts and permissions separately.</p>
         <div class="project-pair" id="section-3">
           <div>
             <h3><span aria-hidden="true">01</span> Employee logins</h3>
             <p>I set up Samba AD on the first server as a domain controller. It checked each employee’s username and password at sign-in.</p>
-            <p>From my Windows computer, I used Remote Server Administration Tools (RSAT) to create accounts, set passwords and assign permissions.</p>
+            <p>From my Windows PC, I used Remote Server Administration Tools (RSAT) to create accounts, set passwords and assign permissions.</p>
           </div>
           <div>
             <h3><span aria-hidden="true">02</span> Shared files</h3>
-            <p>I installed TrueNAS on the second server and configured it to share folders with the team.</p>
-            <p>Once the server was ready, I copied the files from the external drive to TrueNAS so employees could reach them over the office network.</p>
+            <p>I installed TrueNAS on the second server and set up the shared folders.</p>
+            <p>I copied the files from the external drive to TrueNAS and made the folders available to employees over the office network.</p>
           </div>
         </div>
       </section>
@@ -71,8 +71,8 @@
       <section id="section-4" class="project-section project-comparison">
         <div>
           <h2>Checking access in Windows</h2>
-          <p>I mapped the shared drives on the Windows computers that needed access. The drives then appeared in File Explorer.</p>
-          <p>Seeing a drive was only the first check. I <strong>manually tested permissions</strong> to make sure employees could open the folders they needed.</p>
+          <p>I mapped the shared drives on employees’ Windows PCs and checked that they appeared in File Explorer.</p>
+          <p>Then I <strong>manually tested folder permissions</strong> to confirm employees could open the files they needed.</p>
         </div>
         <figure class="server-layout" role="img" aria-label="Before the move, one Windows server handled sign-ins and shared files. After recovery, Samba Active Directory handled sign-ins and TrueNAS shared the files.">
           <figcaption>How the setup changed</figcaption>
