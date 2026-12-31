@@ -1,0 +1,42 @@
+.server-layout { margin: 0; min-width: 0; }
+.server-layout figcaption { font-size: 1.27rem; font-weight: 700; }
+.server-layout img { width: 100%; }
+.server-labels, .server-roles {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  line-height: 1.28;
+  text-align: center;
+}
+.server-labels {
+  color: var(--muted);
+  font-size: .88rem;
+  letter-spacing: .12em;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-top: 1.2rem;
+}
+.server-labels span {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: .45rem;
+  margin-inline: .3rem;
+}
+.server-labels span + span { grid-column: span 2; color: var(--accent); border-color: currentColor; }
+.server-roles { color: var(--muted); font-size: 1.05rem; }
+.server-roles strong { color: var(--ink); display: block; margin-bottom: .2rem; }
+.server-roles span { padding-inline: .2rem; text-wrap: balance; }
+.project-resources {
+  margin: .65rem 0 0;
+  padding: 0;
+  border: 0;
+  font-size: 1.1rem;
+}
+.project-resources summary { padding: .35rem 0; }
+.project-resources ul { padding-left: 1.25rem; margin-bottom: 0; }
+.project-resources li + li { margin-top: .5rem; }
+@media (max-width:48rem) {
+  .server-layout { width: min(100%, 31rem); }
+}
+@media (max-width:26rem) {
+  .server-roles { font-size: 1rem; }
+  .server-roles span { padding-inline: .14rem; }
+}

@@ -5,56 +5,109 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f6">
   <title>Restoring logins and shared files | Josh Escobar</title>
-  <meta name="description" content="With no software budget, I configured separate systems for employee sign-ins and shared files, then restored data from an existing backup.">
+  <meta name="description" content="Josh Escobar rebuilt employee sign-ins with Samba Active Directory, restored shared files to TrueNAS and checked access from Windows after a server failed.">
   <link rel="canonical" href="https://greycarpet.github.io/projects/server-recovery/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Restoring logins and shared files | Josh Escobar">
-  <meta property="og:description" content="With no software budget, I configured separate systems for employee sign-ins and shared files, then restored data from an existing backup.">
+  <meta property="og:description" content="Josh Escobar rebuilt employee sign-ins with Samba Active Directory, restored shared files to TrueNAS and checked access from Windows after a server failed.">
   <meta property="og:url" content="https://greycarpet.github.io/projects/server-recovery/">
-  <meta property="og:image" content="https://greycarpet.github.io/assets/josh-escobar-portrait.png">
+  <meta property="og:image" content="https://greycarpet.github.io/more-work/server-recovery.webp">
   <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/assets/work.css">
+  <link rel="stylesheet" href="/assets/project-page.css?v=2">
+  <link rel="stylesheet" href="./recovery.css">
   <script src="/script.js" defer></script>
 </head>
-<body class="story-page">
+<body class="paper-margins project-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"><div class="wrap header-inner">
     <a class="brand" href="/" aria-label="Josh Escobar, home"><span class="brand-name">Josh Escobar</span><span class="brand-moniker">greycarpet</span></a>
     <nav class="site-nav" aria-label="Primary"><a href="/more-work/">Work</a><a href="/about/">About</a><a href="/resume/">Resume</a><a href="https://www.linkedin.com/in/joshescobarx/">Contact</a></nav>
   </div></header>
-  <main id="main" tabindex="-1" class="wrap reading-page story-article">
-    <header class="page-header story-header">
-      <p class="page-kicker"><a href="/more-work/">Work</a> / Service recovery</p>
-      <h1>Restoring logins and shared files</h1>
-      <p class="lead">With no software budget, I configured separate systems for employee sign-ins and shared files, then restored data from an existing backup.</p>
-    </header>
-    <article class="prose">
-      <section class="article-section" id="section-1">
-        <h2>When the shared server failed</h2>
-        <p>During an office move, a Windows server was damaged in transit and would no longer start. It handled employee sign-ins and shared files.</p>
+  <main id="main" tabindex="-1" class="wrap project">
+    <a class="project-back text-link" href="/more-work/#more-stories-title"><span aria-hidden="true">←</span> All projects</a>
+
+    <article>
+      <header class="project-intro">
+        <p class="project-label">Infrastructure Recovery</p>
+        <h1>Restoring logins and shared files</h1>
+        <p class="project-lead">A Windows server was damaged during an office move and wouldn’t start. Employees relied on that one machine to sign in to their computers and open shared files.</p>
+        <img src="/more-work/server-recovery.webp" width="384" height="384" alt="" fetchpriority="high">
+      </header>
+
+      <div class="project-result">
+        <p><span class="project-label">Software license costs</span><strong>$0</strong></p>
+        <p>I rebuilt employee accounts and restored shared files from an external backup. Employees could sign in to Windows and open their shared drives again.</p>
+      </div>
+
+      <section id="section-1" class="project-section">
+        <h2>Choosing the software</h2>
+        <p>The company bought two new servers. My director asked me to put employee sign-ins on one and shared files on the other. As the IT Support Specialist, I had to find software for both without a licensing budget.</p>
+        <p>I researched the options and chose <strong>Samba Active Directory</strong> to manage employee accounts from Windows. For file storage, I chose <strong>TrueNAS</strong>, which let me set up shared folders through a web interface.</p>
+        <p>I used video tutorials and online forums to learn how to install both systems, then configured each one by hand.</p>
       </section>
-      <section class="article-section" id="section-2">
-        <h2>Finding options without a software budget</h2>
-        <p>Two new servers were purchased, and my director decided to place sign-in and file storage on separate systems. As the IT Support Specialist, I researched options with no budget for software. I identified Samba AD for employee sign-ins and TrueNAS for shared files.</p>
+
+      <section id="section-2" class="project-section">
+        <h2>Rebuilding the two services</h2>
+        <p>My director had a backup of the shared files on an external drive connected to his computer. I could restore those files directly. I recreated the employee accounts separately.</p>
+        <div class="project-pair" id="section-3">
+          <div>
+            <h3><span aria-hidden="true">01</span> Employee logins</h3>
+            <p>I set up Samba AD on the first server as a domain controller. It checked each employee’s username and password at sign-in.</p>
+            <p>From my Windows computer, I used Remote Server Administration Tools (RSAT) to create accounts, set passwords and assign permissions.</p>
+          </div>
+          <div>
+            <h3><span aria-hidden="true">02</span> Shared files</h3>
+            <p>I installed TrueNAS on the second server and configured it to share folders with the team.</p>
+            <p>Once the server was ready, I copied the files from the external drive to TrueNAS so employees could reach them over the office network.</p>
+          </div>
+        </div>
       </section>
-      <section class="article-section" id="section-3">
-        <h2>Configuring sign-ins and file storage</h2>
-        <p>Using video tutorials and online forums, I installed and configured both systems manually. I used Windows administration tools (RSAT) to create accounts, set passwords, and assign permissions in Samba AD. I configured TrueNAS through its interface.</p>
+
+      <section id="section-4" class="project-section project-comparison">
+        <div>
+          <h2>Checking access in Windows</h2>
+          <p>I mapped the shared drives on the Windows computers that needed access. The drives then appeared in File Explorer.</p>
+          <p>Seeing a drive was only the first check. I <strong>manually tested permissions</strong> to make sure employees could open the folders they needed.</p>
+        </div>
+        <figure class="server-layout" role="img" aria-label="Before the move, one Windows server handled sign-ins and shared files. After recovery, Samba Active Directory handled sign-ins and TrueNAS shared the files.">
+          <figcaption>How the setup changed</figcaption>
+          <div class="server-labels"><span>Before</span><span>After</span></div>
+          <img src="./server-layout.svg" width="600" height="168" alt="">
+          <div class="server-roles">
+            <span><strong>Windows Server</strong>Sign-ins and files</span>
+            <span><strong>Samba AD</strong>Sign-ins</span>
+            <span><strong>TrueNAS</strong>Shared files</span>
+          </div>
+        </figure>
       </section>
-      <section class="article-section" id="section-4">
-        <h2>Restoring files and drive access</h2>
-        <p>I then transferred the shared files to TrueNAS from an existing backup on an external hard drive. I mapped the shared drives on the Windows computers that needed access.</p>
-      </section>
-      <section class="article-section keyword-panel" id="technologies-and-methods">
+
+      <section id="technologies-and-methods" class="project-tools">
         <h2>Technologies and methods</h2>
-        <p class="note">Windows Server, Samba AD, TrueNAS, RSAT (Remote Server Administration Tools), account management, access permissions, file sharing, Windows mapped drives, backup restoration, manual configuration.</p>
+        <div>
+          <p>Windows Server, Samba Active Directory, TrueNAS, RSAT, account management, backup restoration, Windows drive mapping and permission testing.</p>
+          <details id="sources" class="project-resources">
+            <summary>How I learned the setup</summary>
+            <ul>
+              <li><a href="https://youtu.be/tgBuvA6J-_8">Samba Active Directory tutorial</a></li>
+              <li><a href="https://youtu.be/ZCNvUZxTqM0">TrueNAS installation tutorial</a></li>
+            </ul>
+          </details>
+        </div>
       </section>
     </article>
-    <nav class="story-navigation" aria-label="Project navigation"><a class="text-link" href="/more-work/#more-stories-title">Back to additional IT projects <span class="link-arrow" aria-hidden="true">&rarr;</span></a><a class="text-link" href="/more-work/#featured-work">Explore featured work</a></nav>
+
+    <nav class="project-nav" aria-label="Project navigation">
+      <div>
+        <p class="project-label">Next project</p>
+        <a href="/projects/calling-incident-response/">Securing a compromised server <span aria-hidden="true">→</span></a>
+      </div>
+      <a class="text-link" href="/more-work/#more-stories-title">All projects <span aria-hidden="true">→</span></a>
+    </nav>
   </main>
   <footer class="site-footer"><div class="wrap footer-inner">
     <a class="brand" href="/"><span class="brand-name">Josh Escobar</span><span class="brand-moniker">greycarpet</span></a>

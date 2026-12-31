@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 168" width="600" height="168">
+  <title>One Windows server replaced by a sign-in server and a file server</title>
+  <defs>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M16 0H0V16" fill="none" stroke="#bbb2a3" stroke-width=".85"/>
+    </pattern>
+    <linearGradient id="case" x2="0" y2="1">
+      <stop stop-color="#fffaee"/><stop offset="1" stop-color="#e6cfac"/>
+    </linearGradient>
+    <linearGradient id="lid" x2="1" y2="0">
+      <stop stop-color="#f1dcba"/><stop offset=".6" stop-color="#fff6df"/><stop offset="1" stop-color="#dabc98"/>
+    </linearGradient>
+    <linearGradient id="dark" x2="0" y2="1">
+      <stop stop-color="#716c61"/><stop offset="1" stop-color="#49453f"/>
+    </linearGradient>
+    <linearGradient id="sage" x2=".35" y2="1">
+      <stop stop-color="#aab78b"/><stop offset="1" stop-color="#75825e"/>
+    </linearGradient>
+    <linearGradient id="folder" x2=".2" y2="1">
+      <stop stop-color="#ffe7ab"/><stop offset="1" stop-color="#eeb651"/>
+    </linearGradient>
+    <linearGradient id="rust" x2=".3" y2="1">
+      <stop stop-color="#f79a42"/><stop offset="1" stop-color="#c65a20"/>
+    </linearGradient>
+    <radialGradient id="shadow"><stop stop-color="#64401c" stop-opacity=".26"/><stop offset="1" stop-color="#624721" stop-opacity="0"/></radialGradient>
+    <g id="vents" stroke-linecap="round" stroke-width="3.8">
+      <path d="M16 13h37m-37 7h37m-37 7h37"/>
+    </g>
+    <g id="unit">
+      <path d="M2 6L13 -8Q15 -11 21 -11H108Q119 -11 119 -1V24Q119 27 115 31L103 39H8Z" fill="url(#lid)" stroke="#c4a782" stroke-width="1.3"/>
+      <rect x="0" y="1" width="108" height="39" rx="8" fill="url(#case)" stroke="#b4956e" stroke-width="1.5"/>
+      <use xlink:href="#vents" stroke="#998162"/>
+      <circle cx="79" cy="20" r="5.2" fill="url(#sage)" stroke="#69714c"/>
+      <circle cx="95" cy="20" r="5.2" fill="url(#sage)" stroke="#69714c"/>
+    </g>
+    <g id="old">
+      <path d="M2 6L13 -8Q15 -11 21 -11H108Q119 -11 119 -1V24Q119 27 115 31L103 39H8Z" fill="#8c8374" stroke="#544e44" stroke-width="1.3"/>
+      <rect x="0" y="1" width="108" height="39" rx="8" fill="url(#dark)" stroke="#48443f" stroke-width="1.5"/>
+      <use xlink:href="#vents" stroke="#ccc1ad"/>
+      <circle cx="79" cy="20" r="5.2" fill="#eb9143"/>
+      <circle cx="95" cy="20" r="5.2" fill="#948b7a"/>
+    </g>
+    <g id="server">
+      <ellipse cx="65" cy="96" rx="90" ry="14" fill="url(#shadow)"/>
+      <use xlink:href="#unit" y="49"/><use xlink:href="#unit" y="4"/>
+    </g>
+  </defs>
+  <rect x="3" y="10" width="594" height="143" rx="17" fill="url(#grid)" opacity=".4"/>
+  <path d="M200 12V154" stroke="#c8bfb3" stroke-width="1.5" stroke-dasharray="4 5"/>
+  <g transform="translate(32 43)">
+    <ellipse cx="65" cy="96" rx="90" ry="14" fill="url(#shadow)"/>
+    <use xlink:href="#old" y="49"/><use xlink:href="#old" y="4"/>
+    <path d="M111 40Q117 30 123 40L152 90Q157 100 146 100H88Q77 100 82 90Z" fill="url(#rust)" stroke="#ad5420" stroke-width="2.3"/>
+    <path d="M117 56V75M117 87v.5" stroke="#fff9e9" stroke-linecap="round" stroke-width="7"/>
+  </g>
+  <g transform="translate(230 43)">
+    <use xlink:href="#server"/>
+    <rect x="72" y="42" width="79" height="58" rx="9" fill="url(#sage)" stroke="#64724e" stroke-width="2"/>
+    <circle cx="96" cy="64" r="9.2" fill="#fff9e9"/>
+    <path d="M81 87c0-17 30-17 30 0Z" fill="#fff9e9"/>
+    <path d="M119 64h20m-20 12h15" fill="none" stroke="#fff9e9" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(431 43)">
+    <use xlink:href="#server"/>
+    <path d="M70 92V49Q70 42 77 42H99L107 51H139Q146 51 146 58V92Z" fill="#d99838" stroke="#b07824" stroke-width="1.6"/>
+    <rect x="76" y="54" width="64" height="34" rx="4" fill="#fff8e7"/>
+    <path d="M70 94L75 66Q76 60 82 60H149Q155 60 154 67L149 94Q148 100 141 100H77Q70 100 70 94Z" fill="url(#folder)" stroke="#bc8735" stroke-width="1.7"/>
+  </g>
+</svg>
