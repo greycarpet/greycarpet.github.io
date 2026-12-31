@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f6">
-  <meta name="description" content="My background, approach to IT, community involvement, and the greycarpet technical moniker.">
-  
+  <meta name="description" content="Meet Josh Escobar, an IT engineer in Austin, Texas. See how his Coast Guard service and background in user experience shape the way he supports a remote team.">
+
   <link rel="canonical" href="https://greycarpet.github.io/about/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="About Josh Escobar | IT Engineer">
-  <meta property="og:description" content="My background, approach to IT, community involvement, and the greycarpet technical moniker.">
+  <meta property="og:description" content="Meet Josh Escobar, an IT engineer in Austin, Texas. See how his Coast Guard service and background in user experience shape the way he supports a remote team.">
   <meta property="og:url" content="https://greycarpet.github.io/about/">
   <meta property="og:image" content="https://greycarpet.github.io/assets/josh-escobar-portrait.png">
   <title>About Josh Escobar | IT Engineer</title>
@@ -18,66 +18,93 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/work.css">
+  <link rel="stylesheet" href="./about.css">
   <script src="/script.js" defer></script>
 </head>
-<body>
+<body class="paper-margins profile-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"><div class="wrap header-inner">
     <a class="brand" href="/" aria-label="Josh Escobar, home"><span class="brand-name">Josh Escobar</span><span class="brand-moniker">greycarpet</span></a>
     <nav class="site-nav" aria-label="Primary"><a href="/more-work/">Work</a><a href="/about/" aria-current="page">About</a><a href="/resume/">Resume</a><a href="https://www.linkedin.com/in/joshescobarx/">Contact</a></nav>
   </div></header>
-  <main id="main" tabindex="-1" class="wrap reading-page about-page">
-    <header class="page-header about-intro">
+  <main id="main" tabindex="-1" class="wrap profile">
+    <header class="profile-hero">
       <div>
-        <h1>About Josh Escobar</h1>
-        <p class="lead">I'm an IT Engineer based in Austin, Texas, with a background in user support, business systems, and service in the U.S. Coast Guard.</p>
-        <p>I keep business systems working and improve the processes around them. That can mean restoring access to shared files, supporting remote employees, or simplifying a reporting process.</p>
+        <p class="profile-role">IT Engineer <span>/</span> Austin, Texas</p>
+        <h1>Hi, I’m Josh.</h1>
+        <p>I’ve loved figuring out how systems work since I was a kid. When I joined the U.S. Coast Guard, I already knew I wanted to become an Information Systems Technician.</p>
+        <p>Today I run IT for a remote team. When someone can’t open a shared drive, I’m the person they call. I’m also the one who set up the server behind it.</p>
+        <a class="text-link" href="/#work">See my featured projects <span aria-hidden="true">→</span></a>
       </div>
-      <img class="about-portrait" src="/assets/josh-escobar-portrait.png" width="1254" height="1254" alt="Josh Escobar">
+      <div class="portrait-frame">
+        <img class="hero-portrait" src="/assets/josh-escobar-portrait.png" width="1254" height="1254" alt="Josh Escobar">
+      </div>
     </header>
-    <div class="about-body">
-      <section class="article-section" aria-labelledby="my-path-into-it">
-        <h2 id="my-path-into-it">My path into IT</h2>
-        <p>I served in the U.S. Coast Guard as a Fireman and later as an Information Systems Technician. At Station Seattle, my work included boat maintenance, operational readiness, and search and rescue missions. In my IT role, I supported users, managed access, troubleshot computers and networks, and helped maintain mission systems.</p>
-        <p>I also hold a bachelor's degree in user experience from Full Sail University. That perspective helps me think about how people find what they need, understand a process, and complete their work.</p>
-      </section>
-      <section class="article-section" aria-labelledby="what-i-do-today">
-        <h2 id="what-i-do-today">What I do today</h2>
-        <p>I lead IT at ECA Direct, where I progressed from IT Support Specialist to Director of Information Technology. As the company's sole IT lead, I support a remote workforce and manage the systems it depends on, including servers, shared files, business applications, calling systems, and security controls.</p>
-        <p id="building-my-security-experience">I'm also building my cybersecurity experience as a Cybersecurity Analyst at Cythority, where I investigate alerts, research threats, and document findings and recommended next steps.</p>
-        <p>See my <a href="/#work">featured projects</a> for examples of my work.</p>
-      </section>
-      <section class="article-section" aria-labelledby="how-i-work">
+
+    <section class="profile-path" aria-labelledby="my-path-into-it">
+      <h2 id="my-path-into-it">My path into IT</h2>
+      <img class="path-art" src="./path.webp" width="2172" height="724" alt="">
+      <div class="path-stages">
+        <div>
+          <span aria-hidden="true">01</span>
+          <h3>Coast Guard</h3>
+          <p>At Station Seattle, I maintained boats and served on search and rescue missions as a Fireman. Later, as an Information Systems Technician, I managed access and fixed computer and network problems.</p>
+        </div>
+        <div>
+          <span aria-hidden="true">02</span>
+          <h3>User experience</h3>
+          <p>I earned a bachelor’s degree in user experience at Full Sail University. When I design a tool, I start with the steps someone takes to finish a task. Then I look for steps I can remove.</p>
+        </div>
+        <div>
+          <span aria-hidden="true">03</span>
+          <h3 id="what-i-do-today">What I do today</h3>
+          <p>I joined ECA Direct as an IT Support Specialist and became Director of IT. As the company’s only IT person, I support employees and manage our servers, applications and phone systems.</p>
+        </div>
+      </div>
+      <p id="building-my-security-experience">I’m also building my security experience as a Cybersecurity Analyst at Cythority, where I investigate alerts, research threats and document my findings.</p>
+    </section>
+
+    <div class="profile-practice">
+      <section aria-labelledby="how-i-work">
         <h2 id="how-i-work">How I work</h2>
-        <p>I start by understanding the existing process, defining what the solution needs to do, and deciding how to check the result. I use AI during development and work through changes and testing in stages.</p>
-        <p>For the Reporting Hub, AI developed the entire backend and technical implementation, including the software that processes data and produces reports. I supplied the project history and reporting rules, then compared the generated files with reports I prepared manually.</p>
+        <p>My first reporting script saved me time, but Operations still had to wait for me to run it. How could they run a report without typing commands?</p>
+        <p>I designed the workflow and defined the reporting rules. AI wrote the code behind the web app, from processing the data to creating the spreadsheets. I checked the results against reports I prepared by hand.</p>
+        <p>Now the Director of Operations enters a list ID and clicks <strong>Run</strong>.</p>
+        <a class="text-link" href="/projects/reporting-hub/">Explore the Reporting Hub <span aria-hidden="true">→</span></a>
       </section>
-      <section class="article-section" aria-labelledby="my-values">
+      <section aria-labelledby="my-values">
         <h2 id="my-values">My values</h2>
-        <h3>Curiosity</h3>
-        <p>I take time to understand a problem before deciding how to solve it.</p>
-        <h3>Service</h3>
-        <p>I want my work to make things easier for the people who depend on it.</p>
-        <h3>Reliability</h3>
-        <p>I check that a solution works in everyday use and follow through when it needs attention.</p>
-        <h3>Integrity</h3>
-        <p>I'm honest about what I know, what I contributed, and when I need help.</p>
-      </section>
-      <section class="article-section" aria-labelledby="outside-work">
-        <h2 id="outside-work">Outside work</h2>
-        <p>I enjoy 9-ball billiards and play 5v5 indoor soccer in the ATXFooty league.</p>
-        <p>I'm also an active volunteer in the Special Needs Ministry at Red Rocks Church, where I work with children who have special needs.</p>
-      </section>
-      <section class="article-section" id="greycarpet" aria-labelledby="the-name-greycarpet">
-        <h2 id="the-name-greycarpet">The name greycarpet</h2>
-        <p>greycarpet is the name I use for my technical work and this portfolio.</p>
-        <p>I associate it with the IT joke about &quot;gremlins&quot;: a problem disappears as soon as IT arrives. It adds a little humor to the unpredictable side of troubleshooting.</p>
-      </section>
-      <section class="article-section" aria-labelledby="get-in-touch">
-        <h2 id="get-in-touch">Get in touch</h2>
-        <p>For my complete work history and qualifications, <a href="/resume/">view my resume</a>. To discuss an IT opportunity, <a href="https://www.linkedin.com/in/joshescobarx/">connect with me on LinkedIn</a>.</p>
+        <dl class="profile-values">
+          <div><dt>Curiosity</dt><dd>I take time to understand a problem before deciding how to solve it.</dd></div>
+          <div><dt>Service</dt><dd>I want my work to make things easier for the people who depend on it.</dd></div>
+          <div><dt>Reliability</dt><dd>I check that a solution works in everyday use and follow through when it needs attention.</dd></div>
+          <div><dt>Integrity</dt><dd>I'm honest about what I know, what I contributed, and when I need help.</dd></div>
+        </dl>
       </section>
     </div>
+
+    <section class="profile-life" aria-labelledby="outside-work">
+      <div>
+        <h2 id="outside-work">Outside work</h2>
+        <p>I volunteer with children who have special needs through the Special Needs Ministry at Red Rocks Church.</p>
+        <p>I play 5v5 indoor soccer in the ATXFooty league. At the pool table, my game is 9-ball.</p>
+      </div>
+      <img src="./outside.webp" width="1701" height="924" alt="" loading="lazy">
+    </section>
+
+    <section id="greycarpet" aria-labelledby="the-name-greycarpet">
+      <h2 id="the-name-greycarpet">The name greycarpet</h2>
+      <p>I use greycarpet for my technical work and this portfolio. It reminds me of an old IT joke about “gremlins.” Your computer acts up all morning, then works perfectly the moment someone from IT shows up.</p>
+    </section>
+
+    <section class="profile-contact" aria-labelledby="get-in-touch">
+      <h2 id="get-in-touch">Get in touch</h2>
+      <div class="page-actions">
+        <a class="button" href="https://www.linkedin.com/in/joshescobarx/">Connect on LinkedIn</a>
+        <a class="text-link" href="/resume/">View my resume <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
   </main>
   <footer class="site-footer"><div class="wrap footer-inner">
     <a class="brand" href="/"><span class="brand-name">Josh Escobar</span><span class="brand-moniker">greycarpet</span></a>
