@@ -25,7 +25,7 @@
 .cpu-demo .chart-area {position:relative;margin:.75rem .25rem 1rem 2.75rem;font-size:.95rem;color:#4c5152}
 .chart-area svg {width:100%;height:clamp(7rem,15vw,11rem);display:block;overflow:visible}
 .chart-area>div {display:flex;justify-content:space-between;margin-top:.3rem}
-.chart-area>.high,.chart-area>.low {position:absolute;right:calc(100% + .55rem)}
+.chart-area>.high,.chart-area>.low {position:absolute;right:calc(100% + .55rem);white-space:nowrap;width:max-content}
 .chart-area>.high {top:0;transform:translateY(-30%)}
 .chart-area>.low {bottom:1.8em;transform:translateY(30%)}
 .cpu-demo .why {font-size:1.135rem;border-top:1px solid var(--line);padding-top:.85rem;line-height:1.44}
