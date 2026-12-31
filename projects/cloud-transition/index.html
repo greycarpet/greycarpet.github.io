@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#FAF9F6">
   <title>Making remote work possible | Josh Escobar</title>
-  <meta name="description" content="Josh Escobar moved the remaining office systems to the cloud and set up remote access for about 50 workstations within 48 hours.">
+  <meta name="description" content="Josh Escobar moved the remaining office systems to the cloud and set up remote access for 22 workstations within 48 hours.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Making remote work possible | Josh Escobar">
-  <meta property="og:description" content="Josh Escobar moved the remaining office systems to the cloud and set up remote access for about 50 workstations within 48 hours.">
+  <meta property="og:description" content="Josh Escobar moved the remaining office systems to the cloud and set up remote access for 22 workstations within 48 hours.">
   <meta property="og:url" content="https://greycarpet.github.io/projects/cloud-transition/">
   <meta property="og:image" content="https://greycarpet.github.io/assets/work/cloud-transition-cover-1448.jpg">
   <link rel="canonical" href="https://greycarpet.github.io/projects/cloud-transition/">
@@ -39,7 +39,7 @@
       <div>
         <p class="hub-kicker">Networking &amp; Cloud Migration</p>
         <h1>Making remote work possible</h1>
-        <p class="hub-lead">As the company’s sole IT lead, I moved our remaining office systems to the cloud and set up remote access for about 50 workstations.</p>
+        <p class="hub-lead">As the company’s sole IT lead, I moved our remaining office systems to the cloud and set up remote access for 22 workstations.</p>
       </div>
       <div class="hub-result" id="what-changed">
         <p class="hub-time-label">Final cloud transition</p>
@@ -56,7 +56,7 @@
             <img src="./overview.webp" alt="" width="2172" height="724" fetchpriority="high">
             <span class="stage-number" aria-hidden="true">01</span>
             <span class="stage-label" id="access-label">Network access</span>
-            <span class="stage-caption">I built a WireGuard VPN gateway and tested the access rules.</span>
+            <span class="stage-caption">I tested which systems an agent could reach through the virtual private network (VPN).</span>
           </a>
         </li>
         <li>
@@ -103,16 +103,21 @@
         <section>
           <header id="network-access" tabindex="-1">
             <p class="hub-kicker">01 <span>/</span> Network access</p>
-            <h2 id="access-and-support-for-remote-employees">Connecting the team from home</h2>
+            <h2 id="access-and-support-for-remote-employees">Setting access by role</h2>
           </header>
-          <p>Employees connected from home through one WireGuard gateway. On this virtual private network (VPN), I assigned agents and managers separate IP ranges, set routing rules for each group and used Ansible to install the keys on their computers.</p>
+          <p>An AI-generated questionnaire asked whether agents, file users and IT each needed a separate VPN group. I chose two groups. Agents needed only the calling system. Managers also needed shared files and business applications.</p>
           <picture class="cloud-network">
             <source media="(max-width: 39rem)" srcset="./network-compact.webp" width="1062" height="1524">
             <img src="./network-diagram.webp" width="2130" height="918" loading="lazy" alt="Agents and managers both reached the calling system through the WireGuard VPN gateway. Only managers could also reach the file and application servers.">
           </picture>
-          <p>The three servers shared one virtual private cloud (VPC). I updated the file and application servers so replies could travel back through the gateway to a manager’s computer.</p>
+          <p>I gave each group its own IP range and routing rules on the WireGuard gateway. Inside our virtual private cloud, I added return routes so the file and application servers could reply through the gateway.</p>
+          <h3 id="my-contribution">Keeping remote support available</h3>
+          <p>RustDesk and WireGuard shared a server. I kept RustDesk independent of the VPN so I could still help employees who couldn’t connect.</p>
+          <p>Before setup, I documented that automatic server backups were enabled. AI generated the Bash scripts for each stage. From my Windows computer, I used PowerShell to run them on the server over SSH. After each stage, I shared the results file with AI for review before moving on.</p>
+          <h3>Rolling out the VPN</h3>
+          <p>I tested WireGuard on one workstation before rolling it out to the rest. I used Ansible to configure <strong>15 Linux workstations</strong> and manually imported the VPN settings on each of the <strong>7 Windows computers</strong>.</p>
           <h3 id="how-i-checked-the-setup">Testing the access limits</h3>
-          <p>I used RustDesk to connect to an agent’s workstation, signed in to VICIdial and placed test calls. From that same computer, I confirmed that <strong>the file and application servers were both blocked.</strong></p>
+          <p>Through RustDesk, I signed in to VICIdial on an agent’s computer. <strong>I could place calls but couldn’t reach the file or application servers.</strong></p>
         </section>
 
         <section>
@@ -124,7 +129,7 @@
           <p>Six employees used the shared drives. I moved about 300 GB of files from TrueNAS to encrypted storage on an Ubuntu server. I checked file counts, sizes and checksums, then rebuilt and tested folder permissions.</p>
           <h3>Checking the move</h3>
           <p>I switched file servers after hours and used PowerShell to reconnect the drives in Windows. No one reported losing access to shared files during business hours.</p>
-          <p>I moved our Docker Compose files and restored database backups on a new Ubuntu server. I ran reports in the <a href="/projects/reporting-hub/">Reporting Hub</a> and compared the results to check the move.</p>
+          <p>With AI assistance, I moved our Docker Compose files and restored database backups on a new Ubuntu server. To check the move, I ran reports in the <a href="/projects/reporting-hub/">Reporting Hub</a> and compared the results with the originals.</p>
         </section>
 
         <section>
@@ -146,7 +151,7 @@
               <div><strong>Access restored</strong> The portal loaded again.</div>
             </li>
           </ol>
-          <p>I worked through possible fixes with AI and tested them on the affected computers. Reducing the VPN’s maximum packet size (MTU) to <strong>1,280 bytes</strong> let agents open the portal. I used a NetworkManager script to keep the fix in place after restarts.</p>
+          <p>I worked through possible causes with AI and tested fixes on the affected computers. Lowering the VPN’s maximum packet size (MTU) to <strong>1,280 bytes</strong> restored access. I used a NetworkManager script to keep that setting after restarts.</p>
         </section>
 
         <section>
@@ -154,8 +159,6 @@
             <h2>Keeping the systems running</h2>
           </header>
           <p>I set up dashboards, automated service checks and collected logs in one place. A separate test confirmed that Alertmanager could send email notifications.</p>
-          <h3 id="my-contribution">How I used AI</h3>
-          <p>I defined the access rules and used AI-generated questionnaires to plan the setup. Under my direction, AI generated and ran Bash scripts over SSH to configure WireGuard and RustDesk. AI also helped me move the applications.</p>
         </section>
 
         <section>
@@ -163,8 +166,8 @@
             <h2>Technologies and methods</h2>
           </header>
           <dl class="hub-tools">
-            <div><dt>Networking</dt><dd>WireGuard, IP ranges, return routes, MTU, NetworkManager</dd></div>
-            <div><dt>Remote support</dt><dd>RustDesk, Ansible, PowerShell, Windows mapped drives</dd></div>
+            <div><dt>Networking</dt><dd>WireGuard VPN, IP ranges, routing rules, return routes, MTU, NetworkManager</dd></div>
+            <div><dt>Workstations and support</dt><dd>Linux, Windows, Ansible, RustDesk, PowerShell, Bash, SSH, mapped drives</dd></div>
             <div><dt>Files and applications</dt><dd>Ubuntu Linux, Samba, rsync, TrueNAS, Docker Compose, database recovery</dd></div>
             <div><dt>Monitoring</dt><dd>Grafana, Prometheus, Node Exporter, Loki, Uptime Kuma, Alertmanager</dd></div>
           </dl>
