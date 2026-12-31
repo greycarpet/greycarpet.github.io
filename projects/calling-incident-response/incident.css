@@ -1,0 +1,19 @@
+/* A separate project dates from after the provider change. */
+.later-project {
+  max-width: 30rem;
+  font-size: 1.15rem;
+  line-height: 1.44;
+}
+.later-project .project-label {
+  color: var(--muted);
+  font-size: .85rem;
+}
+.later-project img { width: 100%; margin: .7rem 0 1rem; }
+.later-project a {
+  font: 700 clamp(1.25rem, 2vw, 1.5rem)/1.3 var(--serif);
+  letter-spacing: -.03em;
+  text-decoration: none;
+  margin-bottom: .5rem;
+}
+.later-project a:hover, .later-project a:focus-visible { text-decoration: underline; }
+.later-project a span { white-space: nowrap; }
