@@ -85,3 +85,21 @@
   .story-card > div { display: block; height: auto; }
   .story-summary { clear: both; }
 }
+
+.project-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem 1.6rem;
+}
+.project-jumps a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.academic-work .story-summary { max-width: 62ch; }
+@media (min-width: 35.01rem) {
+  .academic-work .story-item .story-card {
+    grid-template-columns: min(24%, 9.25rem) minmax(0, 1fr);
+    gap: clamp(1.2rem, 3vw, 2.5rem);
+  }
+  .academic-work .story-card > div { height: auto; }
+}
+@media (max-width: 31rem) {
+  .project-jumps { flex-direction: column; gap: 0; }
+}
