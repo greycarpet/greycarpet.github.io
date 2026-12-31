@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f6">
-  <title>Checking server health in one place | Josh Escobar</title>
-  <meta name="description" content="I built a Grafana dashboard to check the health of our Linux servers before agents started calling. I added a server filter and tested email alerts.">
+  <title>Monitoring servers and services | Josh Escobar</title>
+  <meta name="description" content="I set up monitoring across seven servers to track performance, search logs, check service availability and send email alerts between my daily checks.">
   <link rel="canonical" href="https://greycarpet.github.io/projects/infrastructure-monitoring/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Checking server health in one place | Josh Escobar">
-  <meta property="og:description" content="I built a Grafana dashboard to check the health of our Linux servers before agents started calling. I added a server filter and tested email alerts.">
+  <meta property="og:title" content="Monitoring servers and services | Josh Escobar">
+  <meta property="og:description" content="I set up monitoring across seven servers to track performance, search logs, check service availability and send email alerts between my daily checks.">
   <meta property="og:url" content="https://greycarpet.github.io/projects/infrastructure-monitoring/">
   <meta property="og:image" content="https://greycarpet.github.io/more-work/monitoring.webp">
   <link rel="icon" href="data:,">
@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/assets/work.css">
   <link rel="stylesheet" href="/assets/project-page.css?v=2">
-  <link rel="stylesheet" href="./monitoring.css">
+  <link rel="stylesheet" href="./monitoring.css?v=2">
   <script src="/script.js" defer></script>
 </head>
 <body class="paper-margins project-page">
@@ -34,79 +34,111 @@
     <article class="monitoring-project">
       <header class="project-intro">
         <p class="project-label">Infrastructure Monitoring</p>
-        <h1>Checking server health in one place</h1>
-        <p class="project-lead">Every morning before agents started calling, I logged in to our Linux servers one by one. I built a Grafana dashboard so I could see which servers needed attention first.</p>
+        <h1>Monitoring servers and services</h1>
+        <p class="project-lead">Before agents started calling each morning, I logged in to our servers one at a time. I set up automatic checks so I could track performance, review outages and get email alerts between logins.</p>
         <img src="/more-work/monitoring.webp" width="1254" height="1254" alt="" fetchpriority="high">
       </header>
 
       <div class="project-result">
-        <p><span class="project-label">Morning checks</span><strong>One dashboard</strong></p>
-        <p>Now I can compare CPU use, memory, disk space and network activity across servers. If something looks unusual, I can see when it started.</p>
+        <p><span class="project-label">Monitoring coverage</span><strong>7 servers</strong></p>
+        <dl class="coverage">
+          <div>
+            <dt>Call center</dt>
+            <dd>VICIdial ExpressBox, Web/DB and telephony servers.</dd>
+          </div>
+          <div>
+            <dt>Business services</dt>
+            <dd>Linux file server, VPN/RustDesk server, application server and client file portal.</dd>
+          </div>
+        </dl>
       </div>
 
       <section class="project-section" id="design">
-        <h2>Building a better morning routine</h2>
-        <p>My old routine told me how busy each server was when I signed in. I was curious about what happened between checks, so I started exploring open source monitoring tools on my own.</p>
-        <p>I set up monitoring on our existing application server. I used Prometheus to track performance over time, Loki to search logs across servers and Uptime Kuma to check whether services were reachable.</p>
-        <p>AI suggested a starting layout for Grafana. I chose the measurements and refined the layout as I used the dashboard each morning.</p>
+        <h2>What happened between checks?</h2>
+        <p>If a service went offline overnight and recovered by morning, my usual checks could miss it. I wanted to see what happened while I was away, so I researched open source tools on my own and set up centralized monitoring on our existing application server.</p>
+        <p>I still use the command line to investigate individual servers. Now I can decide where to look first.</p>
+      </section>
+
+      <section class="project-section" id="tools">
+        <h2>How the six tools work together</h2>
+        <dl class="monitor-tools">
+          <div>
+            <dt>Node Exporter <span>Server measurements</span></dt>
+            <dd>I installed Node Exporter on each Linux server. It makes CPU, memory, disk and network readings available to Prometheus without me having to log in to each machine.</dd>
+          </div>
+          <div>
+            <dt>Prometheus <span>Performance history</span></dt>
+            <dd><code>df -h</code> tells me how much disk space is free now. Prometheus collects and stores readings over time, so I can see how fast a disk is filling up. It also checks readings against alert rules.</dd>
+          </div>
+          <div>
+            <dt>Grafana <span>Server comparisons</span></dt>
+            <dd><code>htop</code> helps me inspect processes on one server. I built charts with Prometheus data to compare all seven servers side by side, then added a filter to focus every chart on one machine.</dd>
+          </div>
+          <div>
+            <dt>Loki <span>Log search</span></dt>
+            <dd>I brought the server logs together in Loki. When a chart shows a change, I can search several servers’ logs in Grafana for errors at that time without matching timestamps by hand.</dd>
+          </div>
+          <div>
+            <dt>Uptime Kuma <span>Service availability</span></dt>
+            <dd><code>ss -tulpn</code> shows which programs are listening for connections. Uptime Kuma checks whether the monitoring server can reach those services and records interruptions, even ones that end before I sign in.</dd>
+          </div>
+          <div>
+            <dt>Alertmanager <span>Email notifications</span></dt>
+            <dd>I configured Alertmanager to send an email when a Prometheus rule triggers an alert. I can get a notification while I’m working on something else, even with the dashboard closed.</dd>
+          </div>
+        </dl>
       </section>
 
       <section class="project-section" id="filter">
-        <h2>Which server needs attention?</h2>
-        <p>The first version showed every server together. If CPU use jumped on one, I wanted to see what its memory and network activity looked like at the same time. I added a <strong>server selector</strong> that filtered every chart at once.</p>
+        <h2>Which server would you check first?</h2>
+        <p>A disk check today shows <strong>40 GB free</strong> on both servers in this example. Compare their readings over the past week.</p>
         <figure class="demo" aria-labelledby="demo-label">
-          <figcaption id="demo-label"><strong>CPU use over one hour</strong><span>Illustration with sample data</span></figcaption>
+          <figcaption id="demo-label"><strong>Free disk space over seven days</strong><span>Illustration with sample data</span></figcaption>
           <fieldset>
             <legend>Choose a server to filter the chart</legend>
             <input type="radio" name="host" id="show-all" checked><label for="show-all">All servers</label>
             <input type="radio" name="host" id="show-file"><label for="show-file">File server</label>
-            <input type="radio" name="host" id="show-calls"><label for="show-calls">Calling server</label>
-            <div class="chart-legend" aria-hidden="true"><span class="key file">File server</span><span class="key calls">Calling server</span></div>
+            <input type="radio" name="host" id="show-app"><label for="show-app">App server</label>
+            <div class="chart-legend" aria-hidden="true"><span class="key file">File server</span><span class="key app">App server</span></div>
             <div class="chart-area" aria-hidden="true">
-              <span class="ticks"><span>100%</span><span>50%</span><span>0%</span></span>
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 100" preserveAspectRatio="none" focusable="false">
-                <path d="M0 0H600 M0 50H600 M0 100H600 M0 0V100 M150 0V100 M300 0V100 M450 0V100 M600 0V100" stroke="#d9d7cf" vector-effect="non-scaling-stroke" fill="none"/>
-                <g class="curve file"><polyline points="0,82 20,80 40,84 60,79 80,76 100,78 120,82 140,81 160,79 180,76 200,77 220,75 240,74 260,80 280,83 300,81 320,80 340,79 360,76 380,73 400,72 420,77 440,78 460,82 480,78 500,76 520,74 540,79 560,82 580,80 600,78"/><circle cx="600" cy="78" r="3.2"/></g><g class="curve calls"><polyline points="0,68 20,65 40,64 60,69 80,70 100,63 120,59 140,63 160,64 180,61 200,65 220,65 240,62 260,58 280,60 300,56 320,59 340,57 360,48 380,44 400,30 420,15 440,18 460,25 480,41 500,51 520,58 540,60 560,64 580,61 600,62"/><circle cx="600" cy="62" r="3.2"/></g>
+              <span class="ticks"><span>100 GB</span><span>50 GB</span><span>0 GB</span></span>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 100" preserveAspectRatio="none" focusable="false">
+                <path d="M0 0H560 M0 50H560 M0 100H560 M0 0V100 M80 0V100 M160 0V100 M240 0V100 M320 0V100 M400 0V100 M480 0V100 M560 0V100" stroke="#d9d7cf" vector-effect="non-scaling-stroke" fill="none"/>
+                <g class="curve file"><polyline points="0,18 40,20 80,22 120,23 160,28 200,30 240,31 280,34 320,41 360,42 400,46 440,49 480,52 520,56 560,60"/></g>
+                <g class="curve app"><polyline points="0,59 40,58 80,58 120,59 160,60 200,59 240,59 280,57 320,58 360,59 400,59 440,60 480,59 520,60 560,60"/></g>
               </svg>
-              <span class="times"><span>Start</span><span>30 min</span><span>60 min</span></span>
+              <span class="times"><span>7 days ago</span><span>Today</span></span>
             </div>
-            <div class="reading" role="status" aria-atomic="true"><span class="note-all">CPU use rose sharply on the calling server while the file server stayed below 30%.</span><span class="note-file">CPU use on the file server stayed between 16% and 28% throughout the hour.</span><span class="note-calls">CPU use on the calling server peaked at 85%, then fell back to 38%.</span></div>
+            <div class="reading" role="status" aria-atomic="true">
+              <span class="note-all"><strong>I’d check the file server first.</strong> Its free space fell from 82 GB to 40 GB in a week. The app server stayed close to 40 GB.</span>
+              <span class="note-file"><strong>File server</strong> · Free space dropped by 42 GB. I’d check which files or folders were growing.</span>
+              <span class="note-app"><strong>App server</strong> · Free space stayed between 40 GB and 43 GB all week. There’s no similar downward trend.</span>
+            </div>
           </fieldset>
         </figure>
-        <p>I backed up the dashboard and tested the change before deploying it. All 19 queries returned data with the filter applied.</p>
       </section>
 
       <section class="project-section lessons" id="checks">
-        <h2>What the checks revealed</h2>
+        <h2>How I tested the setup</h2>
         <div class="project-pair">
           <div>
-            <h3><span aria-hidden="true">01</span> A spike in CPU use</h3>
-            <p>Before I added email alerts, I spotted unusual CPU activity on one server during my morning dashboard check. I traced it to unauthorized cryptomining.</p>
+            <h3><span aria-hidden="true">01</span> Server filter</h3>
+            <p>I backed up the Grafana dashboard before changing it. With the filter applied, I verified that all 19 queries behind the charts returned data.</p>
           </div>
           <div>
-            <h3><span aria-hidden="true">02</span> An alert test</h3>
-            <p>Alertmanager was using different settings from the ones I’d saved. I backed up the settings and recreated only the Alertmanager container. The next test recorded one email notification request and zero errors.</p>
+            <h3><span aria-hidden="true">02</span> Email alerts</h3>
+            <p>During testing, I found that Alertmanager was using different settings from the ones I’d saved. I backed up the configuration and recreated only the Alertmanager container. The next test recorded one email notification request and zero errors.</p>
           </div>
         </div>
       </section>
 
       <section class="project-section workflow" id="deployment">
         <h2>How I used AI</h2>
-        <p>I asked AI to help me research tools and put together a setup questionnaire. I made the configuration decisions, and AI wrote scripts based on my answers. I ran them in stages from my Windows computer using PowerShell and SSH. After each stage, I reviewed the results with AI before proceeding.</p>
+        <p>AI helped me research the tools and wrote setup scripts based on my answers to a questionnaire. I chose what to monitor and refined the dashboard layout. I ran the scripts from Windows using PowerShell and SSH, reviewing the results with AI after each stage.</p>
       </section>
       <section id="technologies" class="project-tools">
         <h2>Technologies and methods</h2>
-        <div>
-          <p>Linux, Grafana, Prometheus, Node Exporter, Loki, Uptime Kuma, Alertmanager, PowerShell and SSH.</p>
-          <details class="checks-list">
-            <summary>What I used to check by hand</summary>
-            <dl>
-              <div><dt><code>htop</code></dt><dd>Which processes were using CPU and memory?</dd></div>
-              <div><dt><code>df -h</code></dt><dd>How much storage was left?</dd></div>
-              <div><dt><code>ss -tulpn</code></dt><dd>Which programs were listening for network traffic?</dd></div>
-            </dl>
-          </details>
-        </div>
+        <p>Linux, Node Exporter, Prometheus, Grafana, Loki, Uptime Kuma, Alertmanager, PowerShell, SSH, centralized logging, service monitoring and alert testing.</p>
       </section>
     </article>
 
