@@ -41,36 +41,36 @@
 
       <div class="project-result">
         <p><span class="project-label">Client access</span><strong>Separate client folders</strong></p>
-        <p>Clients use one website to upload and download files. I set group permissions so each client can access only its own folders.</p>
+        <p>Clients upload and download files on the same site. Each company sees only its own files and folders.</p>
       </div>
 
       <section id="section-1" class="project-section">
         <h2>Why I chose a portal</h2>
-        <p>Once a report reached a client’s inbox, changing permissions on our server had no effect on that copy. I wanted the system to check access before each download.</p>
-        <p>I chose <strong>SFTPGo</strong> because I could run it on our existing Linux server. Clients could sign in through a web browser, open their folder and download a report or send us a file.</p>
+        <p>Once I emailed a report, I couldn’t change who could open that copy. With the portal, the server checks each person’s permissions before every download.</p>
+        <p>I chose <strong>SFTPGo</strong> because I could run it on our existing Linux server. Clients could use their web browser without installing new software.</p>
       </section>
 
       <section id="section-2" class="project-section">
-        <h2>How I set up the portal</h2>
-        <p>Several companies would share the site. I needed to keep their files separate and protect each transfer.</p>
+        <h2>How I protected client files</h2>
         <div class="project-pair">
           <div>
             <h3><span aria-hidden="true">01</span> Folder permissions</h3>
-            <p>I created client accounts, assigned them to groups and chose which folders each group could open.</p>
-            <p>For example, if two people at the same company needed the same reports, I could add both accounts to one group.</p>
+            <p>I gave each person a separate account and set folder permissions once for each client group.</p>
+            <p>If two people at one company needed the same reports, I could add both accounts to one group. They could share a folder without sharing a login.</p>
           </div>
           <div>
-            <h3><span aria-hidden="true">02</span> Secure connection</h3>
-            <p>AI installed and configured SFTPGo on the Linux server, including the website’s security certificate.</p>
-            <p>The portal uses TLS to encrypt uploads and downloads between the client’s browser and our server.</p>
+            <h3><span aria-hidden="true">02</span> Encrypted transfers</h3>
+            <p>I chose HTTPS to encrypt uploads and downloads between each client’s browser and our server.</p>
+            <p>I ran AI-generated commands on the Linux server to install SFTPGo and configure the site’s security certificate.</p>
           </div>
         </div>
       </section>
 
       <section id="section-3" class="project-section project-comparison">
         <div>
-          <h2>What a client could see</h2>
-          <p>I signed in with a client account and compared the folder list with the permissions I’d set. Only the files and folders assigned to that client’s group appeared.</p>
+          <h2>How I checked access</h2>
+          <p>I confirmed the portal worked over HTTPS, then blocked the original, unencrypted address. I tried the old address again to verify that it no longer worked.</p>
+          <p>I also signed in with a client account and compared the folder list with the permissions I’d set. <strong>Only that client’s files and folders appeared.</strong></p>
         </div>
         <table class="folder-access">
           <caption>Example of folder access</caption>
@@ -86,7 +86,7 @@
 
       <section id="technologies-and-methods" class="project-tools">
         <h2>Technologies and methods</h2>
-        <p>SFTPGo, Linux, HTTPS, TLS, client account management, group permissions, folder access controls and access verification.</p>
+        <p>SFTPGo, Linux, HTTPS, TLS certificates, user account management, group permissions and access verification.</p>
       </section>
     </article>
 
