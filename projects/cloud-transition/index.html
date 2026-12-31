@@ -105,12 +105,13 @@
             <p class="hub-kicker">01 <span>/</span> Network access</p>
             <h2 id="access-and-support-for-remote-employees">Setting access by role</h2>
           </header>
-          <p>An AI-generated questionnaire asked whether agents, file users and IT each needed a separate VPN group. I chose two groups. Agents needed only the calling system. Managers also needed shared files and business applications.</p>
+          <p>Agents only needed access to the calling system. Managers also needed shared files and business applications. I created two VPN groups and assigned each its own IP address range and routing rules.</p>
+          <p>I used an AI-generated questionnaire to work through the access requirements and determine how many groups the network needed.</p>
           <picture class="cloud-network">
             <source media="(max-width: 39rem)" srcset="./network-compact.webp" width="1062" height="1524">
             <img src="./network-diagram.webp" width="2130" height="918" loading="lazy" alt="Agents and managers both reached the calling system through the WireGuard VPN gateway. Only managers could also reach the file and application servers.">
           </picture>
-          <p>I gave each group its own IP range and routing rules on the WireGuard gateway. Inside our virtual private cloud, I added return routes so the file and application servers could reply through the gateway.</p>
+          <p>I configured the WireGuard gateway to control which systems each group could reach. Inside our virtual private cloud, I added return routes so the file and application servers could send traffic back through the gateway.</p>
           <h3 id="my-contribution">Keeping remote support available</h3>
           <p>RustDesk and WireGuard shared a server. I kept RustDesk independent of the VPN so I could still help employees who couldn’t connect.</p>
           <p>Before setup, I documented that automatic server backups were enabled. AI generated the Bash scripts for each stage. From my Windows computer, I used PowerShell to run them on the server over SSH. After each stage, I shared the results file with AI for review before moving on.</p>
