@@ -1,0 +1,36 @@
+.project .project-intro img { border-radius: 0; }
+.cost-model {
+  margin: 1.6rem 0;
+  padding: clamp(1rem, 3vw, 1.8rem);
+  border-left: .24rem solid var(--accent);
+  background: #f4f1e9;
+}
+.cost-model figcaption { font-weight: 700; }
+.cost-model dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block: 1.15rem;
+  gap: 1rem;
+}
+.cost-model dt { font-size: 1.15rem; }
+.cost-model dd {
+  margin: .3rem 0 0;
+  color: var(--accent);
+  font: 700 clamp(2rem, 3.5vw, 2.75rem)/1.25 var(--serif);
+  letter-spacing: -.04em;
+}
+.cost-model dl > div + div {
+  border-left: 1px solid #c7bfb4;
+  padding-left: 8%;
+}
+.cost-model p { color: #4e5456; font-size: 1.03rem; }
+.project-pair h3 { letter-spacing: -.035em; }
+.project-pair h3::after { min-width: 1rem; }
+@media (max-width: 34rem) {
+  .cost-model dt { font-size: 1rem; }
+  .cost-model dl { column-gap: .65rem; }
+  .cost-model dd { font-size: 1.65rem; }
+}
+@media print {
+  .cost-model { break-inside: avoid; }
+}

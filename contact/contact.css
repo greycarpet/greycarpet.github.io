@@ -1,0 +1,120 @@
+.contact-page {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+.contact-page .wrap { max-width: 64rem; }
+.contact {
+  flex: 1 0 auto;
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  padding-block: clamp(3rem, 9vh, 7rem);
+  overflow-wrap: anywhere;
+}
+.contact-role {
+  font-size: clamp(.85rem, 1.42vw, 1rem);
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  margin-bottom: .8rem;
+}
+.contact-role span { margin-inline: .4em; color: var(--accent); }
+.contact h1 {
+  font-size: clamp(2.8rem, 6.2vw, 4.5rem);
+  letter-spacing: -.05em;
+  line-height: 1.14;
+  text-wrap: balance;
+}
+.contact h1::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 3px;
+  margin-top: .9rem;
+  background: var(--accent);
+}
+.contact-note {
+  max-width: 39ch;
+  font-size: clamp(1.2rem, 1.96vw, 1.4rem);
+  line-height: 1.48;
+  margin-bottom: 1.7rem;
+  text-wrap: pretty;
+}
+.contact-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem clamp(1.25rem, 2.3vw, 2rem);
+}
+.contact-actions .button { gap: .68rem; padding-inline: 1.35rem; }
+#copy-profile:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .5rem 0;
+  min-height: 44px;
+  border: none;
+  cursor: pointer;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: transparent;
+}
+#copy-profile span { text-decoration: underline; text-underline-offset: .2em; }
+#copy-profile:not([hidden]):hover { color: var(--accent-hover); }
+#copy-status { margin: 0; font-size: 1.04rem; color: #3c5936; }
+#copy-status:not(:empty), #manual-copy:not([hidden]) { display: block; margin-top: .75rem; }
+#manual-copy { font-size: 1rem; }
+#manual-copy input {
+  display: block;
+  width: 100%;
+  margin-top: .25rem;
+  padding: .5rem .65rem;
+  background: white;
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+  color: var(--ink);
+}
+#manual-copy input:focus { outline: 2px solid var(--accent); outline-offset: 3px; }
+.conversation {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  justify-self: center;
+}
+.conversation::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -6% -3%;
+  background: url("/assets/work/sketch-grid-1254.jpg") center / 480px;
+  mask-image: radial-gradient(ellipse, #000 24%, transparent 71%);
+  mix-blend-mode: multiply;
+  opacity: .72;
+}
+.conversation img { width: 100%; }
+@media (max-width: 49.99rem) {
+  .contact-page .contact {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 34rem;
+    align-content: center;
+    gap: 1rem;
+    padding-block: 2.5rem 1.75rem;
+  }
+  .contact h1 { font-size: clamp(2.3rem, 11.5vw, 3.75rem); }
+  .contact-note { margin-bottom: 1.35rem; }
+  .conversation { max-width: min(20rem, 78vw); }
+}
+@media (max-width: 28rem) {
+  .contact-actions { flex-direction: column; align-items: start; gap: .4rem; }
+}
+@media print {
+  .contact-page { min-height: 0; }
+  .contact { display: block; }
+  .conversation, .contact-actions, #copy-status, #manual-copy { display: none !important; }
+  .contact h1 { font-size: 28pt; }
+  .invitation::after { content: "linkedin.com/in/joshescobarx"; }
+}
