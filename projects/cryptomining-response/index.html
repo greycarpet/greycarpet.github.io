@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Stopping unauthorized cryptomining | Josh Escobar</title>
+  <meta name="description" content="During a routine dashboard check, I found unauthorized cryptomining on a Linux calling server. I contained the incident before calling hours and verified that calls went through.">
+  <link rel="canonical" href="https://greycarpet.github.io/projects/cryptomining-response/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Stopping unauthorized cryptomining | Josh Escobar">
+  <meta property="og:description" content="During a routine dashboard check, I found unauthorized cryptomining on a Linux calling server. I contained the incident before calling hours and verified that calls went through.">
+  <meta property="og:url" content="https://greycarpet.github.io/projects/cryptomining-response/">
+  <meta property="og:image" content="https://greycarpet.github.io/more-work/cryptomining.webp">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/work.css">
+  <link rel="stylesheet" href="/assets/project-page.css?v=2">
+  <link rel="stylesheet" href="./incident.css">
+  <script src="/script.js" defer></script>
+</head>
+<body class="paper-margins project-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Josh Escobar, home"><span class="brand-name">Josh Escobar</span><span class="brand-moniker">greycarpet</span></a>
+    <nav class="site-nav" aria-label="Primary"><a href="/more-work/">Work</a><a href="/about/">About</a><a href="/resume/">Resume</a><a href="/contact/">Contact</a></nav>
+  </div></header>
+  <main id="main" tabindex="-1" class="wrap project">
+    <a class="project-back text-link" href="/more-work/#more-stories-title"><span aria-hidden="true">←</span> All projects</a>
+
+    <article class="incident">
+      <header class="project-intro">
+        <p class="project-label">Incident Response</p>
+        <h1>Stopping unauthorized cryptomining</h1>
+        <p class="project-lead">About an hour before agents were due to start calling, I spotted unusually high CPU usage on our Linux calling server. I traced it to an unauthorized cryptocurrency miner.</p>
+        <img src="/more-work/cryptomining.webp" width="1254" height="1254" alt="" fetchpriority="high">
+      </header>
+
+      <div class="project-result">
+        <p><span class="project-label">Incident contained</span><strong>Before calling hours</strong></p>
+        <p>I stopped the miner, blocked the unauthorized account and verified that calls went through. No production downtime was reported.</p>
+      </div>
+
+      <section class="project-section" id="detection">
+        <h2>Why was the server so busy?</h2>
+        <p>I checked the <a href="/projects/infrastructure-monitoring/">Grafana dashboard I built</a> every morning. I was used to seeing the server get busy once agents started making calls. That morning, the spike came before their shift.</p>
+
+        <figure class="cpu-demo" aria-labelledby="chart-heading">
+          <figcaption id="chart-heading"><strong>CPU usage before calling hours</strong><span>Illustration with sample data</span></figcaption>
+          <fieldset>
+            <legend>Choose a view to compare activity</legend>
+            <input type="radio" name="cpu-view" id="compare" checked><label for="compare">Compare</label>
+            <input type="radio" name="cpu-view" id="usual"><label for="usual">Typical morning</label>
+            <input type="radio" name="cpu-view" id="incident-day"><label for="incident-day">That morning</label>
+            <div class="legend" aria-hidden="true"><span class="key baseline">Typical morning</span><span class="key unusual">That morning</span></div>
+            <div class="chart-area" aria-hidden="true">
+              <span class="high">High</span><span class="low">Low</span>
+              <svg viewBox="0 0 720 140" preserveAspectRatio="none" focusable="false">
+                <defs>
+                  <linearGradient id="wash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#df7739" stop-opacity=".23"/><stop offset="1" stop-color="#df7739" stop-opacity=".01"/></linearGradient>
+                </defs>
+                <path d="M0 1H720 M0 35H720 M0 70H720 M0 105H720 M0 139H720 M0 0V140 M90 0V140 M180 0V140 M270 0V140 M360 0V140 M450 0V140 M540 0V140 M630 0V140 M720 0V140" fill="none" stroke="#dedbd2" vector-effect="non-scaling-stroke"/>
+                <g class="unusual">
+                  <path d="M0 121 L41 119 70 123 114 113 146 117 170 121 196 113 232 119 255 114 268 106 285 52 298 25 326 24 348 16 376 24 407 21 438 26 458 18 491 21 526 16 554 19 580 25 611 18 645 22 672 13 696 22 720 16 V140H0Z" fill="url(#wash)"/>
+                  <polyline points="0,121 41,119 70,123 114,113 146,117 170,121 196,113 232,119 255,114 268,106 285,52 298,25 326,24 348,16 376,24 407,21 438,26 458,18 491,21 526,16 554,19 580,25 611,18 645,22 672,13 696,22 720,16" stroke="#ae491e" fill="none" stroke-width="3.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+                </g>
+                <polyline class="baseline" points="0,126 35,124 68,117 92,122 126,124 144,121 175,119 210,124 242,121 268,119 302,126 336,122 368,116 397,121 439,125 481,118 503,119 534,123 559,123 587,117 610,120 651,125 686,121 720,124" stroke="#516846" stroke-dasharray="7 5" stroke-width="3" fill="none" vector-effect="non-scaling-stroke"/>
+              </svg>
+              <div><span>Earlier</span><span>Morning check</span></div>
+            </div>
+            <div class="why" role="status" aria-atomic="true">
+              <span class="pair-note">The two lines start close together. On the morning of the incident, CPU usage climbed while the call center was still quiet.</span>
+              <span class="base-note">On a typical morning, routine background tasks use some processing power before calling begins.</span>
+              <span class="day-note">The rise in CPU usage gave me a reason to investigate. I still needed to find the program responsible.</span>
+            </div>
+          </fieldset>
+        </figure>
+      </section>
+
+      <section class="project-section" id="investigation">
+        <h2>From a process to an account</h2>
+        <p>I opened <code>htop</code> to see which program was using the most processing power. I searched Google for the process name and identified <strong>XMRig</strong>, a cryptocurrency miner we hadn’t authorized.</p>
+        <p>Before I stopped the process, I checked which account had launched it. I didn’t recognize the name, but the account shared the same numeric user ID as <code>root</code>, the Linux administrator.</p>
+        <figure class="access" aria-labelledby="access-title">
+          <figcaption id="access-title">Two accounts with the same privileges</figcaption>
+          <div class="accounts">
+            <div><span class="identity" aria-hidden="true"></span><span>Administrator account</span><strong>UID 0</strong></div>
+            <div><span class="identity" aria-hidden="true"></span><span>Unauthorized account</span><strong>UID 0</strong></div>
+          </div>
+          <p>Both accounts had full control of the server. Stopping the miner would still leave that access in place.</p>
+        </figure>
+      </section>
+
+      <section class="project-section" id="response">
+        <h2>How I contained the incident</h2>
+        <ol class="response-steps">
+          <li><h3>Stop the miner</h3><p>I stopped the mining process, disabled the program and preserved evidence from the investigation.</p></li>
+          <li><h3>Restrict access</h3><p>I blocked the unauthorized account, revoked a remote login key and restricted which networks could connect to the server over SSH.</p></li>
+          <li><h3>Recover administrative access</h3><p>I used the hosting provider’s recovery tools to reset the administrator password. I then confirmed I could sign in through our company VPN.</p></li>
+        </ol>
+      </section>
+
+      <section class="project-section verify" id="recovery">
+        <h2>Could agents make calls?</h2>
+        <p>I checked the server’s services, database connections and logs. Then I signed in to VICIdial, the same system our agents used, and <strong>placed test calls</strong>. The calls went through.</p>
+        <p>The investigation left one question open. I couldn’t determine how the intruder first gained access to the server.</p>
+      </section>
+
+      <section class="project-section workflow" id="ai">
+        <h2>How I used AI</h2>
+        <p>After I identified the miner, I used AI to help interpret my findings and weigh possible fixes. I made some changes manually and ran AI-generated scripts for others. I checked the results myself.</p>
+      </section>
+
+      <section class="project-tools" id="technologies">
+        <h2>Technologies and methods</h2>
+        <p>Linux, Grafana, Prometheus, htop, XMRig, SSH, VICIdial, process analysis, privileged access, incident containment and recovery testing.</p>
+      </section>
+    </article>
+
+    <nav class="project-nav" id="related-title" aria-label="Project navigation">
+      <div>
+        <p class="project-label">Next project</p>
+        <a href="/projects/ansible-linux-deployment/">Standardizing Linux workstations <span aria-hidden="true">→</span></a>
+      </div>
+      <a class="text-link" href="/more-work/#more-stories-title">All projects <span aria-hidden="true">→</span></a>
+    </nav>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner">
+    <a class="brand" href="/"><span class="brand-name">Josh Escobar</span><span class="brand-moniker">greycarpet</span></a>
+    <div class="footer-links"><a href="https://www.linkedin.com/in/joshescobarx/">LinkedIn</a><a href="https://github.com/greycarpet">GitHub</a></div>
+  </div></footer>
+</body>
+</html>

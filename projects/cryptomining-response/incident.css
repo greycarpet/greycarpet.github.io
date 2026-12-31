@@ -1,0 +1,84 @@
+.incident .project-intro img {border-radius:0;mix-blend-mode:multiply}
+.incident .project-result {grid-template-columns:42% 1fr}
+.incident .project-result strong {font-size:clamp(1.9rem,3.25vw,2.45rem);text-wrap:balance}
+.incident .project-intro h1 {font-size:clamp(2.15rem,5.35vw,4.1rem)}
+.incident code {background:#eeeae1;font-size:.83em;padding:.03em .2em;border-radius:3px}
+.incident .verify,.incident .workflow {border-top:1px solid var(--line);padding-top:var(--section-gap)}
+.incident figure {margin:1.6rem 0 0;break-inside:avoid}
+.cpu-demo {background:#fffefa;border:1px solid var(--line);border-radius:.55rem;padding:clamp(1rem,3.2vw,2rem)}
+.cpu-demo figcaption {display:flex;align-items:baseline;justify-content:space-between;gap:.25rem 1rem;flex-wrap:wrap;line-height:1.3}
+.cpu-demo figcaption strong {font-size:clamp(1.25rem,2.3vw,1.56rem)}
+.cpu-demo figcaption span {font-size:1rem;color:#545b5d}
+.cpu-demo fieldset {padding:0;min-width:0;border:0;margin:1rem 0 0;position:relative;font-size:0}
+.cpu-demo legend {padding:0;font-size:1.04rem;margin-bottom:.45rem}
+.cpu-demo input {position:absolute;width:1px;height:1px;opacity:0;margin:0}
+.cpu-demo label {display:inline-flex;justify-content:center;align-items:center;padding:.45rem .95rem;min-height:44px;background:#fffefa;border:1px solid #99988f;margin-right:-1px;font-size:1rem;font-weight:600;line-height:1.15;cursor:pointer}
+.cpu-demo label:first-of-type {border-radius:.32rem 0 0 .32rem}
+.cpu-demo label:last-of-type {border-radius:0 .32rem .32rem 0}
+.cpu-demo input:checked + label {background:var(--accent);color:white;border-color:var(--accent)}
+.cpu-demo input:not(:checked) + label:hover {background:#f4eee6}
+.cpu-demo input:focus-visible + label {outline:3px solid var(--ink);outline-offset:3px;position:relative;z-index:1}
+.cpu-demo .legend {margin:1rem 0 .8rem;display:flex;gap:.3rem 1.4rem;flex-wrap:wrap;justify-content:flex-end}
+.cpu-demo .key {font-size:1rem;font-weight:600;display:inline-flex;align-items:center;gap:.4em;line-height:1.3}
+.cpu-demo .key::before {content:"";width:1.65em;border-top:3px dashed #516846}
+.cpu-demo .key.unusual::before {border-top:3px solid #ae491e}
+.cpu-demo .chart-area {position:relative;margin:.75rem .25rem 1rem 2.75rem;font-size:.95rem;color:#4c5152}
+.chart-area svg {width:100%;height:clamp(7rem,15vw,11rem);display:block;overflow:visible}
+.chart-area>div {display:flex;justify-content:space-between;margin-top:.3rem}
+.chart-area>.high,.chart-area>.low {position:absolute;right:calc(100% + .55rem)}
+.chart-area>.high {top:0;transform:translateY(-30%)}
+.chart-area>.low {bottom:1.8em;transform:translateY(30%)}
+.cpu-demo .why {font-size:1.135rem;border-top:1px solid var(--line);padding-top:.85rem;line-height:1.44}
+.cpu-demo .why span,#usual:checked ~ * .unusual,#incident-day:checked ~ * .baseline {display:none}
+#compare:checked ~ .why .pair-note,#usual:checked ~ .why .base-note,#incident-day:checked ~ .why .day-note {display:block}
+.incident .access {padding:clamp(1rem,3vw,1.75rem) clamp(1rem,3vw,2rem);border-left:4px solid var(--accent);background:#f3f0e7}
+.access figcaption {font-weight:700;font-size:1.3rem;line-height:1.32;text-align:center}
+.accounts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:1.3rem 0}
+.accounts>div {display:grid;grid-template-columns:auto 1fr;gap:.1rem 1rem;align-items:center;line-height:1.28;justify-self:center;padding-inline:1rem;font-weight:600;font-size:1.15rem;position:relative}
+.accounts>div + div {color:var(--accent-hover)}
+.accounts strong {font-size:1.35rem}
+.identity {display:block;position:relative;grid-row:1 / span 2;width:3.5rem;height:3.5rem;border:1px solid currentColor;border-radius:50%;background:#fffefa}
+.identity::before,.identity::after {position:absolute;content:"";left:50%;transform:translateX(-50%);background:currentColor}
+.identity::before {width:30%;height:30%;border-radius:50%;top:17%}
+.identity::after {width:58%;height:27%;top:53%;border-radius:1rem 1rem .3rem .3rem}
+.access p {font-size:1.1rem;line-height:1.45;padding-top:1rem;border-top:1px solid #ccc7b9;text-align:center;margin-inline:auto;text-wrap:balance}
+.response-steps {padding:0;list-style:none;counter-reset:step;margin:1.7rem 0 0}
+.response-steps li {margin:0;counter-increment:step;position:relative;padding:0 0 1.65rem 4rem}
+.response-steps li:last-child {padding-bottom:0}
+.response-steps li::before {content:counter(step,decimal-leading-zero);color:var(--accent);font:italic 700 1.6rem/1.25 var(--serif);position:absolute;left:.1rem;top:0}
+.response-steps li:not(:last-child)::after {content:"";position:absolute;left:1.05rem;top:2.6rem;bottom:.5rem;border-left:1px solid #bfa48c}
+.response-steps h3 {font-size:clamp(1.32rem,2.55vw,1.7rem);margin-bottom:.42em;text-wrap:balance}
+@media (max-width:48rem) {
+  .incident .project-result {grid-template-columns:1fr}
+  .incident .project-intro h1 {font-size:clamp(1.45rem,6.5vw,3rem)}
+  .accounts>div {grid-template-columns:1fr;text-align:center;justify-items:center;align-content:start;gap:.45em;padding:0 .6rem;font-size:1.05rem;text-wrap:balance}
+  .accounts>div+div {border-left:1px solid #ccc7b9}
+  .accounts .identity {grid-row:auto;width:2.85rem;height:2.85rem}
+  .accounts strong {font-size:1.2rem}
+}
+@media (max-width:37rem) {
+  .cpu-demo label {font-size:.96rem;width:33.33%;padding:.3rem;min-height:3.6rem;text-align:center;vertical-align:middle}
+  .cpu-demo .legend {gap:.45rem 1rem;justify-content:flex-start}
+  .cpu-demo .key {font-size:.94rem}
+  .cpu-demo .why {font-size:1.05rem}
+  .response-steps li {padding-left:3rem}
+  .response-steps li::before {font-size:1.38rem}
+  .response-steps li:not(:last-child)::after {left:.85rem}
+}
+@media(max-width:25rem) {
+  .incident .project-intro {grid-template-columns:1fr 20%;column-gap:2%}
+  .incident .project-intro h1 {font-size:clamp(1.38rem,6vw,1.55rem)}
+  .cpu-demo label {font-size:.89rem}
+  .accounts>div {padding-inline:.2rem;font-size:.945rem}
+  .accounts .identity {width:2.5rem;height:2.5rem}
+}
+@media(forced-colors:active) {
+  .cpu-demo input:checked + label {outline:2px solid Highlight;outline-offset:-4px}
+  .cpu-demo polyline {stroke:CanvasText}
+}
+@media print {
+  .cpu-demo fieldset legend,.cpu-demo input,.cpu-demo label {display:none}
+  .incident figure, .response-steps li {break-inside:avoid;print-color-adjust:exact}
+  .incident .project-intro h1 {font-size:2.5rem}
+  .incident .project-section {margin-block:1.1rem}
+}
