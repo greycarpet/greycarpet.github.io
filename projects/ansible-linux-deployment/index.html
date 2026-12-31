@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f6">
-  <title>Keeping older computers in use | Josh Escobar</title>
-  <meta name="description" content="Josh Escobar used Lubuntu and Ansible to keep 50 older computers in service. Call center agents reported faster performance and an end to freezes and crashes.">
+  <title>Standardizing Linux workstations | Josh Escobar</title>
+  <meta name="description" content="Josh Escobar moved 50 call center PCs to Lubuntu Linux in batches after hours. He installed Linux from USB and used Ansible to standardize each workstation.">
   <link rel="canonical" href="https://greycarpet.github.io/projects/ansible-linux-deployment/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Keeping older computers in use | Josh Escobar">
-  <meta property="og:description" content="Josh Escobar used Lubuntu and Ansible to keep 50 older computers in service. Call center agents reported faster performance and an end to freezes and crashes.">
+  <meta property="og:title" content="Standardizing Linux workstations | Josh Escobar">
+  <meta property="og:description" content="Josh Escobar moved 50 call center PCs to Lubuntu Linux in batches after hours. He installed Linux from USB and used Ansible to standardize each workstation.">
   <meta property="og:url" content="https://greycarpet.github.io/projects/ansible-linux-deployment/">
   <meta property="og:image" content="https://greycarpet.github.io/more-work/workstations.webp">
   <link rel="icon" href="data:,">
@@ -34,44 +34,45 @@
     <article>
       <header class="project-intro" id="challenge">
         <p class="project-label">Endpoint Management</p>
-        <h1>Keeping older computers in use</h1>
-        <p class="project-lead">Even basic browser tasks could cause a call center agent’s computer to freeze or crash. These PCs had shipped with Windows Vista or Windows 7 and were struggling to run Windows 10 Pro.</p>
+        <h1>Standardizing Linux workstations</h1>
+        <p class="project-lead">Our call center PCs froze or crashed during basic browser tasks. I switched 50 older computers to Lubuntu Linux and used Ansible to give them all the same setup.</p>
         <img src="/more-work/workstations.webp" width="384" height="384" alt="" fetchpriority="high">
       </header>
 
       <div class="project-result" id="outcome">
-        <p><span class="project-label">Computers kept in use</span><strong>50</strong></p>
-        <p>I switched the PCs to Lubuntu Linux and used Ansible to configure them. Agents said their computers ran faster and stopped freezing and crashing.</p>
+        <p><span class="project-label">Workstations kept in use</span><strong>50</strong></p>
+        <p>Agents reported that their computers ran faster and the freezes and crashes stopped.</p>
       </div>
 
       <section id="baseline" class="project-section">
-        <h2>A setup I could repeat</h2>
-        <p>I compared lightweight versions of Linux and chose Lubuntu. I set up one workstation so an agent could sign in with a company account, use a browser and make calls with Zoiper.</p>
-        <p id="s1">Once those tasks worked on the first computer, I documented the setup. I learned Ansible so I could apply the same settings across the team.</p>
-        <p id="automation">Bash scripts helped me identify the settings on the first computer. I chose which ones to keep and used AI to turn my requirements into <strong>Ansible playbooks</strong>. These files tell Ansible how to configure each machine.</p>
+        <h2>Choosing a standard setup</h2>
+        <p>The PCs had shipped with Windows Vista or Windows 7 and struggled to run Windows 10 Pro. I compared lightweight versions of Linux and tried Lubuntu on one PC. I checked that an agent could sign in with a company account, use a browser and make calls with Zoiper.</p>
+        <p id="s1">Once those tasks worked, I used Bash scripts to identify the settings on that PC and chose which ones to keep across all 50 workstations.</p>
+        <p id="automation">I learned Ansible and used AI to turn my requirements into <strong>Ansible playbooks</strong>. These files tell Ansible what to install and how to configure each PC.</p>
       </section>
 
       <section id="validation" class="project-section">
-        <h2>Testing on a fresh installation</h2>
-        <p id="s2">I started over with a fresh copy of Lubuntu on a test computer. That way, a setting I had changed by hand on the first machine couldn’t hide a missing step in the playbook.</p>
+        <h2>Could I reproduce the setup from scratch?</h2>
+        <p id="s2">I tested the playbooks on a fresh installation of Lubuntu. That way, none of the settings I’d changed by hand on the first PC could hide a missing step.</p>
         <div class="project-pair">
           <div id="s3">
             <h3><span aria-hidden="true">01</span> Software and settings</h3>
-            <p>With Lubuntu installed, I ran Ansible to install Zoiper, configure the browser and set up employee sign-ins.</p>
-            <p>I ran a separate playbook to check that the required software and login components were in place.</p>
+            <p>I ran Ansible to install Zoiper, configure the browser and set up employee sign-ins.</p>
+            <p>A separate playbook checked that the required software and login components were in place.</p>
           </div>
           <div id="identity">
             <h3><span aria-hidden="true">02</span> Accounts and access</h3>
-            <p>I tested several employee accounts and the local administrator account to make sure both agents and IT could sign in.</p>
-            <p>I also tried signing in directly as root, the most powerful Linux account. The computer rejected that login as expected.</p>
+            <p>I confirmed that I could sign in with several employee accounts and the local administrator account.</p>
+            <p>I also checked that the PC blocked direct sign-in as root, the most powerful Linux account.</p>
           </div>
         </div>
       </section>
 
       <section class="project-section project-comparison" id="rollout">
         <div>
-          <h2>When a PC couldn’t join the domain</h2>
-          <p>Some PCs failed to join the company domain, which lets employees sign in with their work accounts. I used Ansible to rerun only the <strong>domain join</strong> step on the affected machines. They joined successfully without repeating the entire setup.</p>
+          <h2>The after-hours rollout</h2>
+          <p>I converted the PCs in batches after hours. On each workstation, I manually installed Lubuntu from a bootable USB drive. Then I ran Ansible to apply the settings I’d tested.</p>
+          <p>Some PCs couldn’t join the company domain, which lets employees sign in with their work accounts. I reran just the <strong>domain join</strong> step in Ansible on the affected PCs. They joined successfully without repeating the rest of the setup.</p>
         </div>
         <figure class="agent-feedback" id="s4">
           <figcaption>What agents reported</figcaption>
@@ -91,7 +92,7 @@
       <section id="technologies" class="project-tools">
         <h2>Technologies and methods</h2>
         <div>
-          <p>Lubuntu Linux, Ansible, YAML, Bash, Zoiper, workstation configuration, domain enrollment and access testing.</p>
+          <p>Lubuntu Linux, Ansible, YAML, Bash, Zoiper, operating system deployment, workstation configuration, domain enrollment and access testing.</p>
           <details id="sources" class="project-resources">
             <summary>How I learned Ansible</summary>
             <ul>
@@ -107,7 +108,7 @@
     <nav class="project-nav" id="related-title" aria-label="Project navigation">
       <div>
         <p class="project-label">Next project</p>
-        <a href="/projects/client-file-access/">Moving client files out of email <span aria-hidden="true">→</span></a>
+        <a href="/projects/server-recovery/">Restoring logins and shared files <span aria-hidden="true">→</span></a>
       </div>
       <a class="text-link" href="/more-work/#more-stories-title">All projects <span aria-hidden="true">→</span></a>
     </nav>
